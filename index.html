@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="Clipia-Stick France Store — dalles adhésives, papiers peints adhésifs, films décoratifs et outils de pose. Rénover sans travaux, tout se colle." />
     <link rel="icon" type="image/png" sizes="192x192" href="asset-37.png" />
-    <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzA3MDYwZiIsImRlc2NyaXB0aW9uIjoiQ2xpcGlhIEZyYW5jZSBTdG9yZSDigJQgZGFsbGVzIGFkaMOpc2l2ZXMsIHBhcGllcnMgcGVpbnRzIGFkaMOpc2lmcywgZmlsbXMgZMOpY29yYXRpZnMgZXQgb3V0aWxzIGRlIHBvc2UuIFLDqW5vdmVyIHNhbnMgdHJhdmF1eCwgdG91dCBzZSBjb2xsZS4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImljb25zIjpbeyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiIxOTJ4MTkyIiwic3JjIjoiaWNvbi0xOTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6ImFueSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJtYXNrYWJsZSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tbWFza2FibGUtNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifV0sImxhbmciOiJmciIsIm5hbWUiOiJDbGlwaWEgRnJhbmNlIFN0b3JlIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdCIsInNjb3BlIjoiLi4vIiwic2hvcnRfbmFtZSI6IkNsaXBpYSBTdG9yZSIsInN0YXJ0X3VybCI6Ii4uL2luZGV4Lmh0bWwiLCJ0aGVtZV9jb2xvciI6IiMwNzA2MGYifQ==" />
+    <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzA3MDYwZiIsImRlc2NyaXB0aW9uIjoiQ2xpcGlhIEZyYW5jZSBTdG9yZSDigJQgZGFsbGVzIGFkaMOpc2l2ZXMsIHBhcGllcnMgcGVpbnRzIGFkaMOpc2lmcywgZmlsbXMgZMOpY29yYXRpZnMgZXQgb3V0aWxzIGRlIHBvc2UuIFLDqW5vdmVyIHNhbnMgdHJhdmF1eCwgdG91dCBzZSBjb2xsZS4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImljb25zIjpbeyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiIxOTJ4MTkyIiwic3JjIjoiaWNvbi0xOTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6ImFueSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJtYXNrYWJsZSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tbWFza2FibGUtNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifV0sImlkIjoiLi4vIiwibGFuZyI6ImZyIiwibmFtZSI6IkNsaXBpYSBGcmFuY2UgU3RvcmUiLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0Iiwic2NvcGUiOiIuLi8iLCJzaG9ydF9uYW1lIjoiQ2xpcGlhIFN0b3JlIiwic3RhcnRfdXJsIjoiLi4vIiwidGhlbWVfY29sb3IiOiIjMDcwNjBmIn0=" />
     <meta name="theme-color" content="#07060f" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -317,6 +317,20 @@
       .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#171233;border:1px solid var(--line2);color:#fff;padding:13px 20px;border-radius:13px;font-weight:700;font-size:.92rem;z-index:120;transition:transform .3s ease;box-shadow:0 14px 40px rgba(0,0,0,.5);max-width:92vw;text-align:center}
       .toast.show{transform:translate(-50%,0)}
 
+      /* Guide d'installation de l'application */
+      .inst{padding:30px 30px 40px}
+      .inst h3{margin:0 34px 6px 0;font-size:1.5rem}
+      .inst .inst-sub{color:#c9c3e8;font-size:.92rem;line-height:1.6;margin:0 0 18px}
+      .inst-warn{background:#2a1430;border:1px solid #fb7185;border-radius:11px;padding:13px 15px;color:#ffe4e6;font-size:.9rem;line-height:1.6;margin-bottom:18px}
+      .inst-warn b{color:#fff}
+      .inst-steps{list-style:none;counter-reset:istep;margin:0 0 20px;padding:0;display:grid;gap:12px}
+      .inst-steps li{counter-increment:istep;display:flex;gap:13px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:#ddd8f7;font-size:.93rem;line-height:1.55}
+      .inst-steps li::before{content:counter(istep);flex:none;width:27px;height:27px;border-radius:9px;background:var(--grad);color:#fff;font-weight:900;font-size:.88rem;display:grid;place-items:center;margin-top:1px}
+      .inst-steps b{color:#fff}
+      .addr-row{display:flex;gap:9px;flex-wrap:wrap;align-items:stretch}
+      .addr-box{flex:1;min-width:200px;display:flex;align-items:center;background:#17132e;border:1px solid var(--line2);border-radius:11px;padding:0 15px;min-height:48px;font-weight:800;color:var(--cyn);font-size:.95rem;word-break:break-all}
+      .addr-row .btn{justify-content:center}
+
       @media(max-width:1020px){
         .viz{grid-template-columns:1fr}
         .services{grid-template-columns:repeat(2,1fr)}
@@ -428,7 +442,7 @@
         </div>
         <div class="app-txt">
           <h2>Téléchargez l'application</h2>
-          <p>Scannez ce QR code avec l'appareil photo de votre téléphone : la boutique s'ouvre aussitôt, et vous pouvez l'installer comme une application, avec son icône sur votre écran d'accueil.</p>
+          <p>Scannez ce QR code avec l'appareil photo de votre téléphone : la boutique s'ouvre aussitôt, et vous pouvez l'installer comme une application, avec son icône sur votre écran d'accueil. Si l'installation ne se lance pas toute seule, touchez le bouton ci-dessous : la boutique vous guide pas à pas, selon votre téléphone.</p>
           <button class="btn btn-grad" type="button" id="qrInstallBtn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
             Installer l'application
@@ -683,6 +697,22 @@
       <div class="modal-box">
         <button class="x-btn" type="button" data-close aria-label="Fermer">✕</button>
         <div class="legal" id="legalContent"></div>
+      </div>
+    </div>
+
+    <!-- Guide d'installation de l'application -->
+    <div class="modal" id="installModal" role="dialog" aria-modal="true" aria-label="Installer l'application">
+      <div class="modal-box">
+        <button class="x-btn" type="button" data-close aria-label="Fermer">✕</button>
+        <div class="inst">
+          <h3>Installer l'application</h3>
+          <p class="inst-sub">L'installation met l'icône de la boutique sur votre écran d'accueil, comme une vraie application — gratuite, sans magasin d'applications, en moins d'une minute.</p>
+          <div id="installBody"></div>
+          <div class="addr-row">
+            <span class="addr-box">boutique.clipiax10-ultra.com</span>
+            <button class="btn btn-grad" type="button" id="copyAddrBtn">Copier l'adresse</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1433,6 +1463,7 @@
       var deferredInstall = null;
       var installBtn = document.getElementById("installBtn");
       var qrInstallBtn = document.getElementById("qrInstallBtn");
+      var installModal = document.getElementById("installModal");
       function vizIsStandalone(){
         return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
       }
@@ -1445,9 +1476,70 @@
         deferredInstall = null;
         installBtn.style.display = "none";
         if (qrInstallBtn) qrInstallBtn.style.display = "none";
+        closeModal(installModal);
         showToast("Application installée — retrouvez la boutique sur votre écran d'accueil.");
       });
-      installBtn.addEventListener("click", function(){
+
+      /* Contexte d'ouverture : l'installation est impossible depuis le
+         navigateur intégré d'une autre application (WhatsApp, Muse,
+         Facebook…) — il faut rouvrir la boutique dans Chrome ou Safari.
+         C'est le blocage le plus fréquent : le téléphone propose alors
+         seulement « ouvrir dans Chrome », sans jamais installer. */
+      function installContext(){
+        var ua = navigator.userAgent || "";
+        var iOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        return {
+          iOS: iOS,
+          android: /Android/i.test(ua),
+          inApp: /FBAN|FBAV|Instagram|WhatsApp|Messenger|TikTok|musical_ly|Snapchat|Line\/|LinkedInApp/i.test(ua) || (/Android/i.test(ua) && /; wv\)/.test(ua)),
+          chromeIOS: /CriOS/i.test(ua),
+          firefoxIOS: /FxiOS/i.test(ua)
+        };
+      }
+      function openInstallGuide(){
+        var ctx = installContext();
+        var html = "";
+        if (ctx.inApp && !ctx.iOS){
+          html += '<div class="inst-warn"><b>Vous avez ouvert la boutique dans une autre application.</b> L\'installation y est bloquée : c\'est pour cela que le téléphone propose seulement de l\'ouvrir dans Chrome, sans jamais l\'installer. Ouvrez-la dans Chrome et l\'installation marchera.</div>'
+            + '<ol class="inst-steps">'
+            + '<li><span>Touchez le menu <b>⋮</b> (ou <b>…</b>) en haut ou en bas de l\'écran.</span></li>'
+            + '<li><span>Choisissez <b>« Ouvrir dans Chrome »</b>.</span></li>'
+            + '<li><span>Dans Chrome, touchez à nouveau <b>« Installer »</b> en haut de la boutique : la fenêtre d\'installation s\'ouvre, touchez <b>« Installer »</b>.</span></li>'
+            + '</ol>';
+        } else if (ctx.inApp && ctx.iOS){
+          html += '<div class="inst-warn"><b>Vous avez ouvert la boutique dans une autre application.</b> L\'installation y est bloquée : ouvrez-la dans Safari et l\'installation marchera.</div>'
+            + '<ol class="inst-steps">'
+            + '<li><span>Touchez le bouton <b>Partager</b> ou le menu de l\'application.</span></li>'
+            + '<li><span>Choisissez <b>« Ouvrir dans Safari »</b>.</span></li>'
+            + '<li><span>Dans Safari, suivez les étapes affichées par le bouton <b>« Installer »</b> de la boutique.</span></li>'
+            + '</ol>';
+        } else if (ctx.iOS && (ctx.chromeIOS || ctx.firefoxIOS)){
+          html += '<div class="inst-warn"><b>Sur iPhone, l\'installation se fait uniquement depuis Safari</b> (Chrome et Firefox pour iPhone ne peuvent pas installer d\'application). Copiez l\'adresse de la boutique ci-dessous, ouvrez <b>Safari</b>, collez-la dans la barre d\'adresse, puis suivez les étapes du bouton « Installer ».</div>';
+        } else if (ctx.iOS){
+          html += '<ol class="inst-steps">'
+            + '<li><span>Touchez le bouton <b>Partager</b> (le carré avec une flèche vers le haut), en bas de Safari.</span></li>'
+            + '<li><span>Faites défiler et touchez <b>« Sur l\'écran d\'accueil »</b>.</span></li>'
+            + '<li><span>Touchez <b>« Ajouter »</b> : l\'icône Clipia Store apparaît sur votre écran d\'accueil.</span></li>'
+            + '</ol>';
+        } else if (ctx.android){
+          html += '<ol class="inst-steps">'
+            + '<li><span>Touchez le menu <b>⋮</b> en haut à droite de Chrome.</span></li>'
+            + '<li><span>Touchez <b>« Installer l\'application »</b> (parfois « Ajouter à l\'écran d\'accueil »).</span></li>'
+            + '<li><span>Confirmez avec <b>« Installer »</b> : l\'icône Clipia Store apparaît sur votre écran d’accueil.</span></li>'
+            + '</ol>'
+            + '<p class="inst-sub">Si « Installer l\'application » n\'apparaît pas dans le menu, vérifiez que la boutique est bien ouverte <b>directement dans Chrome</b> (pas dans une autre application) et que Chrome est à jour, puis réessayez.</p>';
+        } else {
+          html += '<ol class="inst-steps">'
+            + '<li><span>Ouvrez le menu de votre navigateur (en haut à droite).</span></li>'
+            + '<li><span>Cliquez sur <b>« Installer Clipia France Store »</b> ou <b>« Installer l\'application »</b>.</span></li>'
+            + '<li><span>Confirmez : la boutique s\'ouvre ensuite dans sa propre fenêtre, comme un logiciel.</span></li>'
+            + '</ol>';
+        }
+        document.getElementById("installBody").innerHTML = html;
+        installModal.classList.add("show");
+      }
+      installModal.addEventListener("click", function(e){ if (e.target === installModal) closeModal(installModal); });
+      function tryInstall(){
         if (vizIsStandalone()){ showToast("L'application est déjà installée sur cet appareil."); return; }
         if (deferredInstall){
           /* Invite d'installation native du navigateur (PWA) :
@@ -1457,16 +1549,31 @@
           deferredInstall.userChoice.then(function(){ deferredInstall = null; });
           return;
         }
-        showToast("Pour installer : ouvrez le menu du navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».");
-      });
-      if (qrInstallBtn){
-        qrInstallBtn.addEventListener("click", function(){ installBtn.click(); });
+        openInstallGuide();
       }
+      installBtn.addEventListener("click", tryInstall);
+      if (qrInstallBtn){
+        qrInstallBtn.addEventListener("click", tryInstall);
+      }
+      document.getElementById("copyAddrBtn").addEventListener("click", function(){
+        var addr = "boutique.clipiax10-ultra.com";
+        function done(){ showToast("Adresse copiée — collez-la dans Chrome ou Safari pour installer l'application."); }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(addr).then(done, function(){ fallbackCopy(); });
+        } else { fallbackCopy(); }
+        function fallbackCopy(){
+          var ta = document.createElement("textarea");
+          ta.value = addr; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { showToast("Adresse de la boutique : " + addr); }
+          document.body.removeChild(ta);
+        }
+      });
       if ("serviceWorker" in navigator){
         window.addEventListener("load", function(){
           try {
             navigator.serviceWorker.register("sw.js").catch(function(){
-              return navigator.serviceWorker.register("data:application/javascript;base64,LyogQ2xpcGlhIEZyYW5jZSBTdG9yZSDigJQgc2VydmljZSB3b3JrZXIKICAgSW5zdGFsbGF0aW9uIGRlIGxhIFBXQSArIGNvbnN1bHRhdGlvbiBob3JzIGxpZ25lIGRlcyBwYWdlcyBldAogICB2aXN1ZWxzIGTDqWrDoCB2aXNpdMOpcyA6IGNoYXF1ZSBwYWdlIGV0IGNoYXF1ZSBmaWNoaWVyIGNvbnN1bHTDqXMKICAgc29udCBnYXJkw6lzIGVuIGNhY2hlIGV0IHJlc3NlcnZpcyBob3JzIGxpZ25lLiAqLwp2YXIgQ0FDSEUgPSAiY2xpcGlhLWZyYW5jZS1zdG9yZS12MSI7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIC8qIFByw6ktY2FjaGUgZGUgbGEgcGFnZSBkJ2FjY3VlaWwgKHBvcnTDqWUgZHUgc2VydmljZSB3b3JrZXIpLiAqLwogICAgICByZXR1cm4gY2FjaGUuYWRkKHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKCiAgaWYgKHJlcS5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICAvKiBQYWdlcyA6IHLDqXNlYXUgZCdhYm9yZCwgY2FjaGUgZW4gc2Vjb3VycyAoaG9ycyBsaWduZSkuICovCiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICAgICAgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goc2VsZi5yZWdpc3RyYXRpb24uc2NvcGUpOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CgogIC8qIEZpY2hpZXJzIChpbWFnZXMsIG1hbmlmZXN0ZSwgaWPDtG5lc+KApikgOiBjYWNoZSBkJ2Fib3JkLCByw6lzZWF1CiAgICAgZW5zdWl0ZSwgZXQgbWlzZSBlbiBjYWNoZSBkZSB0b3V0IGNlIHF1aSBlc3QgY29uc3VsdMOpLiAqLwogIGUucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgaWYgKGhpdCkgcmV0dXJuIGhpdDsKICAgICAgcmV0dXJuIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMuc3RhdHVzID09PSAyMDApIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg==");
+              return navigator.serviceWorker.register("sw.js");
             }).catch(function(){});
           } catch (e) { /* hébergement sans service worker : la boutique reste utilisable dans le navigateur */ }
         });
