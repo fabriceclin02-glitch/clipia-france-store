@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Klippa-Stick France Store — dalles adhésives, papiers peints adhésifs, films décoratifs et outils de pose. Rénover sans travaux, tout se colle." />
+    <meta name="description" content="Clipia-Stick France Store — dalles adhésives, papiers peints adhésifs, films décoratifs et outils de pose. Rénover sans travaux, tout se colle." />
     <link rel="icon" href="data:," />
-    <title>Klippa-Stick France Store — Rénover sans travaux, tout se colle</title>
+    <title>Clipia-Stick France Store — Rénover sans travaux, tout se colle</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -45,7 +45,7 @@
       header.site{position:sticky;top:0;z-index:60;background:rgba(8,6,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
       .head-row{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
       .brand{display:flex;align-items:center;gap:12px;flex:none;color:var(--txt)}
-      .brand img{width:52px;height:40px;object-fit:cover;border-radius:9px}
+      .brand img{height:54px;width:auto}
       .brand .bname{line-height:1.02}
       .brand .bname strong{font-size:1.32rem;font-weight:900;letter-spacing:-.02em;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
       .brand .bname span{display:block;font-size:.6rem;font-weight:600;letter-spacing:.42em;color:#cfc9ee;margin-top:2px}
@@ -128,10 +128,13 @@
 
       /* Produits */
       .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
-      .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s ease,transform .2s ease}
+      .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s ease,transform .2s ease;cursor:pointer}
       .card:hover{border-color:var(--line2);transform:translateY(-3px)}
-      .card .ph{position:relative;aspect-ratio:4/3;background:#0a0817}
+      .card:focus-visible{outline:2px solid var(--cyn);outline-offset:3px}
+      .card .ph{position:relative;aspect-ratio:4/3;background:#0a0817;cursor:pointer}
       .card .ph img{width:100%;height:100%;object-fit:cover}
+      .card h3{cursor:pointer}
+      .card:hover h3{color:var(--cyn)}
       .badge{position:absolute;top:10px;left:10px;background:var(--grad);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:7px}
       .badge.rose{background:linear-gradient(92deg,#e11d48,#fb7185)}
       .fav{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(8,6,18,.55);color:#fff;display:grid;place-items:center}
@@ -166,8 +169,8 @@
       .foot-grid a:hover{color:var(--cyn)}
       .foot-grid button{background:none;border:none;color:var(--mut);font-size:.88rem;padding:0;text-align:left;min-height:32px}
       .foot-grid button:hover{color:var(--cyn)}
-      .foot-brand{display:flex;gap:12px;align-items:flex-start}
-      .foot-brand img{width:64px;height:49px;object-fit:cover;border-radius:10px}
+      .foot-brand{display:block}
+      .foot-brand img{width:min(270px,80vw);height:auto}
       .foot-brand .bname{line-height:1.02;display:block}
       .foot-brand .bname strong{font-size:1.18rem;font-weight:900;letter-spacing:-.02em;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
       .foot-brand .bname span{display:block;font-size:.56rem;font-weight:600;letter-spacing:.42em;color:#cfc9ee;margin-top:2px}
@@ -258,7 +261,7 @@
       @media(max-width:680px){
         .head-row{flex-wrap:wrap;gap:10px}
         .search{order:3;flex-basis:100%}
-        .brand .bname strong{font-size:1.2rem}
+        .brand img{height:42px}
         .hact .lbl{display:none}
         .hact{min-width:44px}
         .hero-in{padding:30px 22px}
@@ -291,9 +294,8 @@
 
     <header class="site">
       <div class="wrap head-row">
-        <a class="brand" href="#" aria-label="Klippa-Stick France Store — accueil">
-          <img src="asset-01.webp" alt="Logo Klippa-Stick France Store" />
-          <span class="bname"><strong>Klippa-Stick</strong><span>FRANCE STORE</span></span>
+        <a class="brand" href="#" aria-label="Clipia-Stick France Store — accueil">
+          <img src="asset-01.webp" alt="Clipia-Stick — France Store" />
         </a>
         <form class="search" id="searchForm" role="search">
           <input type="search" id="searchInput" placeholder="Rechercher un produit, une matière, un style…" aria-label="Rechercher un produit" />
@@ -429,11 +431,8 @@
         <div class="foot-grid">
           <div>
             <div class="foot-brand">
-              <img src="asset-02.webp" alt="Logo Klippa-Stick France Store" />
-              <div>
-                <span class="bname"><strong>Klippa-Stick</strong><span>FRANCE STORE</span></span>
-                <p>La rénovation adhésive, simple, belle et sans travaux. Dalles, papiers peints et films décoratifs qui se collent partout.</p>
-              </div>
+              <img src="asset-02.webp" alt="Clipia-Stick — France Store" />
+              <p>La rénovation adhésive, simple, belle et sans travaux. Dalles, papiers peints et films décoratifs qui se collent partout.</p>
             </div>
             <div class="pay-chips" aria-label="Moyens de paiement acceptés">
               <span>CB</span><span>VISA</span><span>MASTERCARD</span><span>PAYPAL</span><span>APPLE PAY</span>
@@ -465,7 +464,7 @@
           </div>
         </div>
         <div class="foot-bar">
-          <span>© 2026 Klippa-Stick France Store — Clipia Studio. Tous droits réservés.</span>
+          <span>© 2026 Clipia-Stick France Store — Clipia Studio. Tous droits réservés.</span>
           <span>Prix TTC — TVA non applicable, art. 293 B du CGI.</span>
         </div>
       </div>
@@ -513,11 +512,23 @@
     <script>
       "use strict";
       /* ============================================================
-         KLIPPA-STICK FRANCE STORE — catalogue
+         CLIPIA-STICK FRANCE STORE — catalogue
          Pour ajouter un produit : copiez un bloc { … } ci-dessous,
          renseignez sa catégorie, son prix et, quand le lien de
          paiement Stripe de l'article est créé, collez-le dans
          "stripe" : le bouton « Acheter » l'ouvrira directement.
+         CONSIGNE VISUELLE (Fab) : l'image principale ("img") et la
+         première photo de la galerie montrent toujours le produit
+         POSÉ, rendu fini dans une pièce — jamais le produit tel
+         qu'il est présenté à la vente (packshot, pile, rouleau).
+         Le packshot et la photo de pose vont en fin de galerie.
+         CONSIGNE CATÉGORIES (Fab) : un produit utilisable dans
+         plusieurs catégories (sol, mur, plan de travail, outils)
+         est présent dans CHACUNE d'elles. Pour cela, ajoutez
+         "cats" : ["sol","murs",…] (la catégorie principale reste
+         dans "cat") et, si besoin, "catImg" : { "murs": "…" }
+         pour afficher une image de situation adaptée à chaque
+         catégorie (ex. pièce en usage mural dans « Murs »).
          ============================================================ */
       var CATEGORIES = [
         { id: "sol",    nom: "Revêtement de sol", img: "asset-03.jpg",  tag: "Dalles & lames adhésives" },
@@ -532,10 +543,10 @@
           id: "panneaux-marbre-noir-or-20",
           cat: "murs",
           nom: "Panneaux muraux 3D marbre noir et or — lot de 20 pièces",
-          spec: "Mousse auto-adhésive · Effet marbre noir à veines dorées · Salon, cuisine, chambre, salle de bain",
+          spec: "Mousse auto-adhésive · Effet marbre noir à veines dorées · Panneau 30 × 60 cm · Lot de 20 pièces couvrant 3,6 m² · Salon, cuisine, chambre, salle de bain",
           prix: 38.99,
           ancien: null,
-          unite: "le lot de 20 pièces · soit 1,95 € / pièce",
+          unite: "le lot de 20 pièces · 3,6 m² · environ 10,83 €/m² · soit 1,95 € / pièce",
           badge: "Nouveau",
           img: "asset-07.webp",
           galerie: [
@@ -547,8 +558,10 @@
           ],
           video: "asset-13.mp4",
           stripe: "https://buy.stripe.com/28E14ndkBdAl83e1Ls4F20G",
-          desc: "Transformez un mur entier en pièce maîtresse : ces panneaux muraux en mousse auto-adhésifs reprennent l'effet marbre noir profond traversé de veines dorées, pour un rendu haut de gamme sans artisan et sans chantier. Vendus en lot de 20 pièces, coloris unique noir et or, ils se posent un par un, bord à bord. La pose est simple : décollez le film au dos, collez, lissez. Parfaits pour un mur d'accent au salon, un fond de télé, une chambre, une cuisine ou une salle de bain.",
+          desc: "Transformez un mur entier en pièce maîtresse : ces panneaux muraux en mousse auto-adhésifs reprennent l'effet marbre noir profond traversé de veines dorées, pour un rendu haut de gamme sans artisan et sans chantier. Chaque panneau mesure 30 × 60 cm, soit 0,18 m² par panneau. Le lot de 20 pièces couvre 3,6 m², soit environ 10,83 €/m². Vendus en lot de 20 pièces, coloris unique noir et or, ils se posent un par un, bord à bord. La pose est simple : décollez le film au dos, collez, lissez. Parfaits pour un mur d'accent au salon, un fond de télé, une chambre, une cuisine ou une salle de bain.",
           points: [
+            "Chaque panneau : 30 × 60 cm (0,18 m² par panneau)",
+            "Lot de 20 pièces couvrant 3,6 m² — environ 10,83 €/m²",
             "Lot de 20 pièces — coloris unique : marbre noir à veines dorées",
             "Panneaux en mousse auto-adhésifs : aucune colle ni outillage lourd",
             "Pose en 3 gestes : décollez le film au dos, collez, lissez",
@@ -560,65 +573,76 @@
         {
           id: "dalles-vinyle-noir-gris-54",
           cat: "sol",
+          cats: ["sol", "murs"],
           nom: "Dalles de sol vinyle marbre noir et gris — lot de 54 pièces (4,9 m²)",
-          spec: "Vinyle auto-adhésif · Effet marbre noir et gris · Lot de 54 pièces couvrant 4,9 m² · Découpable sur mesure",
+          spec: "Vinyle auto-adhésif · Effet marbre noir et gris · Dalle 30 × 30 cm · Lot de 54 pièces couvrant 4,9 m² · Pose au sol et au mur · Découpable sur mesure",
           prix: 63.43,
           ancien: null,
           unite: "le lot de 54 pièces · 4,9 m² · environ 12,94 €/m²",
           badge: "Nouveau",
           img: "asset-14.webp",
+          catImg: { murs: "asset-15.webp" },
           galerie: [
-            "asset-15.webp",
             "asset-16.webp",
             "asset-17.webp",
             "asset-18.webp",
-            "asset-19.webp"
+            "asset-19.webp",
+            "asset-20.webp"
           ],
-          video: "asset-20.mp4",
+          video: "asset-21.mp4",
           stripe: "https://buy.stripe.com/fZueVd5S954fSV6dua4F20H",
-          desc: "Refaites votre sol sans casser l'ancien : ce revêtement de sol vinyle auto-adhésif effet marbre noir et gris se pose dalle par dalle, directement sur un sol propre et lisse. Le lot de 54 pièces couvre 4,9 m², soit environ 12,94 €/m². Chaque dalle se découpe sur mesure au cutter pour épouser les angles, les plinthes et les passages de porte. Idéal pour le salon, la cuisine et la salle de bain.",
+          desc: "Refaites votre sol sans casser l'ancien : ce revêtement vinyle auto-adhésif effet marbre noir et gris se pose dalle par dalle, directement sur un sol propre et lisse — et il se pose aussi au mur, en crédence de cuisine ou en habillage de salle de bain. Chaque dalle mesure 30 × 30 cm, soit 0,09 m² par dalle. Le lot de 54 pièces couvre 4,9 m², soit environ 12,94 €/m². Chaque dalle se découpe sur mesure au cutter pour épouser les angles, les plinthes et les passages de porte. Idéal pour le salon, la cuisine et la salle de bain, au sol comme au mur.",
           points: [
+            "Chaque dalle : 30 × 30 cm (0,09 m² par dalle)",
             "Lot de 54 pièces couvrant 4,9 m² — environ 12,94 €/m²",
             "Effet marbre noir et gris, coloris sobres qui vont avec tout",
             "Vinyle auto-adhésif : décollez, collez, lissez — sans colle",
+            "Pose au sol ET au mur : crédence, salle de bain, mur d'accent",
             "Découpable sur mesure au cutter pour les angles et les bords",
             "Salon, cuisine, salle de bain, entrée",
-            "Pose sur sol lisse, propre et sec pour une tenue durable"
+            "Pose sur surface lisse, propre et sèche pour une tenue durable"
           ]
         },
         {
           id: "rouleau-marbre-epais-25",
           cat: "murs",
+          cats: ["sol", "murs"],
           nom: "Rouleau marbre extra épais 2,5 mm — sol et mur",
-          spec: "Adhésif effet marbre blanc à veines grises · Extra épais 2,5 mm · Pour sol et mur · Cuisine, salle de bain, salon",
+          spec: "Vinyle adhésif extra épais 2,5 mm · Effet marbre blanc à veines grises · Rouleau 40 cm × 3 m couvrant 1,2 m² · Pose au sol et au mur · Cuisine, salle de bain, salon",
           prix: 21.48,
           ancien: null,
-          unite: "le rouleau",
+          unite: "le rouleau · 1,2 m² · environ 17,90 €/m²",
           badge: "Nouveau",
-          img: "asset-21.webp",
+          img: "asset-22.webp",
+          catImg: { sol: "asset-23.webp" },
           galerie: [
-            "asset-22.webp",
-            "asset-23.webp",
             "asset-24.webp",
             "asset-25.webp",
-            "asset-26.webp"
+            "asset-26.webp",
+            "asset-27.webp",
+            "asset-28.webp"
           ],
-          video: "asset-27.mp4",
+          video: "asset-29.mp4",
           stripe: "https://buy.stripe.com/14A5kDeoFcwH1EQ1Ls4F20I",
-          desc: "Un seul rouleau pour changer une pièce : cet adhésif effet marbre blanc à veines grises douces est extra épais (2,5 mm) et se pose aussi bien au sol qu'au mur. La pose est simple : décollez, collez, lissez progressivement pour chasser les bulles d'air. Parfait pour rafraîchir une cuisine, une salle de bain ou un salon, sans travaux et sans poussière.",
+          desc: "Le marbre blanc qui change tout, en un seul rouleau : cet adhésif effet marbre blanc à veines grises douces est extra épais (2,5 mm) et se pose aussi bien au sol qu'au mur, pour un rendu fini lumineux qui saute aux yeux dès la porte franchie. Le rouleau mesure 40 cm × 3 m et couvre 1,2 m², soit environ 17,90 €/m². Au salon, il habille un mur entier façon pierre noble ; en cuisine, il devient une crédence élégante ; en salle de bain, il couvre sol et murs d'un marbre continu, sans joints de carrelage. La pose est simple : décollez le film au dos, collez, lissez progressivement pour chasser les bulles d'air. Aucune colle, aucun chantier, aucune poussière — vous déroulez, vous posez, la pièce est transformée.",
           points: [
-            "Effet marbre blanc à veines grises douces",
-            "Extra épais : 2,5 mm, pour sol et mur",
-            "Pose simple : décollez, collez, lissez",
-            "Cuisine, salle de bain, salon, chambre",
-            "Se découpe au cutter pour s'adapter à votre surface",
-            "Pose sur surface lisse, propre et sèche pour une tenue durable"
+            "Rouleau : 40 cm × 3 m — couvre 1,2 m², environ 17,90 €/m²",
+            "Effet marbre blanc à veines grises douces — rendu pierre noble, lumineux et haut de gamme",
+            "Extra épais : 2,5 mm, plus couvrant et plus agréable sous les pieds qu'un adhésif fin",
+            "Pose au sol ET au mur : une seule référence pour toute la pièce",
+            "Pose en 3 gestes : décollez le film au dos, collez, lissez",
+            "Cuisine, salle de bain, salon, chambre, entrée",
+            "Se découpe au cutter pour épouser les angles, les plinthes et les contours",
+            "Pose sur surface lisse, propre et sèche pour une tenue durable",
+            "Entretien simple : un passage d'éponge humide suffit"
           ]
         }
         /* Les produits suivants seront ajoutés un par un, à la sélection
            de Fab. Pour ajouter un produit, copiez un bloc { id, cat, nom,
            spec, prix, ancien, unite, badge, img, galerie, video, stripe,
-           desc, points } dans ce tableau. */
+           desc, points } dans ce tableau. Rappel consigne : "img" = la
+           photo du produit posé, rendu fini (jamais le packshot) ; la
+           galerie commence par les pièces finies, packshot en dernier. */
       ];
 
       var state = { cat: "tous", q: "", favOnly: false };
@@ -628,6 +652,16 @@
 
       function fmt(n){ return n.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €"; }
       function byId(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
+      /* Un produit peut vivre dans plusieurs catégories ("cats") ;
+         "cat" reste sa catégorie principale. */
+      function catsOf(p){ return p.cats && p.cats.length ? p.cats : [p.cat]; }
+      function inCat(p, cat){ return cat==="tous" || catsOf(p).indexOf(cat)!==-1; }
+      /* Image principale adaptée à la catégorie affichée (situation
+         murale dans « Murs », situation au sol dans « Revêtement de sol »). */
+      function imgFor(p, cat){
+        if (cat && cat!=="tous" && p.catImg && p.catImg[cat]) return p.catImg[cat];
+        return p.img;
+      }
       function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
       var grid = document.getElementById("grid"),
@@ -663,7 +697,7 @@
       }
       function buildCatTiles(){
         document.getElementById("catGrid").innerHTML = CATEGORIES.map(function(c){
-          var n = PRODUCTS.filter(function(p){ return p.cat===c.id; }).length;
+          var n = PRODUCTS.filter(function(p){ return inCat(p, c.id); }).length;
           return '<button type="button" class="cat-tile" data-tile="'+c.id+'">' +
             '<img src="'+c.img+'" alt="'+esc(c.nom)+'" loading="lazy" />' +
             '<span class="ct-in"><b>'+c.nom+'</b><small>'+c.tag+(n>0 ? ' · '+n+' produit'+(n>1?"s":"") : ' · Bientôt disponible')+'</small><br /><span class="ct-arrow">Découvrir →</span></span></button>';
@@ -686,9 +720,9 @@
       function visibleProducts(){
         return PRODUCTS.filter(function(p){
           if (state.favOnly && !favs[p.id]) return false;
-          if (state.cat!=="tous" && p.cat!==state.cat) return false;
+          if (!inCat(p, state.cat)) return false;
           if (state.q){
-            var hay = (p.nom+" "+p.spec+" "+CATNOM[p.cat]).toLowerCase();
+            var hay = (p.nom+" "+p.spec+" "+catsOf(p).map(function(c){ return CATNOM[c]; }).join(" ")).toLowerCase();
             if (hay.indexOf(state.q.toLowerCase())===-1) return false;
           }
           return true;
@@ -698,15 +732,15 @@
         var list = visibleProducts();
         var noProducts = PRODUCTS.length===0;
         var catEmpty = state.cat!=="tous" && !state.q && !state.favOnly &&
-          PRODUCTS.filter(function(p){ return p.cat===state.cat; }).length===0;
+          PRODUCTS.filter(function(p){ return inCat(p, state.cat); }).length===0;
         document.getElementById("soonBox").hidden = !((noProducts || catEmpty) && list.length===0);
         resCount.textContent = (noProducts || catEmpty) ? "Produits bientôt disponibles" : list.length + " produit" + (list.length>1?"s":"") +
           (state.favOnly ? " dans vos favoris" : state.cat!=="tous" ? " dans « " + CATNOM[state.cat] + " »" : " au catalogue") +
           (state.q ? " pour « " + state.q + " »" : "");
         emptyBox.hidden = list.length>0 || noProducts || catEmpty;
         grid.innerHTML = list.map(function(p){
-          return '<article class="card">' +
-            '<div class="ph"><img src="'+p.img+'" alt="'+esc(p.nom)+'" loading="lazy" />' +
+          return '<article class="card" data-open="'+p.id+'" tabindex="0" role="button" aria-label="Voir la fiche produit : '+esc(p.nom)+'">' +
+            '<div class="ph"><img src="'+imgFor(p, state.cat)+'" alt="'+esc(p.nom)+'" loading="lazy" />' +
               (p.badge ? '<span class="badge'+(p.badgeRose?" rose":"")+'">'+p.badge+'</span>' : '') +
               '<button type="button" class="fav'+(favs[p.id]?" on":"")+'" data-fav="'+p.id+'" aria-label="Ajouter aux favoris">' +
                 '<svg viewBox="0 0 24 24" fill="'+(favs[p.id]?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></button>' +
@@ -722,21 +756,43 @@
                 'Ajouter au panier</button>' +
             '</div></article>';
         }).join("");
-        grid.querySelectorAll("[data-add]").forEach(function(b){ b.addEventListener("click", function(){ addToCart(b.getAttribute("data-add"), 1); }); });
-        grid.querySelectorAll("[data-more]").forEach(function(b){ b.addEventListener("click", function(){ openProduct(b.getAttribute("data-more")); }); });
-        grid.querySelectorAll("[data-fav]").forEach(function(b){ b.addEventListener("click", function(){
+        grid.querySelectorAll("[data-add]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); addToCart(b.getAttribute("data-add"), 1); }); });
+        grid.querySelectorAll("[data-more]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); openProduct(b.getAttribute("data-more")); }); });
+        grid.querySelectorAll("[data-fav]").forEach(function(b){ b.addEventListener("click", function(e){
+          e.stopPropagation();
           var id = b.getAttribute("data-fav");
           favs[id] = !favs[id];
           showToast(favs[id] ? "Ajouté à vos favoris" : "Retiré de vos favoris");
           render();
         }); });
+        grid.querySelectorAll("[data-open]").forEach(function(card){
+          card.addEventListener("click", function(e){
+            if (e.target.closest("button")) return;
+            openProduct(card.getAttribute("data-open"));
+          });
+          card.addEventListener("keydown", function(e){
+            if ((e.key==="Enter" || e.key===" ") && e.target===card){
+              e.preventDefault();
+              openProduct(card.getAttribute("data-open"));
+            }
+          });
+        });
       }
 
       /* ---------- Fiche produit ---------- */
       var productModal = document.getElementById("productModal");
       function openProduct(id){
         var p = byId(id); if (!p) return;
-        var gal = p.galerie && p.galerie.length ? p.galerie : [p.img];
+        var gal = p.galerie && p.galerie.length ? p.galerie.slice() : [p.img];
+        /* Ouverte depuis une catégorie secondaire (ex. « Murs » pour un
+           produit sol + mur), la fiche démarre sur l'image de situation
+           de cette catégorie. */
+        var lead = imgFor(p, state.cat);
+        if (lead !== p.img){
+          var li = gal.indexOf(lead);
+          if (li > 0){ gal.splice(li, 1); gal.unshift(lead); }
+          else if (li === -1){ gal.unshift(lead); }
+        }
         var qtyOpts = "";
         for (var qi=1; qi<=95; qi++) qtyOpts += '<option value="'+qi+'">'+qi+'</option>';
         document.getElementById("productDetail").innerHTML =
@@ -745,7 +801,7 @@
               return '<button type="button" data-thumb="'+g+'" class="'+(i===0?"on":"")+'" aria-label="Voir le visuel '+(i+1)+'"><img src="'+g+'" alt="" loading="lazy" /></button>';
             }).join("")+'</div>' : '') +
           '</div>' +
-          '<div class="p-in"><span class="p-cat">'+CATNOM[p.cat]+'</span>' +
+          '<div class="p-in"><span class="p-cat">'+catsOf(p).map(function(c){ return CATNOM[c]; }).join(" · ")+'</span>' +
           '<h3>'+p.nom+'</h3><p class="p-spec">'+p.spec+'</p>' +
           '<p class="p-desc">'+p.desc+'</p>' +
           '<ul>'+p.points.map(function(x){ return "<li>"+x+"</li>"; }).join("")+'</ul>' +
@@ -885,7 +941,7 @@
           titre: "Conditions générales de vente",
           html:
           "<h4>Article 1 — Objet et champ d'application</h4>" +
-          "<p>Les présentes conditions générales de vente (CGV) régissent les ventes conclues entre Clipia Studio, ci-après « le Vendeur », et tout consommateur, ci-après « le Client », sur la boutique en ligne Klippa-Stick France Store accessible à l'adresse boutique.clipiax10-ultra.com. Toute commande implique l'acceptation pleine et entière des présentes CGV, qui prévalent sur tout autre document.</p>" +
+          "<p>Les présentes conditions générales de vente (CGV) régissent les ventes conclues entre Clipia Studio, ci-après « le Vendeur », et tout consommateur, ci-après « le Client », sur la boutique en ligne Clipia-Stick France Store accessible à l'adresse boutique.clipiax10-ultra.com. Toute commande implique l'acceptation pleine et entière des présentes CGV, qui prévalent sur tout autre document.</p>" +
           "<h4>Article 2 — Produits</h4>" +
           "<p>Les produits proposés sont des revêtements adhésifs et accessoires de rénovation intérieure : dalles et lames adhésives de sol, papiers peints et stickers adhésifs, films décoratifs pour plans de travail et meubles, panneaux muraux adhésifs et outils de pose. Les photographies et descriptions présentent les produits avec le plus de fidélité possible ; de légères variations de teinte peuvent exister entre les visuels et le produit livré, notamment selon les écrans et les séries de fabrication.</p>" +
           "<h4>Article 3 — Prix</h4>" +
@@ -917,13 +973,13 @@
           titre: "Mentions légales",
           html:
           "<h4>Éditeur de la boutique</h4>" +
-          "<p>Klippa-Stick France Store est édité par Clipia Studio.<br />Adresse : 08160 Flize, France.<br />Téléphone : 07 51 88 06 50.<br />E-mail : contact@clipiax10-ultra.com.<br />Directeur de la publication : Clipia Studio.</p>" +
+          "<p>Clipia-Stick France Store est édité par Clipia Studio.<br />Adresse : 08160 Flize, France.<br />Téléphone : 07 51 88 06 50.<br />E-mail : contact@clipiax10-ultra.com.<br />Directeur de la publication : Clipia Studio.</p>" +
           "<h4>Statut fiscal</h4>" +
           "<p>TVA non applicable, art. 293 B du CGI (franchise en base de TVA).</p>" +
           "<h4>Hébergement</h4>" +
           "<p>La boutique est hébergée par GitHub Pages, un service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Les paiements sont traités par Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Dublin 2, Irlande.</p>" +
           "<h4>Propriété intellectuelle</h4>" +
-          "<p>Le logo Klippa-Stick France Store, les textes et la mise en page de cette boutique sont protégés par le droit d'auteur. Toute reproduction sans autorisation écrite de Clipia Studio est interdite.</p>" +
+          "<p>Le logo Clipia-Stick France Store, les textes et la mise en page de cette boutique sont protégés par le droit d'auteur. Toute reproduction sans autorisation écrite de Clipia Studio est interdite.</p>" +
           "<h4>Contact</h4>" +
           "<p>Pour toute question relative à une commande ou à la boutique : 07 51 88 06 50 (7 j/7) ou contact@clipiax10-ultra.com.</p>"
         },
@@ -944,7 +1000,7 @@
       function openLegal(key){
         var l = LEGAL[key]; if (!l) return;
         document.getElementById("legalContent").innerHTML =
-          "<h3>" + l.titre + "</h3><p class='upd'>Klippa-Stick France Store — Clipia Studio · Dernière mise à jour : décembre 2026</p>" + l.html;
+          "<h3>" + l.titre + "</h3><p class='upd'>Clipia-Stick France Store — Clipia Studio · Dernière mise à jour : décembre 2026</p>" + l.html;
         legalModal.classList.add("show");
         legalModal.querySelector(".modal-box").scrollTop = 0;
       }
