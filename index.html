@@ -194,9 +194,6 @@
       .viz-surf{margin-top:10px;color:var(--mut);font-size:.9rem}
       .viz-surf b{color:var(--cyn);font-size:1.05rem}
       .viz-prods{display:grid;gap:8px;max-height:308px;overflow:auto;padding-right:2px}
-.viz-sel-label{display:block;font-weight:700;font-size:.9rem;margin:0 0 8px}
-.viz-select{width:100%;background:#141126;border:1px solid var(--line2);color:var(--txt);border-radius:12px;padding:12px;font-size:.95rem;font-weight:700;margin-bottom:10px;min-height:48px;cursor:pointer}
-.viz-select:focus-visible{outline:2px solid var(--cyn);outline-offset:2px}
       .viz-prod{display:flex;align-items:center;gap:12px;text-align:left;background:#141126;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--txt);width:100%}
       .viz-prod:hover{border-color:var(--line2)}
       .viz-prod.on{border-color:var(--cyn);background:#181331}
@@ -207,6 +204,12 @@
       .viz-prod .vp-price{font-weight:900;color:var(--cyn);white-space:nowrap;font-size:.92rem}
       .viz-view{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a0817;aspect-ratio:4/3}
       .viz-view img{width:100%;height:100%;object-fit:cover}
+      .viz-view video{width:100%;height:100%;object-fit:cover;background:#000}
+      .viz-media-btn{width:100%;margin-top:10px}
+      .viz-media-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+      .viz-media-choices[hidden]{display:none}
+      .viz-media-choices button{border:1px solid var(--line2);background:#141126;color:#ddd8f7;border-radius:10px;min-height:40px;font-weight:700;font-size:.85rem;padding:6px 8px}
+      .viz-media-remove{width:100%;margin-top:8px;border:1px solid var(--line2);background:transparent;color:var(--mut2);border-radius:10px;min-height:36px;font-weight:600;font-size:.82rem;padding:6px 8px}
       .viz-tag{position:absolute;top:10px;left:10px;background:rgba(8,6,18,.78);border:1px solid var(--line2);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.1em;padding:5px 11px;border-radius:99px}
       .viz-tag.apres{background:var(--grad);border-color:transparent}
       .viz-ab{display:flex;gap:8px;margin-top:10px}
@@ -334,6 +337,33 @@
       .addr-box{flex:1;min-width:200px;display:flex;align-items:center;background:#17132e;border:1px solid var(--line2);border-radius:11px;padding:0 15px;min-height:48px;font-weight:800;color:var(--cyn);font-size:.95rem;word-break:break-all}
       .addr-row .btn{justify-content:center}
 
+      /* Espace client (compte Supabase) */
+      .modal-box.auth-box{width:min(460px,100vw)}
+      .auth{padding:30px 30px 34px}
+      .auth h3{margin:0 34px 6px 0;font-size:1.4rem}
+      .auth .auth-sub{color:var(--mut);font-size:.9rem;line-height:1.55;margin:0 0 18px}
+      .auth-tabs{display:flex;border:1px solid var(--line2);border-radius:11px;overflow:hidden;margin-bottom:18px}
+      .auth-tabs button{flex:1;background:#141126;border:none;color:#ddd8f7;font-weight:700;font-size:.92rem;min-height:44px}
+      .auth-tabs button.on{background:var(--grad);color:#fff}
+      .auth-field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+      .auth-field label{font-size:.82rem;font-weight:700;color:var(--mut)}
+      .auth-field input{background:#17132e;border:1px solid var(--line2);border-radius:10px;color:var(--txt);padding:0 13px;min-height:48px;font-size:1rem;outline:none;width:100%}
+      .auth-field input:focus{border-color:var(--vio2)}
+      .auth-msg{border-radius:11px;padding:11px 14px;font-size:.88rem;line-height:1.5;margin-bottom:13px}
+      .auth-msg[hidden]{display:none}
+      .auth-msg.err{background:#2a1430;border:1px solid #fb7185;color:#ffe4e6}
+      .auth-msg.ok{background:#0e2a22;border:1px solid #34d399;color:#d1fae5}
+      .auth-submit{width:100%;justify-content:center}
+      .auth-or{display:flex;align-items:center;gap:12px;color:var(--mut2);font-size:.8rem;font-weight:700;margin:16px 0}
+      .auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:var(--line)}
+      .google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;background:#fff;color:#1f1f2e;border:none;border-radius:12px;min-height:50px;font-weight:800;font-size:.95rem}
+      .google-btn svg{width:20px;height:20px;flex:none}
+      .auth-link{background:none;border:none;color:var(--cyn);font-weight:700;font-size:.86rem;padding:4px 0;min-height:32px}
+      .auth-note{color:var(--mut2);font-size:.8rem;line-height:1.55;margin:10px 0 0;text-align:center}
+      .auth-account p{color:#c9c3e8;font-size:.93rem;line-height:1.6;margin:0 0 10px}
+      .auth-account .auth-mail{color:#fff;font-weight:800;word-break:break-all}
+      .auth-out{width:100%;margin-top:8px;background:#1a1533;color:#fff;border:1px solid var(--line2);border-radius:12px;min-height:50px;font-weight:800;font-size:.95rem}
+
       @media(max-width:1020px){
         .viz{grid-template-columns:1fr}
         .services{grid-template-columns:repeat(2,1fr)}
@@ -393,6 +423,10 @@
           </button>
         </form>
         <div class="head-actions">
+          <button class="hact" type="button" id="accountBtn" aria-label="Se connecter ou créer un compte">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>
+            <span class="lbl" id="accountLbl">Se connecter</span>
+          </button>
           <button class="hact" type="button" id="installBtn" aria-label="Installer l'application Clipia France Store">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
             <span class="lbl">Installer</span>
@@ -441,7 +475,7 @@
       <!-- Téléchargez l'application (QR code PWA) -->
       <section class="app-dl" aria-label="Téléchargez l'application">
         <div class="qr-frame">
-          <img src="asset-39.png" width="196" height="196" alt="QR code à scanner pour ouvrir la boutique Clipia-Stick sur votre téléphone : clipia-stick.clipiax10-ultra.com" />
+          <img src="asset-39.png" width="196" height="196" alt="QR code à scanner pour ouvrir la boutique Clipia-Stick sur votre téléphone : boutique.clipiax10-ultra.com" />
         </div>
         <div class="app-txt">
           <h2>Téléchargez l'application</h2>
@@ -450,7 +484,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
             Installer l'application
           </button>
-          <p class="app-url">Ou rendez-vous sur <b>clipia-stick.clipiax10-ultra.com</b> depuis votre téléphone.</p>
+          <p class="app-url">Ou rendez-vous sur <b>boutique.clipiax10-ultra.com</b> depuis votre téléphone.</p>
         </div>
       </section>
 
@@ -558,20 +592,31 @@
               </div>
             </div>
             <div class="viz-step">
-              <h3><span class="num">3</span>Choisissez votre produit</h3>
-              <label class="viz-sel-label" for="vizProdSelect">Produit à visualiser dans votre pièce</label>
-              <select id="vizProdSelect" class="viz-select" aria-label="Choisir le produit à visualiser"><option value="v-dalles-noir-gris" selected>Dalles de sol vinyle marbre noir et gris — lot de 54 pièces — lot couvrant 4,9 m² — 68,31 €</option><option value="v-rouleau-marbre">Rouleau marbre extra épais 2,5 mm — sol et mur — lot couvrant 1,2 m² — 23,13 €</option><option value="v-lames-grain-bois">Lames de sol vinyle grain de bois — lot de 36 pièces — lot couvrant 5,02 m² — dès 55,37 €</option><option value="v-lames-parquet-marron">Lames de sol vinyle effet parquet marron foncé — lot de 36 pièces — lot couvrant 5 m² — 60,19 €</option><option value="v-lames-imitation-bois">Lames de sol vinyle imitation bois — lot de 50 pièces — lot couvrant 3,48 m² — dès 46,26 €</option><option value="v-carreaux-bois-20">Carreaux de sol vinyle aspect bois 45 × 15 cm — lot de 20 pièces — lot couvrant 1,35 m² — dès 20,10 €</option><option value="v-carreaux-bois-40">Carreaux de sol vinyle aspect bois 45 × 15 cm — lot de 40 pièces — lot couvrant 2,7 m² — 50,82 €</option><option value="v-dalles-gris-72">Dalles de sol vinyle imitation bois gris minimaliste — lot de 72 pièces — lot couvrant 10,07 m² — 112,85 €</option><option value="v-planches-bois-18">Planches de sol vinyle aspect bois — lot de 18 pièces — lot couvrant 2,5 m² — dès 34,30 €</option><option value="v-planches-bois-36">Planches de sol vinyle aspect bois — lot de 36 pièces (coloris Brun) — lot couvrant 5 m² — 73,96 €</option></select>
-              <div class="viz-prods" id="vizProds"><button type="button" class="viz-prod on" data-vprod="v-dalles-noir-gris"><img src="asset-13.webp" alt="" loading="lazy" /><span class="vp-in"><b>Dalles de sol vinyle marbre noir et gris — lot de 54 pièces</b><small>Lot couvrant 4,9 m²</small></span><span class="vp-price">68,31 €</span></button><button type="button" class="viz-prod" data-vprod="v-rouleau-marbre"><img src="asset-19.webp" alt="" loading="lazy" /><span class="vp-in"><b>Rouleau marbre extra épais 2,5 mm — sol et mur</b><small>Lot couvrant 1,2 m²</small></span><span class="vp-price">23,13 €</span></button><button type="button" class="viz-prod" data-vprod="v-lames-grain-bois"><img src="asset-40.webp" alt="" loading="lazy" /><span class="vp-in"><b>Lames de sol vinyle grain de bois — lot de 36 pièces</b><small>Lot couvrant 5,02 m²</small></span><span class="vp-price">dès 55,37 €</span></button><button type="button" class="viz-prod" data-vprod="v-lames-parquet-marron"><img src="asset-45.webp" alt="" loading="lazy" /><span class="vp-in"><b>Lames de sol vinyle effet parquet marron foncé — lot de 36 pièces</b><small>Lot couvrant 5 m²</small></span><span class="vp-price">60,19 €</span></button><button type="button" class="viz-prod" data-vprod="v-lames-imitation-bois"><img src="asset-50.webp" alt="" loading="lazy" /><span class="vp-in"><b>Lames de sol vinyle imitation bois — lot de 50 pièces</b><small>Lot couvrant 3,48 m²</small></span><span class="vp-price">dès 46,26 €</span></button><button type="button" class="viz-prod" data-vprod="v-carreaux-bois-20"><img src="asset-55.webp" alt="" loading="lazy" /><span class="vp-in"><b>Carreaux de sol vinyle aspect bois 45 × 15 cm — lot de 20 pièces</b><small>Lot couvrant 1,35 m²</small></span><span class="vp-price">dès 20,10 €</span></button><button type="button" class="viz-prod" data-vprod="v-carreaux-bois-40"><img src="asset-55.webp" alt="" loading="lazy" /><span class="vp-in"><b>Carreaux de sol vinyle aspect bois 45 × 15 cm — lot de 40 pièces</b><small>Lot couvrant 2,7 m²</small></span><span class="vp-price">50,82 €</span></button><button type="button" class="viz-prod" data-vprod="v-dalles-gris-72"><img src="asset-60.webp" alt="" loading="lazy" /><span class="vp-in"><b>Dalles de sol vinyle imitation bois gris minimaliste — lot de 72 pièces</b><small>Lot couvrant 10,07 m²</small></span><span class="vp-price">112,85 €</span></button><button type="button" class="viz-prod" data-vprod="v-planches-bois-18"><img src="asset-65.webp" alt="" loading="lazy" /><span class="vp-in"><b>Planches de sol vinyle aspect bois — lot de 18 pièces</b><small>Lot couvrant 2,5 m²</small></span><span class="vp-price">dès 34,30 €</span></button><button type="button" class="viz-prod" data-vprod="v-planches-bois-36"><img src="asset-65.webp" alt="" loading="lazy" /><span class="vp-in"><b>Planches de sol vinyle aspect bois — lot de 36 pièces (coloris Brun)</b><small>Lot couvrant 5 m²</small></span><span class="vp-price">73,96 €</span></button></div>
+              <h3><span class="num">3</span>Le motif</h3>
+              <div class="viz-prods" id="vizProds"></div>
             </div>
           </div>
           <div>
             <div class="viz-view">
-              <img id="vizImg" src="asset-162.webp" alt="Votre pièce avant la pose du revêtement" />
+              <img id="vizImg" src="asset-177.webp" alt="Votre pièce avant la pose du revêtement" />
+              <video id="vizVideo" controls playsinline hidden></video>
               <span class="viz-tag" id="vizTag">AVANT</span>
             </div>
+            <button type="button" class="btn btn-grad viz-media-btn" id="vizAddMedia">Ajouter ma photo / ma vidéo</button>
+            <div class="viz-media-choices" id="vizMediaChoices" hidden>
+              <button type="button" id="vizBtnPhotoFile">Charger ma photo</button>
+              <button type="button" id="vizBtnPhotoCam">Prendre une photo</button>
+              <button type="button" id="vizBtnVideoFile">Charger ma vidéo</button>
+              <button type="button" id="vizBtnVideoCam">Filmer ma pièce</button>
+            </div>
+            <button type="button" class="viz-media-remove" id="vizRemoveMedia" hidden>Retirer ma photo / vidéo et revenir aux exemples</button>
+            <input type="file" id="vizFilePhoto" accept="image/*" hidden />
+            <input type="file" id="vizFilePhotoCam" accept="image/*" capture="environment" hidden />
+            <input type="file" id="vizFileVideo" accept="video/*" hidden />
+            <input type="file" id="vizFileVideoCam" accept="video/*" capture="environment" hidden />
             <div class="viz-ab">
               <button type="button" id="vizBtnAvant" class="on">Avant</button>
-              <button type="button" id="vizBtnApres" disabled>Après</button>
+              <button type="button" id="vizBtnApres">Après</button>
             </div>
             <div class="viz-calc">
               <table>
@@ -648,7 +693,7 @@
               <li>Vendeur : Clipia Studio</li>
               <li>08160 Flize, France</li>
               <li>Tél. : 07 51 88 06 50</li>
-              <li>clipia-stick.clipiax10-ultra.com</li>
+              <li>boutique.clipiax10-ultra.com</li>
               <li>TVA non applicable, art. 293 B du CGI</li>
             </ul>
           </div>
@@ -714,8 +759,51 @@
           <p class="inst-sub">L'installation met l'icône de la boutique sur votre écran d'accueil, comme une vraie application — gratuite, sans magasin d'applications, en moins d'une minute.</p>
           <div id="installBody"></div>
           <div class="addr-row">
-            <span class="addr-box">clipia-stick.clipiax10-ultra.com</span>
+            <span class="addr-box">boutique.clipiax10-ultra.com</span>
             <button class="btn btn-grad" type="button" id="copyAddrBtn">Copier l'adresse</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Espace client -->
+    <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-label="Espace client">
+      <div class="modal-box auth-box">
+        <button class="x-btn" type="button" data-close aria-label="Fermer">✕</button>
+        <div class="auth">
+          <h3>Espace client</h3>
+          <div id="authForms">
+            <p class="auth-sub">Connectez-vous ou créez un compte : votre panier est enregistré avec votre compte et vous le retrouvez à chaque visite, sur tous vos appareils.</p>
+            <div class="auth-tabs">
+              <button type="button" id="tabLogin" class="on">Se connecter</button>
+              <button type="button" id="tabSignup">Créer un compte</button>
+            </div>
+            <div class="auth-msg err" id="authErr" hidden></div>
+            <div class="auth-msg ok" id="authOk" hidden></div>
+            <form id="authForm" novalidate>
+              <div class="auth-field">
+                <label for="authEmail">Adresse e-mail</label>
+                <input type="email" id="authEmail" autocomplete="email" required placeholder="vous@exemple.fr" />
+              </div>
+              <div class="auth-field">
+                <label for="authPass">Mot de passe</label>
+                <input type="password" id="authPass" autocomplete="current-password" required placeholder="Votre mot de passe" />
+              </div>
+              <button class="btn btn-grad auth-submit" type="submit" id="authSubmit">Se connecter</button>
+            </form>
+            <button class="auth-link" type="button" id="authForgot">Mot de passe oublié ?</button>
+            <div class="auth-or">OU</div>
+            <button class="google-btn" type="button" id="googleBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.39 3.58v2.97h3.87c2.26-2.09 3.57-5.16 3.57-8.74z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.87-2.97c-1.08.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.29v3.07A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.31A7.2 7.2 0 0 1 4.89 12c0-.81.14-1.59.38-2.31V6.62H1.29a12 12 0 0 0 0 10.76l3.98-3.07z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.35.61 4.6 1.8l3.44-3.44A11.98 11.98 0 0 0 12 0 12 12 0 0 0 1.29 6.62l3.98 3.07C6.22 6.88 8.87 4.77 12 4.77z"/></svg>
+              Continuer avec Google
+            </button>
+            <p class="auth-note">Connexion Google : activation en cours sur la boutique. En attendant, connectez-vous avec votre e-mail et votre mot de passe.</p>
+          </div>
+          <div id="authAccount" class="auth-account" hidden>
+            <p>Vous êtes connecté avec l'adresse :</p>
+            <p class="auth-mail" id="accountEmail"></p>
+            <p>Votre panier est enregistré avec votre compte : il vous suit sur tous vos appareils et vous le retrouvez à chaque connexion.</p>
+            <button class="auth-out" type="button" id="signOutBtn">Se déconnecter</button>
           </div>
         </div>
       </div>
@@ -1642,7 +1730,7 @@
           titre: "Conditions générales de vente",
           html:
           "<h4>Article 1 — Objet et champ d'application</h4>" +
-          "<p>Les présentes conditions générales de vente (CGV) régissent les ventes conclues entre Clipia Studio, ci-après « le Vendeur », et tout consommateur, ci-après « le Client », sur la boutique en ligne Clipia-Stick France Store accessible à l'adresse clipia-stick.clipiax10-ultra.com. Toute commande implique l'acceptation pleine et entière des présentes CGV, qui prévalent sur tout autre document.</p>" +
+          "<p>Les présentes conditions générales de vente (CGV) régissent les ventes conclues entre Clipia Studio, ci-après « le Vendeur », et tout consommateur, ci-après « le Client », sur la boutique en ligne Clipia-Stick France Store accessible à l'adresse boutique.clipiax10-ultra.com. Toute commande implique l'acceptation pleine et entière des présentes CGV, qui prévalent sur tout autre document.</p>" +
           "<h4>Article 2 — Produits</h4>" +
           "<p>Les produits proposés sont des revêtements adhésifs et accessoires de rénovation intérieure : dalles et lames adhésives de sol, papiers peints et stickers adhésifs, films décoratifs pour plans de travail et meubles, panneaux muraux adhésifs et outils de pose. Les photographies et descriptions présentent les produits avec le plus de fidélité possible ; de légères variations de teinte peuvent exister entre les visuels et le produit livré, notamment selon les écrans et les séries de fabrication.</p>" +
           "<h4>Article 3 — Prix</h4>" +
@@ -1688,13 +1776,13 @@
           titre: "Confidentialité & cookies",
           html:
           "<h4>Données collectées</h4>" +
-          "<p>Cette boutique ne crée pas de compte client. Les seules données traitées sont celles nécessaires à une commande : identité, adresse de livraison, e-mail et téléphone, transmises lors du paiement sécurisé Stripe. Clipia Studio n'a jamais accès aux coordonnées bancaires.</p>" +
+          "<p>La boutique propose un compte client facultatif : si vous en créez un, votre adresse e-mail et le contenu de votre panier sont enregistrés dans notre base sécurisée (service d'authentification Supabase) pour que vous retrouviez votre panier à chaque visite, sur tous vos appareils. Votre mot de passe y est conservé chiffré : Clipia Studio n'y a jamais accès. Les autres données traitées sont celles nécessaires à une commande : identité, adresse de livraison, e-mail et téléphone, transmises lors du paiement sécurisé Stripe. Clipia Studio n'a jamais accès aux coordonnées bancaires.</p>" +
           "<h4>Utilisation</h4>" +
           "<p>Vos données servent uniquement à préparer, expédier et suivre votre commande, et à répondre à vos demandes. Elles ne sont ni vendues, ni louées, ni utilisées pour de la publicité de tiers.</p>" +
           "<h4>Vos droits</h4>" +
           "<p>Conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition sur vos données. Pour l'exercer : contact@clipiax10-ultra.com ou 07 51 88 06 50. Vous pouvez également introduire une réclamation auprès de la CNIL (www.cnil.fr).</p>" +
           "<h4>Cookies</h4>" +
-          "<p>Cette boutique n'utilise pas de cookies de suivi ou de publicité. Le panier et les favoris fonctionnent uniquement dans votre navigateur, le temps de votre visite, sans transmission à un serveur.</p>"
+          "<p>Cette boutique n'utilise pas de cookies de suivi ou de publicité. Si vous êtes connecté à votre compte, un jeton de session est conservé dans votre navigateur pour vous reconnaître à la visite suivante, et votre panier est enregistré sur votre compte. Sans compte, le panier et les favoris restent dans votre navigateur, le temps de votre visite.</p>"
         }
       };
       var legalModal = document.getElementById("legalModal");
@@ -1740,13 +1828,20 @@
         { id: "bain",    nom: "Salle de bain", avant: "asset-27.webp" }
       ];
       var VIZ_PRODUCTS = [
+        /* ---- PLAN DE TRAVAIL : premier avant/après affiché à l'ouverture ---- */
+        { id: "v-plan-marbre", types: ["sol"], fiche: "papier-contact-marbre-plan-travail",
+          nom: "Papier contact marbre pour plan de travail — 45 cm × 3 m", couv: 1.35, prix: 36.20, apartir: false,
+          img: "asset-142.webp",
+          pieces: { cuisine: "asset-142.webp" },
+          avantPieces: { cuisine: "asset-177.webp" },
+          avantImg: "asset-177.webp" },
         /* ---- SOL ---- */
         { id: "v-dalles-noir-gris", types: ["sol"], fiche: "dalles-vinyle-noir-gris-54",
           nom: "Dalles de sol vinyle marbre noir et gris — lot de 54 pièces", couv: 4.9, prix: 68.31, apartir: false,
           img: "asset-13.webp",
           pieces: { salon: "asset-13.webp", cuisine: "asset-14.webp", bain: "asset-15.webp" },
-          avantPieces: { salon: "asset-162.webp", cuisine: "asset-95.webp", bain: "asset-96.webp" },
-          avantImg: "asset-162.webp" },
+          avantPieces: { salon: "asset-125.webp", cuisine: "asset-95.webp", bain: "asset-96.webp" },
+          avantImg: "asset-125.webp" },
         { id: "v-rouleau-marbre", types: ["sol", "mur"], fiche: "rouleau-marbre-epais-25",
           nom: "Rouleau marbre extra épais 2,5 mm — sol et mur", couv: 1.2, prix: 23.13, apartir: false,
           img: "asset-19.webp",
@@ -1830,7 +1925,7 @@
           avantPieces: {}, avantImg: "asset-124.webp" }
       ];
 
-      var viz = { room: "salon", type: "sol", mode: "dims", prod: "v-dalles-noir-gris", view: "avant", touched: false };
+      var viz = { room: "cuisine", type: "sol", mode: "dims", prod: "v-plan-marbre", view: "avant", touched: false, media: null };
       var vizImg = document.getElementById("vizImg"),
           vizTag = document.getElementById("vizTag");
 
@@ -1863,19 +1958,7 @@
       function vizRenderProds(){
         var box = document.getElementById("vizProds");
         var list = VIZ_PRODUCTS.filter(function(p){ return p.types.indexOf(viz.type) !== -1; });
-        list.sort(function(a, b){
-          var ra = (a.pieces && a.pieces[viz.room]) ? 0 : 1;
-          var rb = (b.pieces && b.pieces[viz.room]) ? 0 : 1;
-          return ra - rb;
-        });
         if (!list.some(function(p){ return p.id === viz.prod; })) viz.prod = list[0].id;
-        var sel = document.getElementById("vizProdSelect");
-        if (sel){
-          sel.innerHTML = list.map(function(p){
-            return '<option value="' + p.id + '">' + p.nom + ' — lot couvrant ' + vizFmtM2(p.couv) + ' — ' + (p.apartir ? "dès " : "") + fmt(p.prix) + '</option>';
-          }).join("");
-          sel.value = viz.prod;
-        }
         box.innerHTML = list.map(function(p){
           return '<button type="button" class="viz-prod' + (p.id===viz.prod ? " on" : "") + '" data-vprod="' + p.id + '">' +
             '<img src="' + vizApresImg(p) + '" alt="" loading="lazy" />' +
@@ -1886,7 +1969,6 @@
           b.addEventListener("click", function(){
             viz.prod = b.getAttribute("data-vprod");
             viz.touched = true;
-            viz.view = "apres";
             vizUpdate();
           });
         });
@@ -1897,15 +1979,20 @@
         document.getElementById("vizDimBLabel").textContent = viz.type === "sol" ? "Largeur (m)" : "Hauteur (m)";
         document.getElementById("vizDims").hidden = viz.mode !== "dims";
         document.getElementById("vizDirect").hidden = viz.mode !== "direct";
-        /* Image avant / après */
-        var showApres = viz.view === "apres" && viz.touched && p;
-        vizImg.src = showApres ? vizApresImg(p) : vizAvantImg(p);
-        vizImg.alt = showApres ? ("Votre " + room.nom.toLowerCase() + " après la pose : " + p.nom) : ("Votre " + room.nom.toLowerCase() + " avant la pose du revêtement");
-        vizTag.textContent = showApres ? "APRÈS" : "AVANT";
-        vizTag.classList.toggle("apres", !!showApres);
+        /* Image avant / après : toujours l'avant d'abord, l'après seulement au clic.
+           Si le client a chargé sa photo/vidéo, elle reste affichée. */
+        var showApres = viz.view === "apres" && p;
+        if (viz.media) {
+          vizTag.textContent = viz.media.kind === "video" ? "MA VIDÉO" : "MA PHOTO";
+          vizTag.classList.remove("apres");
+        } else {
+          vizImg.src = showApres ? vizApresImg(p) : vizAvantImg(p);
+          vizImg.alt = showApres ? ("Votre " + room.nom.toLowerCase() + " après la pose : " + p.nom) : ("Votre " + room.nom.toLowerCase() + " avant la pose du revêtement");
+          vizTag.textContent = showApres ? "APRÈS" : "AVANT";
+          vizTag.classList.toggle("apres", !!showApres);
+        }
         document.getElementById("vizBtnAvant").classList.toggle("on", !showApres);
         document.getElementById("vizBtnApres").classList.toggle("on", !!showApres);
-        document.getElementById("vizBtnApres").disabled = !viz.touched;
         /* Surface */
         var surf = vizSurface();
         document.getElementById("vizSurfDims").textContent = isNaN(surf) ? "—" : vizFmtM2(surf);
@@ -1953,13 +2040,53 @@
       });
       /* Avant / Après */
       document.getElementById("vizBtnAvant").addEventListener("click", function(){ viz.view = "avant"; vizUpdate(); });
-      document.getElementById("vizBtnApres").addEventListener("click", function(){ if (viz.touched){ viz.view = "apres"; vizUpdate(); } });
-      document.getElementById("vizProdSelect").addEventListener("change", function(){
-        viz.prod = this.value;
-        viz.touched = true;
-        viz.view = "apres";
+      document.getElementById("vizBtnApres").addEventListener("click", function(){ viz.view = "apres"; vizUpdate(); });
+      /* Photo / vidéo du client : lecture 100 % locale (objet URL en mémoire, aucun envoi serveur) */
+      var vizVideo = document.getElementById("vizVideo");
+      function vizShowMedia(kind, file){
+        if (!file) return;
+        if (viz.media) URL.revokeObjectURL(viz.media.url);
+        var url = URL.createObjectURL(file);
+        viz.media = { kind: kind, url: url };
+        if (kind === "video") {
+          vizImg.hidden = true;
+          vizVideo.hidden = false;
+          vizVideo.src = url;
+        } else {
+          vizVideo.pause();
+          vizVideo.hidden = true;
+          vizImg.hidden = false;
+          vizImg.src = url;
+          vizImg.alt = "Votre pièce, photo chargée par vos soins";
+        }
+        document.getElementById("vizRemoveMedia").hidden = false;
+        document.getElementById("vizMediaChoices").hidden = true;
         vizUpdate();
+      }
+      function vizClearMedia(){
+        if (viz.media) URL.revokeObjectURL(viz.media.url);
+        viz.media = null;
+        vizVideo.pause();
+        vizVideo.removeAttribute("src");
+        vizVideo.load();
+        vizVideo.hidden = true;
+        vizImg.hidden = false;
+        document.getElementById("vizRemoveMedia").hidden = true;
+        vizUpdate();
+      }
+      document.getElementById("vizAddMedia").addEventListener("click", function(){
+        var c = document.getElementById("vizMediaChoices");
+        c.hidden = !c.hidden;
       });
+      document.getElementById("vizBtnPhotoFile").addEventListener("click", function(){ document.getElementById("vizFilePhoto").click(); });
+      document.getElementById("vizBtnPhotoCam").addEventListener("click", function(){ document.getElementById("vizFilePhotoCam").click(); });
+      document.getElementById("vizBtnVideoFile").addEventListener("click", function(){ document.getElementById("vizFileVideo").click(); });
+      document.getElementById("vizBtnVideoCam").addEventListener("click", function(){ document.getElementById("vizFileVideoCam").click(); });
+      document.getElementById("vizFilePhoto").addEventListener("change", function(){ vizShowMedia("image", this.files && this.files[0]); this.value = ""; });
+      document.getElementById("vizFilePhotoCam").addEventListener("change", function(){ vizShowMedia("image", this.files && this.files[0]); this.value = ""; });
+      document.getElementById("vizFileVideo").addEventListener("change", function(){ vizShowMedia("video", this.files && this.files[0]); this.value = ""; });
+      document.getElementById("vizFileVideoCam").addEventListener("change", function(){ vizShowMedia("video", this.files && this.files[0]); this.value = ""; });
+      document.getElementById("vizRemoveMedia").addEventListener("click", vizClearMedia);
       /* Commander → fiche du produit (bouton d'achat Stripe) */
       var vizModal = document.getElementById("vizModal");
       function closeVizModal(){
@@ -2107,7 +2234,7 @@
         qrInstallBtn.addEventListener("click", tryInstall);
       }
       document.getElementById("copyAddrBtn").addEventListener("click", function(){
-        var addr = "clipia-stick.clipiax10-ultra.com";
+        var addr = "boutique.clipiax10-ultra.com";
         function done(){ showToast("Adresse copiée — collez-la dans Chrome ou Safari pour installer l'application."); }
         if (navigator.clipboard && navigator.clipboard.writeText){
           navigator.clipboard.writeText(addr).then(done, function(){ fallbackCopy(); });
@@ -2124,11 +2251,255 @@
         window.addEventListener("load", function(){
           try {
             navigator.serviceWorker.register("sw.js").catch(function(){
-              return navigator.serviceWorker.register("data:application/javascript;base64,LyogQ2xpcGlhIEZyYW5jZSBTdG9yZSDigJQgc2VydmljZSB3b3JrZXIKICAgSW5zdGFsbGF0aW9uIGRlIGxhIFBXQSArIGNvbnN1bHRhdGlvbiBob3JzIGxpZ25lIGRlcyBwYWdlcyBldAogICB2aXN1ZWxzIGTDqWrDoCB2aXNpdMOpcyA6IGNoYXF1ZSBwYWdlIGV0IGNoYXF1ZSBmaWNoaWVyIGNvbnN1bHTDqXMKICAgc29udCBnYXJkw6lzIGVuIGNhY2hlIGV0IHJlc3NlcnZpcyBob3JzIGxpZ25lLiAqLwp2YXIgQ0FDSEUgPSAiY2xpcGlhLWZyYW5jZS1zdG9yZS12MSI7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIC8qIFByw6ktY2FjaGUgZGUgbGEgcGFnZSBkJ2FjY3VlaWwgKHBvcnTDqWUgZHUgc2VydmljZSB3b3JrZXIpLiAqLwogICAgICByZXR1cm4gY2FjaGUuYWRkKHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKCiAgaWYgKHJlcS5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICAvKiBQYWdlcyA6IHLDqXNlYXUgZCdhYm9yZCwgY2FjaGUgZW4gc2Vjb3VycyAoaG9ycyBsaWduZSkuICovCiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICAgICAgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goc2VsZi5yZWdpc3RyYXRpb24uc2NvcGUpOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CgogIC8qIEZpY2hpZXJzIChpbWFnZXMsIG1hbmlmZXN0ZSwgaWPDtG5lc+KApikgOiBjYWNoZSBkJ2Fib3JkLCByw6lzZWF1CiAgICAgZW5zdWl0ZSwgZXQgbWlzZSBlbiBjYWNoZSBkZSB0b3V0IGNlIHF1aSBlc3QgY29uc3VsdMOpLiAqLwogIGUucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgaWYgKGhpdCkgcmV0dXJuIGhpdDsKICAgICAgcmV0dXJuIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMuc3RhdHVzID09PSAyMDApIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg==");
+              return navigator.serviceWorker.register("sw.js");
             }).catch(function(){});
           } catch (e) { /* hébergement sans service worker : la boutique reste utilisable dans le navigateur */ }
         });
       }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script>
+      "use strict";
+      /* ============================================================
+         ESPACE CLIENT — comptes réels via Supabase Auth.
+         Inscription / connexion par e-mail + mot de passe, connexion
+         Google (OAuth), session retrouvée à la visite suivante.
+         Le panier est enregistré avec le compte et restauré à la
+         reconnexion, sur n'importe quel appareil :
+           1) table « store_carts » si elle existe dans la base ;
+           2) sinon, repli automatique sur les métadonnées du compte
+              (user_metadata.clipia_cart), qui fonctionnent sans
+              aucune table — le panier est donc toujours sauvegardé.
+         Pour passer sur la table dédiée, exécuter une fois dans
+         l'éditeur SQL du projet Supabase :
+           create table public.store_carts (
+             user_id uuid primary key references auth.users(id) on delete cascade,
+             items jsonb not null default '{}'::jsonb,
+             updated_at timestamptz not null default now()
+           );
+           alter table public.store_carts enable row level security;
+           create policy "own cart" on public.store_carts
+             for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+         ============================================================ */
+      var SB_URL = "https://bohwtgwtywbictbaggfj.supabase.co";
+      /* Adresse publique de la boutique : retour après connexion Google
+         ou lien de nouveau mot de passe (à autoriser dans Supabase :
+         Authentication → URL Configuration → Redirect URLs). */
+      var SB_REDIRECT = "https://clipia-stick.clipiax10-ultra.com/";
+      var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJvaHd0Z3d0eXdiaWN0YmFnZ2ZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NzE5ODEsImV4cCI6MjExMzM0Nzk4MX0.App9hXbfnTUERA5a7tviQug3C_4RWn8kfrv4Y0Y9QWY";
+      var sb = null;
+      try {
+        if (window.supabase && window.supabase.createClient) sb = window.supabase.createClient(SB_URL, SB_KEY);
+      } catch (e) { sb = null; }
+
+      var authUser = null;
+      var authMode = "login";        /* "login" | "signup" */
+      var cartTableOK = null;        /* null = pas encore testée */
+      var saveTimer = null;
+
+      var authModal = document.getElementById("authModal");
+      var authForms = document.getElementById("authForms");
+      var authAccount = document.getElementById("authAccount");
+      var authErr = document.getElementById("authErr");
+      var authOk = document.getElementById("authOk");
+      var authEmail = document.getElementById("authEmail");
+      var authPass = document.getElementById("authPass");
+      var authSubmit = document.getElementById("authSubmit");
+
+      function authShowMsg(errText, okText){
+        authErr.hidden = !errText; authErr.textContent = errText || "";
+        authOk.hidden = !okText; authOk.textContent = okText || "";
+      }
+      function authErrorText(err){
+        var m = (err && err.message) ? String(err.message) : "";
+        if (/invalid login credentials/i.test(m)) return "E-mail ou mot de passe incorrect. Vérifiez vos identifiants — ou créez un compte si vous n'en avez pas encore.";
+        if (/already registered|already exists|user exists/i.test(m)) return "Un compte existe déjà avec cette adresse e-mail. Cliquez sur « Se connecter ».";
+        if (/password should be at least/i.test(m)) return "Mot de passe trop court : 6 caractères minimum.";
+        if (/unable to validate email|invalid format/i.test(m)) return "Adresse e-mail invalide : vérifiez son format.";
+        if (/email not confirmed/i.test(m)) return "Adresse e-mail pas encore confirmée : ouvrez le lien reçu par e-mail, puis reconnectez-vous.";
+        if (/provider is not enabled/i.test(m)) return "La connexion Google n'est pas encore activée sur la boutique. Connectez-vous avec votre e-mail et votre mot de passe.";
+        if (/rate limit|too many/i.test(m)) return "Trop de tentatives en peu de temps : patientez une minute, puis réessayez.";
+        return "Un problème est survenu. Réessayez dans un instant." + (m ? " (" + m + ")" : "");
+      }
+      function sbUnavailable(){
+        authShowMsg("Le service de comptes est momentanément indisponible. Vérifiez votre connexion internet, puis réessayez.", "");
+        return false;
+      }
+
+      /* ---------- Panier lié au compte ---------- */
+      function cartSnapshot(){
+        var o = {};
+        for (var k in cart) if (cart[k] > 0) o[k] = cart[k];
+        return o;
+      }
+      function saveCartMeta(snap){
+        if (!sb || !authUser) return;
+        sb.auth.updateUser({ data: { clipia_cart: snap } }).then(function(){}, function(){});
+      }
+      function saveCartToAccount(){
+        if (!sb || !authUser) return;
+        var snap = cartSnapshot();
+        if (cartTableOK === false) { saveCartMeta(snap); return; }
+        sb.from("store_carts")
+          .upsert({ user_id: authUser.id, items: snap, updated_at: new Date().toISOString() }, { onConflict: "user_id" })
+          .then(function(res){
+            if (res.error) { cartTableOK = false; saveCartMeta(snap); }
+            else cartTableOK = true;
+          }, function(){ cartTableOK = false; saveCartMeta(snap); });
+      }
+      function scheduleCartSave(){
+        if (!authUser) return;
+        if (saveTimer) clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveCartToAccount, 700);
+      }
+      /* Toute modification du panier passe par updateCartUI() : on
+         s'y branche pour sauvegarder le panier du compte connecté. */
+      if (typeof window.updateCartUI === "function") {
+        var _updateCartUI = window.updateCartUI;
+        window.updateCartUI = function(){ _updateCartUI(); scheduleCartSave(); };
+      }
+      function applyRemoteCart(remote){
+        var local = cartSnapshot(), merged = {}, k;
+        if (remote) for (k in remote) {
+          if (cartEntry(k) && remote[k] > 0) merged[k] = remote[k];
+        }
+        for (k in local) merged[k] = (merged[k] || 0) + local[k];
+        for (k in cart) delete cart[k];
+        for (k in merged) cart[k] = merged[k];
+        updateCartUI();
+      }
+      function loadAccountCart(user){
+        var metaCart = (user.user_metadata && user.user_metadata.clipia_cart) || null;
+        if (!sb || cartTableOK === false) { applyRemoteCart(metaCart); return; }
+        sb.from("store_carts").select("items").eq("user_id", user.id).maybeSingle()
+          .then(function(res){
+            if (res.error) { cartTableOK = false; applyRemoteCart(metaCart); return; }
+            cartTableOK = true;
+            applyRemoteCart(res.data && res.data.items ? res.data.items : metaCart);
+          }, function(){ cartTableOK = false; applyRemoteCart(metaCart); });
+      }
+
+      /* ---------- Interface du compte ---------- */
+      function updateAccountUI(){
+        var lbl = document.getElementById("accountLbl");
+        var btn = document.getElementById("accountBtn");
+        if (authUser) {
+          lbl.textContent = "Mon compte";
+          btn.setAttribute("aria-label", "Mon compte — " + authUser.email);
+          document.getElementById("accountEmail").textContent = authUser.email || "";
+          authForms.hidden = true; authAccount.hidden = false;
+        } else {
+          lbl.textContent = "Se connecter";
+          btn.setAttribute("aria-label", "Se connecter ou créer un compte");
+          authForms.hidden = false; authAccount.hidden = true;
+        }
+      }
+      function setAuthMode(mode){
+        authMode = mode;
+        document.getElementById("tabLogin").classList.toggle("on", mode === "login");
+        document.getElementById("tabSignup").classList.toggle("on", mode === "signup");
+        authSubmit.textContent = mode === "login" ? "Se connecter" : "Créer mon compte";
+        authPass.setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+        authShowMsg("", "");
+      }
+      document.getElementById("tabLogin").addEventListener("click", function(){ setAuthMode("login"); });
+      document.getElementById("tabSignup").addEventListener("click", function(){ setAuthMode("signup"); });
+      document.getElementById("accountBtn").addEventListener("click", function(){
+        authShowMsg("", "");
+        authModal.classList.add("show");
+        authModal.querySelector(".modal-box").scrollTop = 0;
+      });
+      authModal.addEventListener("click", function(e){ if (e.target === authModal) authModal.classList.remove("show"); });
+      document.addEventListener("keydown", function(e){ if (e.key === "Escape") authModal.classList.remove("show"); });
+
+      document.getElementById("authForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        if (!sb) { sbUnavailable(); return; }
+        var email = authEmail.value.trim(), pass = authPass.value;
+        if (!email || email.indexOf("@") < 1) { authShowMsg("Entrez une adresse e-mail valide.", ""); return; }
+        if (!pass || pass.length < 6) { authShowMsg("Le mot de passe doit contenir au moins 6 caractères.", ""); return; }
+        authShowMsg("", "");
+        authSubmit.disabled = true;
+        authSubmit.textContent = "Patientez…";
+        var done = function(){
+          authSubmit.disabled = false;
+          authSubmit.textContent = authMode === "login" ? "Se connecter" : "Créer mon compte";
+        };
+        if (authMode === "login") {
+          sb.auth.signInWithPassword({ email: email, password: pass }).then(function(res){
+            done();
+            if (res.error) { authShowMsg(authErrorText(res.error), ""); return; }
+            authPass.value = "";
+            authModal.classList.remove("show");
+            showToast("Bon retour ! Vous êtes connecté — votre panier vous suit.");
+          }, function(){ done(); sbUnavailable(); });
+        } else {
+          sb.auth.signUp({ email: email, password: pass }).then(function(res){
+            done();
+            if (res.error) { authShowMsg(authErrorText(res.error), ""); return; }
+            authPass.value = "";
+            if (res.data && res.data.session) {
+              authModal.classList.remove("show");
+              showToast("Compte créé, bienvenue ! Votre panier est maintenant enregistré.");
+            } else {
+              setAuthMode("login");
+              authShowMsg("", "Compte créé ! Si un e-mail de confirmation arrive, cliquez son lien, puis connectez-vous.");
+            }
+          }, function(){ done(); sbUnavailable(); });
+        }
+      });
+
+      document.getElementById("authForgot").addEventListener("click", function(){
+        if (!sb) { sbUnavailable(); return; }
+        var email = authEmail.value.trim();
+        if (!email || email.indexOf("@") < 1) { authShowMsg("Entrez d'abord votre adresse e-mail ci-dessus, puis cliquez à nouveau sur « Mot de passe oublié ».", ""); return; }
+        sb.auth.resetPasswordForEmail(email, { redirectTo: SB_REDIRECT }).then(function(res){
+          if (res.error) { authShowMsg(authErrorText(res.error), ""); return; }
+          authShowMsg("", "E-mail envoyé à " + email + " : suivez le lien reçu pour choisir un nouveau mot de passe.");
+        }, function(){ sbUnavailable(); });
+      });
+
+      document.getElementById("googleBtn").addEventListener("click", function(){
+        if (!sb) { sbUnavailable(); return; }
+        authShowMsg("", "");
+        sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: SB_REDIRECT } })
+          .then(function(res){
+            if (res.error) authShowMsg(authErrorText(res.error), "");
+          }, function(){ sbUnavailable(); });
+      });
+
+      document.getElementById("signOutBtn").addEventListener("click", function(){
+        if (!sb) return;
+        saveCartToAccount();
+        sb.auth.signOut().then(function(){
+          authUser = null;
+          for (var k in cart) delete cart[k];
+          updateCartUI();
+          updateAccountUI();
+          authModal.classList.remove("show");
+          showToast("Vous êtes déconnecté. Votre panier est enregistré sur votre compte.");
+        });
+      });
+
+      /* ---------- Session : retrouvée au retour, suivie en direct ---------- */
+      function onSession(session){
+        var user = session ? session.user : null;
+        if (user) {
+          var isNew = !authUser || authUser.id !== user.id;
+          authUser = user;
+          updateAccountUI();
+          if (isNew) loadAccountCart(user);
+        } else if (authUser) {
+          authUser = null;
+          updateAccountUI();
+        }
+      }
+      if (sb) {
+        sb.auth.getSession().then(function(r){ onSession(r.data ? r.data.session : null); }, function(){});
+        sb.auth.onAuthStateChange(function(event, session){ onSession(session); });
+      }
+      updateAccountUI();
     </script>
   </body>
 </html>
