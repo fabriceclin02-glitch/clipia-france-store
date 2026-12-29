@@ -1,0 +1,2111 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Clipia-Stick France Store — dalles adhésives, papiers peints adhésifs, films décoratifs et outils de pose. Rénover sans travaux, tout se colle." />
+    <link rel="icon" type="image/png" sizes="192x192" href="asset-37.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#07060f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Clipia Store" />
+    <link rel="apple-touch-icon" href="asset-38.png" />
+    <title>Clipia-Stick France Store — Rénover sans travaux, tout se colle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#07060f; --bg2:#0b0918; --panel:#121022; --panel2:#181331;
+        --line:rgba(150,140,255,.16); --line2:rgba(150,140,255,.28);
+        --txt:#f5f3ff; --mut:#a79fc6; --mut2:#7e77a3;
+        --vio:#7c3aed; --vio2:#9d6bff; --cyn:#22d3ee;
+        --grad:linear-gradient(92deg,#7c3aed 0%,#4f46e5 48%,#06b6d4 100%);
+        --rad:16px; --maxw:1240px;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; background:var(--bg); color:var(--txt);
+        font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+        -webkit-font-smoothing:antialiased;
+      }
+      img{display:block;max-width:100%}
+      a{color:var(--cyn);text-decoration:none}
+      button{font-family:inherit;cursor:pointer}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+      .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+      /* Barre du haut */
+      .topbar{background:linear-gradient(90deg,#1b1040,#0a2436);border-bottom:1px solid var(--line);
+        font-size:.82rem;color:#d9d4f5}
+      .topbar .wrap{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding-top:7px;padding-bottom:7px;text-align:center}
+      .topbar b{color:#fff;font-weight:700}
+      .topbar .sep{opacity:.35}
+
+      /* En-tête */
+      header.site{position:sticky;top:0;z-index:60;background:rgba(8,6,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+      .head-row{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+      .brand{display:flex;align-items:center;gap:12px;flex:none;color:var(--txt)}
+      .brand img{height:54px;width:auto}
+      .brand .bname{line-height:1.02}
+      .brand .bname strong{font-size:1.32rem;font-weight:900;letter-spacing:-.02em;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .brand .bname span{display:block;font-size:.6rem;font-weight:600;letter-spacing:.42em;color:#cfc9ee;margin-top:2px}
+      .search{flex:1;display:flex;min-width:0}
+      .search input{flex:1;min-width:0;background:#17132e;border:1px solid var(--line2);border-right:none;border-radius:12px 0 0 12px;color:var(--txt);padding:0 16px;font-size:.95rem;outline:none}
+      .search input::placeholder{color:var(--mut2)}
+      .search input:focus{border-color:var(--vio2)}
+      .search button{flex:none;width:58px;border:none;border-radius:0 12px 12px 0;background:var(--grad);color:#fff;display:grid;place-items:center}
+      .search button svg{width:20px;height:20px}
+      .head-actions{display:flex;align-items:center;gap:6px;flex:none}
+      .hact{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:#e7e3ff;font-size:.68rem;font-weight:600;padding:6px 9px;border-radius:10px;min-width:52px}
+      .hact:hover{background:#1a1533}
+      .hact svg{width:21px;height:21px}
+      .hact .cart-total{color:var(--cyn);font-weight:800}
+      .cart-wrap{position:relative}
+      .cart-count{position:absolute;top:0;right:2px;background:var(--grad);color:#fff;font-size:.62rem;font-weight:800;min-width:17px;height:17px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
+      .cart-count[hidden]{display:none}
+
+      /* Navigation catégories */
+      nav.cats{border-top:1px solid var(--line)}
+      nav.cats .wrap{display:flex;gap:4px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;align-items:center}
+      .cat-link{background:none;border:none;color:#ddd8f7;font-weight:600;font-size:.92rem;padding:8px 13px;border-radius:9px}
+      .cat-link:hover{background:#1a1533}
+      .cat-link.on{background:var(--grad);color:#fff}
+      .cat-link .promo{color:#fb7185;font-weight:800}
+      .cats .spacer{flex:1}
+      .ship-note{color:var(--mut);font-size:.85rem;display:flex;align-items:center;gap:6px}
+      .ship-note svg{width:15px;height:15px;color:var(--cyn)}
+
+      /* Hero */
+      .hero{margin-top:22px}
+      .hero-card{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:380px;display:flex;align-items:stretch;
+        background:#0d0a1e url("asset-00.jpg") center 62%/cover no-repeat}
+      .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,6,24,.96) 0%,rgba(9,6,24,.86) 42%,rgba(9,6,24,.25) 72%,rgba(9,6,24,.05) 100%)}
+      .hero-in{position:relative;padding:44px 46px;max-width:620px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+      .hero-badge{align-self:flex-start;border:1px solid rgba(34,211,238,.55);color:#a5f3fc;font-size:.7rem;font-weight:700;letter-spacing:.14em;padding:6px 12px;border-radius:99px;background:rgba(8,20,32,.5)}
+      .hero h1{margin:0;font-size:clamp(2rem,4.6vw,3.35rem);font-weight:900;line-height:1.06;letter-spacing:-.01em}
+      .hero p{margin:0;color:#d6d1f0;font-size:1.02rem;line-height:1.55;max-width:480px}
+      .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+      .btn{display:inline-flex;align-items:center;gap:9px;border-radius:12px;font-weight:700;font-size:.95rem;padding:0 22px;min-height:48px;border:1px solid transparent;transition:transform .15s ease,box-shadow .15s ease}
+      .btn-grad{background:var(--grad);color:#fff;box-shadow:0 8px 26px rgba(109,64,236,.35)}
+      .btn-grad:hover{transform:translateY(-1px)}
+      .btn-ghost{background:rgba(10,8,24,.55);color:#fff;border-color:rgba(255,255,255,.35)}
+      .btn-ghost:hover{border-color:#fff}
+      .hero-feats{display:flex;gap:22px;flex-wrap:wrap;margin-top:8px;color:#e3defa;font-size:.86rem;font-weight:600}
+      .hero-feats span{display:inline-flex;gap:7px;align-items:center}
+      .hero-feats svg{width:16px;height:16px;color:var(--cyn)}
+
+      /* Bloc téléchargement application (QR code PWA) */
+      .app-dl{margin-top:20px;border:1px solid var(--line2);border-radius:20px;padding:26px 30px;
+        background:linear-gradient(100deg,rgba(124,58,237,.22) 0%,rgba(79,70,229,.14) 48%,rgba(6,182,212,.16) 100%),var(--panel);
+        display:flex;gap:30px;align-items:center}
+      .app-dl .qr-frame{flex:none;background:#fff;border-radius:16px;padding:14px;line-height:0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+      .app-dl .qr-frame img{width:196px;height:196px;image-rendering:pixelated}
+      .app-dl .app-txt{flex:1;min-width:0}
+      .app-dl h2{margin:0 0 8px;font-size:1.5rem;font-weight:800}
+      .app-dl p{margin:0 0 16px;color:#d6d1f0;font-size:.98rem;line-height:1.55;max-width:560px}
+      .app-dl .app-url{margin:12px 0 0;color:var(--mut);font-size:.85rem}
+      .app-dl .app-url b{color:var(--cyn)}
+
+      /* Bandeau services */
+      .services{margin-top:20px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);display:grid;grid-template-columns:repeat(4,1fr)}
+      .svc{display:flex;gap:12px;align-items:center;padding:16px 20px}
+      .svc + .svc{border-left:1px solid var(--line)}
+      .svc svg{width:26px;height:26px;color:var(--cyn);flex:none}
+      .svc b{display:block;font-size:.92rem}
+      .svc small{color:var(--mut);font-size:.78rem}
+
+      /* Sections */
+      section.blk{margin-top:52px}
+      .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}
+      .sec-head h2{margin:0;font-size:1.65rem;font-weight:800}
+      .sec-head p{margin:5px 0 0;color:var(--mut);font-size:.94rem}
+      .sec-head .all{font-weight:700;font-size:.92rem;white-space:nowrap}
+
+      /* Tuiles catégories */
+      .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+      .cat-tile{position:relative;border-radius:var(--rad);overflow:hidden;border:1px solid var(--line);min-height:172px;display:flex;align-items:flex-end;text-align:left;padding:0;background:#0d0a1e;color:#fff}
+      .cat-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82;transition:transform .4s ease}
+      .cat-tile:hover img{transform:scale(1.05)}
+      .cat-tile .ct-in{position:relative;width:100%;padding:16px;background:linear-gradient(0deg,rgba(6,4,16,.92) 8%,rgba(6,4,16,0) 100%)}
+      .cat-tile b{font-size:1.08rem;display:block}
+      .cat-tile small{color:#cfc9ee;font-size:.8rem}
+      .cat-tile .ct-arrow{color:var(--cyn);font-weight:800}
+
+      /* Filtres catalogue */
+      .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+      .chip{border:1px solid var(--line2);background:#141126;color:#ddd8f7;border-radius:99px;padding:0 18px;min-height:40px;font-weight:700;font-size:.88rem}
+      .chip:hover{border-color:var(--vio2)}
+      .chip.on{background:var(--grad);color:#fff;border-color:transparent}
+      .res-count{color:var(--mut);font-size:.88rem;margin:0 0 14px}
+
+      /* Produits */
+      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
+      .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s ease,transform .2s ease;cursor:pointer}
+      .card:hover{border-color:var(--line2);transform:translateY(-3px)}
+      .card:focus-visible{outline:2px solid var(--cyn);outline-offset:3px}
+      .card .ph{position:relative;aspect-ratio:4/3;background:#0a0817;cursor:pointer}
+      .card .ph img{width:100%;height:100%;object-fit:cover}
+      .card h3{cursor:pointer}
+      .card:hover h3{color:var(--cyn)}
+      .badge{position:absolute;top:10px;left:10px;background:var(--grad);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:7px}
+      .badge.rose{background:linear-gradient(92deg,#e11d48,#fb7185)}
+      .fav{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(8,6,18,.55);color:#fff;display:grid;place-items:center}
+      .fav svg{width:18px;height:18px}
+      .fav.on{color:#fb7185;border-color:#fb7185}
+      .card .bd{padding:15px 16px 17px;display:flex;flex-direction:column;gap:7px;flex:1}
+      .card h3{margin:0;font-size:1rem;font-weight:700;line-height:1.3}
+      .card .spec{color:var(--mut);font-size:.82rem;line-height:1.45}
+      .card .more{align-self:flex-start;background:none;border:none;color:var(--cyn);font-weight:700;font-size:.85rem;padding:4px 0;min-height:32px}
+      .card .price-row{display:flex;align-items:baseline;gap:9px;margin-top:auto;padding-top:4px}
+      .card .price{font-size:1.28rem;font-weight:900}
+      .card .old{color:var(--mut2);text-decoration:line-through;font-size:.9rem}
+      .card .per{color:var(--mut);font-size:.76rem}
+      .add-btn{margin-top:9px;background:var(--grad);color:#fff;border:none;border-radius:11px;min-height:46px;font-weight:800;font-size:.93rem;display:flex;align-items:center;justify-content:center;gap:9px;width:100%}
+      .add-btn svg{width:17px;height:17px}
+      .add-btn:hover{filter:brightness(1.12)}
+      .empty{border:1px dashed var(--line2);border-radius:var(--rad);padding:44px 20px;text-align:center;color:var(--mut)}
+
+      /* Configurateur « Visualisez votre pièce » */
+      .viz{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;grid-template-columns:1fr 1.05fr;gap:26px}
+      .viz-step{margin-bottom:22px}
+      .viz-step:last-child{margin-bottom:0}
+      .viz-step h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:1rem}
+      .viz-step h3 .num{width:28px;height:28px;flex:none;border-radius:9px;background:var(--grad);display:grid;place-items:center;font-weight:900;font-size:.9rem;color:#fff}
+      .viz-opts{display:flex;gap:8px;flex-wrap:wrap}
+      .viz-opt{border:1px solid var(--line2);background:#141126;color:#ddd8f7;border-radius:99px;padding:0 16px;min-height:40px;font-weight:700;font-size:.88rem}
+      .viz-opt:hover{border-color:var(--vio2)}
+      .viz-opt.on{background:var(--grad);color:#fff;border-color:transparent}
+      .viz-seg{display:inline-flex;border:1px solid var(--line2);border-radius:11px;overflow:hidden}
+      .viz-seg button{background:#141126;border:none;color:#ddd8f7;font-weight:700;font-size:.9rem;padding:0 20px;min-height:42px}
+      .viz-seg button.on{background:var(--grad);color:#fff}
+      .viz-fields{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+      .viz-field{display:flex;flex-direction:column;gap:6px}
+      .viz-field label{font-size:.8rem;font-weight:700;color:var(--mut)}
+      .viz-field input{width:128px;background:#17132e;border:1px solid var(--line2);border-radius:10px;color:var(--txt);padding:0 12px;min-height:46px;font-size:1rem;font-weight:700;outline:none}
+      .viz-field input:focus{border-color:var(--vio2)}
+      .viz-times{font-weight:900;color:var(--mut);padding-bottom:12px}
+      .viz-surf{margin-top:10px;color:var(--mut);font-size:.9rem}
+      .viz-surf b{color:var(--cyn);font-size:1.05rem}
+      .viz-prods{display:grid;gap:8px;max-height:308px;overflow:auto;padding-right:2px}
+      .viz-prod{display:flex;align-items:center;gap:12px;text-align:left;background:#141126;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--txt);width:100%}
+      .viz-prod:hover{border-color:var(--line2)}
+      .viz-prod.on{border-color:var(--cyn);background:#181331}
+      .viz-prod img{width:56px;height:44px;object-fit:cover;border-radius:8px;flex:none}
+      .viz-prod .vp-in{flex:1;min-width:0}
+      .viz-prod b{display:block;font-size:.88rem;line-height:1.3}
+      .viz-prod small{color:var(--mut);font-size:.76rem}
+      .viz-prod .vp-price{font-weight:900;color:var(--cyn);white-space:nowrap;font-size:.92rem}
+      .viz-view{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a0817;aspect-ratio:4/3}
+      .viz-view img{width:100%;height:100%;object-fit:cover}
+      .viz-tag{position:absolute;top:10px;left:10px;background:rgba(8,6,18,.78);border:1px solid var(--line2);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.1em;padding:5px 11px;border-radius:99px}
+      .viz-tag.apres{background:var(--grad);border-color:transparent}
+      .viz-ab{display:flex;gap:8px;margin-top:10px}
+      .viz-ab button{flex:1;border:1px solid var(--line2);background:#141126;color:#ddd8f7;border-radius:10px;min-height:40px;font-weight:700;font-size:.88rem}
+      .viz-ab button.on{background:var(--grad);color:#fff;border-color:transparent}
+      .viz-ab button:disabled{opacity:.45;cursor:default}
+      .viz-calc{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+      .viz-calc table{width:100%;border-collapse:collapse;font-size:.92rem}
+      .viz-calc td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--mut)}
+      .viz-calc td:last-child{text-align:right;color:var(--txt);font-weight:800;white-space:nowrap}
+      .viz-calc tr:last-child td{border-bottom:none}
+      .viz-calc tr.total td{background:#181331;color:#fff;font-size:1.02rem}
+      .viz-calc tr.total td:last-child{color:var(--cyn);font-size:1.22rem;font-weight:900}
+      .viz-order{margin-top:14px;width:100%}
+      .viz-note{color:var(--mut2);font-size:.78rem;margin:10px 0 0;line-height:1.5}
+
+      /* Étapes */
+      .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:24px}
+      .step .num{width:42px;height:42px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-weight:900;font-size:1.1rem;color:#fff;margin-bottom:14px}
+      .step h3{margin:0 0 7px;font-size:1.05rem}
+      .step p{margin:0;color:var(--mut);font-size:.9rem;line-height:1.55}
+
+      /* Pied de page */
+      footer.site{margin-top:70px;border-top:1px solid var(--line);background:var(--bg2)}
+      .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;padding:40px 0 8px}
+      .foot-grid h4{margin:0 0 13px;font-size:.95rem}
+      .foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+      .foot-grid li,.foot-grid a{color:var(--mut);font-size:.88rem}
+      .foot-grid a:hover{color:var(--cyn)}
+      .foot-grid button{background:none;border:none;color:var(--mut);font-size:.88rem;padding:0;text-align:left;min-height:32px}
+      .foot-grid button:hover{color:var(--cyn)}
+      .foot-brand{display:block}
+      .foot-brand img{width:min(270px,80vw);height:auto}
+      .foot-brand .bname{line-height:1.02;display:block}
+      .foot-brand .bname strong{font-size:1.18rem;font-weight:900;letter-spacing:-.02em;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .foot-brand .bname span{display:block;font-size:.56rem;font-weight:600;letter-spacing:.42em;color:#cfc9ee;margin-top:2px}
+      .foot-brand p{color:var(--mut);font-size:.86rem;line-height:1.55;margin:8px 0 0;max-width:300px}
+      .pay-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+      .pay-chips span{border:1px solid var(--line2);border-radius:7px;padding:4px 10px;font-size:.72rem;font-weight:800;color:#e7e3ff;letter-spacing:.04em}
+      .foot-bar{border-top:1px solid var(--line);margin-top:26px;padding:16px 0 22px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;color:var(--mut2);font-size:.8rem}
+
+      /* Panier latéral */
+      .scrim{position:fixed;inset:0;background:rgba(3,2,8,.66);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:80}
+      .scrim.show{opacity:1;pointer-events:auto}
+      .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:#0e0b20;border-left:1px solid var(--line2);z-index:90;display:none;flex-direction:column}
+      .drawer.show{display:flex;animation:slideIn .28s ease}
+      @keyframes slideIn{from{transform:translateX(60px);opacity:.4}to{transform:none;opacity:1}}
+      .drawer header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+      .drawer header b{font-size:1.1rem}
+      .x-btn{background:#1a1533;border:1px solid var(--line2);color:#fff;width:38px;height:38px;border-radius:10px;font-size:1rem}
+      .drawer .items{flex:1;overflow:auto;padding:14px 20px;display:flex;flex-direction:column;gap:14px}
+      .ci{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px}
+      .ci img{width:70px;height:70px;object-fit:cover;border-radius:9px;flex:none}
+      .ci .ci-in{flex:1;min-width:0}
+      .ci b{font-size:.88rem;display:block;line-height:1.3}
+      .ci .ci-price{color:var(--cyn);font-weight:800;font-size:.9rem;margin-top:3px}
+      .qty{display:inline-flex;align-items:center;gap:2px;margin-top:7px;border:1px solid var(--line2);border-radius:9px;overflow:hidden}
+      .qty button{width:34px;height:34px;min-height:34px;background:#1a1533;border:none;color:#fff;font-size:1rem}
+      .qty span{min-width:30px;text-align:center;font-weight:700;font-size:.9rem}
+      .ci .rm{align-self:flex-start;background:none;border:none;color:var(--mut2);font-size:1.05rem;padding:4px;min-height:32px;min-width:32px}
+      .drawer .foot{border-top:1px solid var(--line);padding:16px 20px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      .trow{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem;margin-bottom:7px}
+      .trow.total{color:#fff;font-size:1.08rem;font-weight:900;margin:10px 0 14px}
+      .free-note{color:#6ee7b7;font-size:.82rem;font-weight:600}
+      .checkout{width:100%;background:var(--grad);color:#fff;border:none;border-radius:12px;min-height:50px;font-weight:800;font-size:1rem}
+      .drawer .empty-cart{text-align:center;color:var(--mut);padding:36px 10px}
+
+      /* Fenêtres (produit / légal) */
+      .modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(3,2,8,.72)}
+      .modal.show{display:flex}
+      .modal-box{background:#0e0b20;border:1px solid var(--line2);border-radius:20px 20px 0 0;width:min(880px,100vw);max-height:92dvh;overflow:auto;position:relative}
+      @media(min-width:760px){.modal{align-items:center;padding:24px}.modal-box{border-radius:20px}}
+      .modal-box .x-btn{position:absolute;top:14px;right:14px;z-index:3}
+      .p-detail{display:grid;grid-template-columns:1fr 1fr;gap:0}
+      .p-detail .p-img{min-height:300px}
+      .p-detail .p-img img{width:100%;height:100%;object-fit:cover}
+      .p-detail .p-in{padding:28px}
+      .p-detail .p-cat{color:var(--cyn);font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+      .p-detail h3{margin:8px 0 6px;font-size:1.45rem;line-height:1.2}
+      .p-detail .p-spec{color:var(--mut);font-size:.9rem}
+      .p-detail .p-desc{color:#ddd8f7;font-size:.94rem;line-height:1.6;margin:14px 0}
+      .p-detail ul{margin:0 0 16px;padding-left:18px;color:var(--mut);font-size:.88rem;line-height:1.65}
+      .p-detail .p-price{font-size:1.7rem;font-weight:900}
+      .p-detail .p-old{color:var(--mut2);text-decoration:line-through;margin-left:9px}
+      .p-detail .p-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+      .p-detail .p-actions .add-btn{margin:0;flex:1;min-width:180px}
+      .p-detail .p-media{display:flex;flex-direction:column;background:#0a0817}
+      .p-detail .p-img{flex:1}
+      .p-thumbs{display:flex;gap:8px;padding:10px;flex-wrap:wrap}
+      .p-thumbs button{width:62px;height:62px;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;background:none;min-height:62px}
+      .p-thumbs button.on{border-color:var(--cyn)}
+      .p-thumbs button img{width:100%;height:100%;object-fit:cover}
+      .p-video{padding:6px 28px 26px;grid-column:1/-1}
+      .p-video h4{margin:4px 0 10px;font-size:1rem}
+      .p-video video{width:100%;border-radius:14px;border:1px solid var(--line);background:#000;max-height:420px}
+      .p-qty{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+      .p-qty label{font-weight:700;font-size:.9rem;color:#ddd8f7}
+      .p-qty select{background:#17132e;border:1px solid var(--line2);border-radius:10px;color:var(--txt);padding:0 12px;min-height:46px;font-size:.95rem;font-weight:700}
+      .p-qty .q-total{color:var(--cyn);font-weight:800;font-size:.95rem}
+      .buy-btn{flex:1;min-width:180px;background:#fff;color:#14102a;border:none;border-radius:11px;min-height:46px;font-weight:800;font-size:.93rem}
+      .legal{padding:30px 30px 40px}
+      .legal h3{margin:0 34px 6px 0;font-size:1.5rem}
+      .legal .upd{color:var(--mut2);font-size:.82rem;margin-bottom:18px}
+      .legal h4{margin:22px 0 7px;font-size:1.02rem;color:#fff}
+      .legal p,.legal li{color:#c9c3e8;font-size:.9rem;line-height:1.65}
+      .legal ul{padding-left:19px;margin:6px 0}
+      .notice{margin-top:14px;background:#1a1430;border:1px solid var(--line2);border-radius:11px;padding:12px 14px;color:#ddd8f7;font-size:.87rem;line-height:1.55}
+
+      /* Toast */
+      .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#171233;border:1px solid var(--line2);color:#fff;padding:13px 20px;border-radius:13px;font-weight:700;font-size:.92rem;z-index:120;transition:transform .3s ease;box-shadow:0 14px 40px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+      .toast.show{transform:translate(-50%,0)}
+
+      /* Guide d'installation de l'application */
+      .inst{padding:30px 30px 40px}
+      .inst h3{margin:0 34px 6px 0;font-size:1.5rem}
+      .inst .inst-sub{color:#c9c3e8;font-size:.92rem;line-height:1.6;margin:0 0 18px}
+      .inst-warn{background:#2a1430;border:1px solid #fb7185;border-radius:11px;padding:13px 15px;color:#ffe4e6;font-size:.9rem;line-height:1.6;margin-bottom:18px}
+      .inst-warn b{color:#fff}
+      .inst-steps{list-style:none;counter-reset:istep;margin:0 0 20px;padding:0;display:grid;gap:12px}
+      .inst-steps li{counter-increment:istep;display:flex;gap:13px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:#ddd8f7;font-size:.93rem;line-height:1.55}
+      .inst-steps li::before{content:counter(istep);flex:none;width:27px;height:27px;border-radius:9px;background:var(--grad);color:#fff;font-weight:900;font-size:.88rem;display:grid;place-items:center;margin-top:1px}
+      .inst-steps b{color:#fff}
+      .addr-row{display:flex;gap:9px;flex-wrap:wrap;align-items:stretch}
+      .addr-box{flex:1;min-width:200px;display:flex;align-items:center;background:#17132e;border:1px solid var(--line2);border-radius:11px;padding:0 15px;min-height:48px;font-weight:800;color:var(--cyn);font-size:.95rem;word-break:break-all}
+      .addr-row .btn{justify-content:center}
+
+      @media(max-width:1020px){
+        .viz{grid-template-columns:1fr}
+        .services{grid-template-columns:repeat(2,1fr)}
+        .svc:nth-child(3){border-left:none}
+        .svc{border-top:1px solid var(--line)}
+        .svc:nth-child(-n+2){border-top:none}
+        .cat-grid{grid-template-columns:repeat(2,1fr)}
+        .foot-grid{grid-template-columns:1fr 1fr}
+      }
+      @media(max-width:680px){
+        .app-dl{flex-direction:column;text-align:center;padding:24px 20px;gap:20px}
+        .app-dl p{margin-left:auto;margin-right:auto}
+        .app-dl .qr-frame img{width:210px;height:210px}
+        .app-dl .btn{justify-content:center;width:100%}
+        .head-row{flex-wrap:wrap;gap:10px}
+        .search{order:3;flex-basis:100%}
+        .brand img{height:42px}
+        .hact .lbl{display:none}
+        .hact{min-width:44px}
+        .hero-in{padding:30px 22px}
+        .hero-card{min-height:430px;background-position:70% center}
+        .hero-shade{background:linear-gradient(90deg,rgba(9,6,24,.96) 0%,rgba(9,6,24,.88) 60%,rgba(9,6,24,.45) 100%)}
+        .steps{grid-template-columns:1fr}
+        .p-detail{grid-template-columns:1fr}
+        .p-detail .p-img{min-height:230px;max-height:280px}
+        .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+        .card .bd{padding:12px}
+        .card h3{font-size:.92rem}
+        .sec-head h2{font-size:1.4rem}
+        .ship-note{display:none}
+      }
+      @media(prefers-reduced-motion:reduce){
+        *{transition:none!important;scroll-behavior:auto!important}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="wrap">
+        <span><b>Livraison offerte dès 59 € d'achat</b></span>
+        <span class="sep">|</span>
+        <span>Paiement sécurisé</span>
+        <span class="sep">·</span>
+        <span>Retours sous 30 jours</span>
+      </div>
+    </div>
+
+    <header class="site">
+      <div class="wrap head-row">
+        <a class="brand" href="#" aria-label="Clipia-Stick France Store — accueil">
+          <img src="asset-01.webp" alt="Clipia-Stick — France Store" />
+        </a>
+        <form class="search" id="searchForm" role="search">
+          <input type="search" id="searchInput" placeholder="Rechercher un produit, une matière, un style…" aria-label="Rechercher un produit" />
+          <button type="submit" aria-label="Lancer la recherche">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          </button>
+        </form>
+        <div class="head-actions">
+          <button class="hact" type="button" id="installBtn" aria-label="Installer l'application Clipia France Store">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span class="lbl">Installer</span>
+          </button>
+          <button class="hact" type="button" id="favBtn" aria-label="Mes favoris">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg>
+            <span class="lbl">Favoris</span>
+          </button>
+          <button class="hact cart-wrap" type="button" id="cartBtn" aria-label="Ouvrir le panier">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>
+            <span class="cart-count" id="cartCount" hidden>0</span>
+            <span class="lbl">Panier</span>
+            <span class="cart-total" id="cartTotal"></span>
+          </button>
+        </div>
+      </div>
+      <nav class="cats" aria-label="Catégories">
+        <div class="wrap" id="catNav"></div>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-card">
+          <div class="hero-shade"></div>
+          <div class="hero-in">
+            <span class="hero-badge">NOUVELLE COLLECTION · TOUT SE COLLE</span>
+            <h1>Rénover sans travaux,<br /><span class="grad-text">tout se colle</span></h1>
+            <p>Dalles adhésives, papiers peints &amp; films décoratifs pour transformer votre intérieur en un week-end. Sans colle, sans poussière, sans compromis.</p>
+            <div class="hero-cta">
+              <a class="btn btn-grad" href="#catalogue">Découvrir la collection
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="#catalogue" data-goto-cat="sol">Voir les sols adhésifs</a>
+            </div>
+            <div class="hero-feats">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.2c0 4.6 3.2 7.9 7.5 9.8 4.3-1.9 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m9 11.6 2.2 2.2 4-4.2"/></svg>Pose facile en quelques minutes</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-7-2.7-7-7 0-5 5-9.5 12-11-0 8-1 18-5 18Z"/><path d="M5 21c1.5-4 4-7 8-9"/></svg>Sans travaux</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>Matériaux durables</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Téléchargez l'application (QR code PWA) -->
+      <section class="app-dl" aria-label="Téléchargez l'application">
+        <div class="qr-frame">
+          <img src="asset-39.png" width="196" height="196" alt="QR code à scanner pour ouvrir la boutique Clipia-Stick sur votre téléphone : boutique.clipiax10-ultra.com" />
+        </div>
+        <div class="app-txt">
+          <h2>Téléchargez l'application</h2>
+          <p>Scannez ce QR code avec l'appareil photo de votre téléphone : la boutique s'ouvre aussitôt, et vous pouvez l'installer comme une application, avec son icône sur votre écran d'accueil. Si l'installation ne se lance pas toute seule, touchez le bouton ci-dessous : la boutique vous guide pas à pas, selon votre téléphone.</p>
+          <button class="btn btn-grad" type="button" id="qrInstallBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Installer l'application
+          </button>
+          <p class="app-url">Ou rendez-vous sur <b>boutique.clipiax10-ultra.com</b> depuis votre téléphone.</p>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <div class="services" aria-label="Nos engagements">
+        <div class="svc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17" cy="18.5" r="1.8"/></svg>
+          <div><b>Livraison rapide</b><small>Expédié sous 24 h en France</small></div>
+        </div>
+        <div class="svc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.2c0 4.6 3.2 7.9 7.5 9.8 4.3-1.9 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m9 11.6 2.2 2.2 4-4.2"/></svg>
+          <div><b>Paiement sécurisé</b><small>CB, PayPal, Apple Pay</small></div>
+        </div>
+        <div class="svc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>
+          <div><b>Retours faciles</b><small>30 jours pour changer d'avis</small></div>
+        </div>
+        <div class="svc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4" height="7" rx="2"/><rect x="17.5" y="13" width="4" height="7" rx="2"/><path d="M20 20a4 4 0 0 1-4 2h-2"/></svg>
+          <div><b>Conseils d'experts</b><small>Basés en France, 7 j/7 — 07 51 88 06 50</small></div>
+        </div>
+      </div>
+
+      <!-- Catégories -->
+      <section class="blk" id="categories">
+        <div class="sec-head">
+          <div>
+            <h2>Nos catégories</h2>
+            <p>Tout pour rénover sans travaux : on décolle, on colle, c'est posé.</p>
+          </div>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </section>
+
+      <!-- Catalogue -->
+      <section class="blk" id="catalogue">
+        <div class="sec-head">
+          <div>
+            <h2 id="catTitle">Nos produits populaires</h2>
+            <p>Nos articles sont en ligne — la sélection continue, catégorie par catégorie.</p>
+          </div>
+        </div>
+        <div class="filters" id="filters"></div>
+        <p class="res-count" id="resCount"></p>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="soonBox" hidden>
+          <p><b>Produits bientôt disponibles</b></p>
+          <p>La sélection est en cours : les premiers produits arrivent très bientôt dans cette catégorie.</p>
+        </div>
+        <div class="empty" id="emptyBox" hidden>
+          <p><b>Aucun produit ne correspond à votre recherche.</b></p>
+          <p>Essayez un autre mot-clé, ou parcourez toutes les catégories.</p>
+          <button class="btn btn-grad" type="button" id="resetSearch">Tout afficher</button>
+        </div>
+      </section>
+
+      <!-- Visualisez votre pièce -->
+      <section class="blk" id="visualiseur">
+        <div class="sec-head">
+          <div>
+            <h2>Visualisez votre pièce</h2>
+            <p>Choisissez votre pièce, votre surface et votre motif : le configurateur calcule tout, tout de suite — nombre de lots à commander et prix total estimé.</p>
+          </div>
+        </div>
+        <div class="viz">
+          <div>
+            <div class="viz-step">
+              <h3><span class="num">1</span>La pièce et la surface à couvrir</h3>
+              <div class="viz-opts" id="vizRooms" role="group" aria-label="Choisir la pièce"></div>
+              <div style="height:10px"></div>
+              <div class="viz-seg" id="vizType" role="group" aria-label="Type de surface">
+                <button type="button" data-vtype="sol" class="on">Sol</button>
+                <button type="button" data-vtype="mur">Mur</button>
+              </div>
+            </div>
+            <div class="viz-step">
+              <h3><span class="num">2</span>La surface à couvrir</h3>
+              <div class="viz-seg" id="vizMode" role="group" aria-label="Mode de saisie de la surface">
+                <button type="button" data-vmode="dims" class="on">Dimensions</button>
+                <button type="button" data-vmode="direct">Surface directe (m²)</button>
+              </div>
+              <div style="height:12px"></div>
+              <div id="vizDims">
+                <div class="viz-fields">
+                  <div class="viz-field">
+                    <label for="vizDimA" id="vizDimALabel">Longueur (m)</label>
+                    <input type="text" inputmode="decimal" id="vizDimA" placeholder="Ex. 5" autocomplete="off" />
+                  </div>
+                  <span class="viz-times">×</span>
+                  <div class="viz-field">
+                    <label for="vizDimB" id="vizDimBLabel">Largeur (m)</label>
+                    <input type="text" inputmode="decimal" id="vizDimB" placeholder="Ex. 4" autocomplete="off" />
+                  </div>
+                </div>
+                <p class="viz-surf">Surface calculée : <b id="vizSurfDims">—</b></p>
+              </div>
+              <div id="vizDirect" hidden>
+                <div class="viz-fields">
+                  <div class="viz-field">
+                    <label for="vizM2">Surface exacte à couvrir (m²)</label>
+                    <input type="text" inputmode="decimal" id="vizM2" placeholder="Ex. 20" autocomplete="off" />
+                  </div>
+                </div>
+                <p class="viz-surf">Le nombre de lots est calculé directement sur cette surface.</p>
+              </div>
+            </div>
+            <div class="viz-step">
+              <h3><span class="num">3</span>Le motif</h3>
+              <div class="viz-prods" id="vizProds"></div>
+            </div>
+          </div>
+          <div>
+            <div class="viz-view">
+              <img id="vizImg" src="asset-125.webp" alt="Votre pièce avant la pose du revêtement" />
+              <span class="viz-tag" id="vizTag">AVANT</span>
+            </div>
+            <div class="viz-ab">
+              <button type="button" id="vizBtnAvant" class="on">Avant</button>
+              <button type="button" id="vizBtnApres" disabled>Après</button>
+            </div>
+            <div class="viz-calc">
+              <table>
+                <tr><td>Surface à couvrir</td><td id="vizCalcSurf">—</td></tr>
+                <tr><td>Couverture par lot</td><td id="vizCalcCouv">—</td></tr>
+                <tr><td>Quantité à commander</td><td id="vizCalcQty">—</td></tr>
+                <tr><td>Prix unitaire du lot</td><td id="vizCalcUnit">—</td></tr>
+                <tr class="total"><td>Prix total estimé</td><td id="vizCalcTotal">—</td></tr>
+              </table>
+            </div>
+            <button type="button" class="btn btn-grad viz-order" id="vizOrder">Commander</button>
+            <p class="viz-note">Estimation instantanée : la quantité est arrondie au lot entier supérieur pour couvrir toute la surface. Le bouton Commander ouvre la fiche du produit, où se trouve son bouton d'achat.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pose en 3 gestes -->
+      <section class="blk">
+        <div class="sec-head">
+          <div>
+            <h2>La pose en 3 gestes</h2>
+            <p>Pas d'artisan, pas de chantier : la plupart de nos produits se posent en moins d'une heure.</p>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>Préparez la surface</h3>
+            <p>Nettoyez et séchez le sol, le mur ou le meuble. Une surface propre et lisse, c'est 90 % d'une pose réussie et durable.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>Décollez et collez</h3>
+            <p>Retirez le film de protection au dos, positionnez, puis collez progressivement en partant d'un bord. La plupart des produits sont repositionnables les premières minutes.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>Marouflez, c'est fini</h3>
+            <p>Passez la raclette du centre vers les bords pour chasser les bulles d'air, découpez les surplus au cutter… et profitez de votre nouvel intérieur.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">
+              <img src="asset-01.webp" alt="Clipia-Stick — France Store" />
+              <p>La rénovation adhésive, simple, belle et sans travaux. Dalles, papiers peints et films décoratifs qui se collent partout.</p>
+            </div>
+            <div class="pay-chips" aria-label="Moyens de paiement acceptés">
+              <span>CB</span><span>VISA</span><span>MASTERCARD</span><span>PAYPAL</span><span>APPLE PAY</span>
+            </div>
+          </div>
+          <div>
+            <h4>Boutique</h4>
+            <ul id="footCats"></ul>
+          </div>
+          <div>
+            <h4>Aide</h4>
+            <ul>
+              <li><button type="button" data-legal="cgv">Conditions générales de vente</button></li>
+              <li><button type="button" data-legal="mentions">Mentions légales</button></li>
+              <li><button type="button" data-legal="conf">Confidentialité &amp; cookies</button></li>
+              <li><a href="tel:+33751880650">07 51 88 06 50</a></li>
+              <li><a href="mailto:contact@clipiax10-ultra.com">contact@clipiax10-ultra.com</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Clipia Studio</h4>
+            <ul>
+              <li>Vendeur : Clipia Studio</li>
+              <li>08160 Flize, France</li>
+              <li>Tél. : 07 51 88 06 50</li>
+              <li>boutique.clipiax10-ultra.com</li>
+              <li>TVA non applicable, art. 293 B du CGI</li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-bar">
+          <span>© 2026 Clipia-Stick France Store — Clipia Studio. Tous droits réservés.</span>
+          <span>Prix TTC — TVA non applicable, art. 293 B du CGI.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Panier -->
+    <div class="scrim" id="scrim"></div>
+    <aside class="drawer" id="drawer" aria-label="Panier">
+      <header>
+        <b>Votre panier</b>
+        <button class="x-btn" type="button" id="closeCart" aria-label="Fermer le panier">✕</button>
+      </header>
+      <div class="items" id="cartItems"></div>
+      <div class="foot" id="cartFoot">
+        <div class="trow"><span>Sous-total</span><span id="ctSub"></span></div>
+        <div class="trow"><span>Livraison</span><span id="ctShip"></span></div>
+        <p class="free-note" id="ctFreeNote"></p>
+        <div class="trow total"><span>Total TTC</span><span id="ctTotal"></span></div>
+        <button class="checkout" type="button" id="checkoutBtn">Passer la commande</button>
+        <div class="notice" id="checkoutNotice" hidden>
+          Le paiement en ligne par lien sécurisé Stripe arrive très bientôt sur la boutique.
+          Pour commander dès maintenant, appelez-nous au <a href="tel:+33751880650"><b>07 51 88 06 50</b></a> — on prépare votre commande tout de suite.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Fiche produit -->
+    <div class="modal" id="productModal" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <button class="x-btn" type="button" data-close aria-label="Fermer">✕</button>
+        <div class="p-detail" id="productDetail"></div>
+      </div>
+    </div>
+
+    <!-- Fiche produit du configurateur -->
+    <div class="modal" id="vizModal" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <button class="x-btn" type="button" id="vizModalClose" aria-label="Fermer">✕</button>
+        <div class="p-detail" id="vizDetail"></div>
+      </div>
+    </div>
+
+    <!-- Pages légales -->
+    <div class="modal" id="legalModal" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <button class="x-btn" type="button" data-close aria-label="Fermer">✕</button>
+        <div class="legal" id="legalContent"></div>
+      </div>
+    </div>
+
+    <!-- Guide d'installation de l'application -->
+    <div class="modal" id="installModal" role="dialog" aria-modal="true" aria-label="Installer l'application">
+      <div class="modal-box">
+        <button class="x-btn" type="button" data-close aria-label="Fermer">✕</button>
+        <div class="inst">
+          <h3>Installer l'application</h3>
+          <p class="inst-sub">L'installation met l'icône de la boutique sur votre écran d'accueil, comme une vraie application — gratuite, sans magasin d'applications, en moins d'une minute.</p>
+          <div id="installBody"></div>
+          <div class="addr-row">
+            <span class="addr-box">boutique.clipiax10-ultra.com</span>
+            <button class="btn btn-grad" type="button" id="copyAddrBtn">Copier l'adresse</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      "use strict";
+      /* ============================================================
+         CLIPIA-STICK FRANCE STORE — catalogue
+         Pour ajouter un produit : copiez un bloc { … } ci-dessous,
+         renseignez sa catégorie, son prix et, quand le lien de
+         paiement Stripe de l'article est créé, collez-le dans
+         "stripe" : le bouton « Acheter » l'ouvrira directement.
+         CONSIGNE VISUELLE (Fab) : l'image principale ("img") et la
+         première photo de la galerie montrent toujours le produit
+         POSÉ, rendu fini dans une pièce — jamais le produit tel
+         qu'il est présenté à la vente (packshot, pile, rouleau).
+         Le packshot et la photo de pose vont en fin de galerie.
+         CONSIGNE CATÉGORIES (Fab) : un produit utilisable dans
+         plusieurs catégories (sol, mur, plan de travail, outils)
+         est présent dans CHACUNE d'elles. Pour cela, ajoutez
+         "cats" : ["sol","murs",…] (la catégorie principale reste
+         dans "cat") et, si besoin, "catImg" : { "murs": "…" }
+         pour afficher une image de situation adaptée à chaque
+         catégorie (ex. pièce en usage mural dans « Murs »).
+         ============================================================ */
+      var CATEGORIES = [
+        { id: "sol",    nom: "Revêtement de sol", img: "asset-03.jpg",  tag: "Dalles & lames adhésives" },
+        { id: "murs",   nom: "Murs",              img: "asset-04.jpg",   tag: "Papiers peints & stickers adhésifs" },
+        { id: "plans",  nom: "Plans de travail",  img: "asset-05.jpg",  tag: "Films marbre, bois & béton" },
+        { id: "outils", nom: "Outils de pose",    img: "asset-06.jpg",    tag: "Raclettes, cutters & kits" },
+        { id: "entretien", nom: "Produits d'entretien & nettoyage", img: "asset-83.webp", tag: "Nettoyants & protection des revêtements" },
+        { id: "enduits", nom: "Enduits de décoration", img: "asset-91.webp", tag: "Enduits décoratifs & effets matière" },
+        { id: "reagreage", nom: "Réagréage sol & murs", img: "asset-02.webp", tag: "Préparation des sols et des murs" }
+      ];
+      var CATNOM = { sol: "Revêtement de sol", murs: "Murs", plans: "Plans de travail", outils: "Outils de pose", entretien: "Produits d'entretien & nettoyage", enduits: "Enduits de décoration", reagreage: "Réagréage sol & murs" };
+
+      var PRODUCTS = [
+        {
+          id: "panneaux-marbre-noir-or-20",
+          cat: "murs",
+          nom: "Panneaux muraux 3D marbre noir et or — lot de 20 pièces",
+          spec: "Mousse auto-adhésive · Effet marbre noir à veines dorées · Panneau 30 × 60 cm · Lot de 20 pièces couvrant 3,6 m² · Salon, cuisine, chambre, salle de bain",
+          prix: 41.99,
+          ancien: null,
+          unite: "le lot de 20 pièces · 3,6 m² · environ 11,66 €/m² · soit 2,10 € / pièce",
+          badge: "Nouveau",
+          img: "asset-07.webp",
+          galerie: [
+            "asset-07.webp",
+            "asset-08.webp",
+            "asset-09.webp",
+            "asset-10.webp",
+            "asset-11.webp"
+          ],
+          video: "asset-12.mp4",
+          stripe: "https://buy.stripe.com/3cIcN56WdbsD5V689Q4F20J",
+          desc: "Transformez un mur entier en pièce maîtresse : ces panneaux muraux en mousse auto-adhésifs reprennent l'effet marbre noir profond traversé de veines dorées, pour un rendu haut de gamme sans artisan et sans chantier. Chaque panneau mesure 30 × 60 cm, soit 0,18 m² par panneau. Le lot de 20 pièces couvre 3,6 m², soit environ 11,66 €/m². Vendus en lot de 20 pièces, coloris unique noir et or, ils se posent un par un, bord à bord. La pose est simple : décollez le film au dos, collez, lissez. Parfaits pour un mur d'accent au salon, un fond de télé, une chambre, une cuisine ou une salle de bain.",
+          points: [
+            "Chaque panneau : 30 × 60 cm (0,18 m² par panneau)",
+            "Lot de 20 pièces couvrant 3,6 m² — environ 11,66 €/m²",
+            "Lot de 20 pièces — coloris unique : marbre noir à veines dorées",
+            "Panneaux en mousse auto-adhésifs : aucune colle ni outillage lourd",
+            "Pose en 3 gestes : décollez le film au dos, collez, lissez",
+            "Salon, cuisine, chambre, salle de bain, entrée, bureau",
+            "Pose sur surface lisse, propre et sèche pour une tenue durable",
+            "Entretien simple : un passage d'éponge humide suffit"
+          ]
+        },
+        {
+          id: "dalles-vinyle-noir-gris-54",
+          cat: "sol",
+          cats: ["sol", "murs"],
+          nom: "Dalles de sol vinyle marbre noir et gris — lot de 54 pièces (4,9 m²)",
+          spec: "Vinyle auto-adhésif · Effet marbre noir et gris · Dalle 30 × 30 cm · Lot de 54 pièces couvrant 4,9 m² · Pose au sol et au mur · Découpable sur mesure",
+          prix: 68.31,
+          ancien: null,
+          unite: "le lot de 54 pièces · 4,9 m² · environ 13,94 €/m²",
+          badge: "Nouveau",
+          img: "asset-13.webp",
+          catImg: { murs: "asset-14.webp" },
+          galerie: [
+            "asset-13.webp",
+            "asset-14.webp",
+            "asset-15.webp",
+            "asset-16.webp",
+            "asset-17.webp"
+          ],
+          video: "asset-18.mp4",
+          stripe: "https://buy.stripe.com/3cI9ATgwNeEP0AM89Q4F20K",
+          desc: "Refaites votre sol sans casser l'ancien : ce revêtement vinyle auto-adhésif effet marbre noir et gris se pose dalle par dalle, directement sur un sol propre et lisse — et il se pose aussi au mur, en crédence de cuisine ou en habillage de salle de bain. Chaque dalle mesure 30 × 30 cm, soit 0,09 m² par dalle. Le lot de 54 pièces couvre 4,9 m², soit environ 13,94 €/m². Chaque dalle se découpe sur mesure au cutter pour épouser les angles, les plinthes et les passages de porte. Idéal pour le salon, la cuisine et la salle de bain, au sol comme au mur.",
+          points: [
+            "Chaque dalle : 30 × 30 cm (0,09 m² par dalle)",
+            "Lot de 54 pièces couvrant 4,9 m² — environ 13,94 €/m²",
+            "Effet marbre noir et gris, coloris sobres qui vont avec tout",
+            "Vinyle auto-adhésif : décollez, collez, lissez — sans colle",
+            "Pose au sol ET au mur : crédence, salle de bain, mur d'accent",
+            "Découpable sur mesure au cutter pour les angles et les bords",
+            "Salon, cuisine, salle de bain, entrée",
+            "Pose sur surface lisse, propre et sèche pour une tenue durable"
+          ]
+        },
+        {
+          id: "rouleau-marbre-epais-25",
+          cat: "murs",
+          cats: ["sol", "murs"],
+          nom: "Rouleau marbre extra épais 2,5 mm — sol et mur",
+          spec: "Vinyle adhésif extra épais 2,5 mm · Effet marbre blanc à veines grises · Rouleau 40 cm × 3 m couvrant 1,2 m² · Pose au sol et au mur · Cuisine, salle de bain, salon",
+          prix: 23.13,
+          ancien: null,
+          unite: "le rouleau · 1,2 m² · environ 19,28 €/m²",
+          badge: "Nouveau",
+          img: "asset-19.webp",
+          catImg: { sol: "asset-20.webp" },
+          galerie: [
+            "asset-19.webp",
+            "asset-21.webp",
+            "asset-20.webp",
+            "asset-22.webp",
+            "asset-23.webp"
+          ],
+          video: "asset-24.mp4",
+          stripe: "https://buy.stripe.com/3cI6oH80hfIT1EQbm24F211",
+          desc: "Le marbre blanc qui change tout, en un seul rouleau : cet adhésif effet marbre blanc à veines grises douces est extra épais (2,5 mm) et se pose aussi bien au sol qu'au mur, pour un rendu fini lumineux qui saute aux yeux dès la porte franchie. Le rouleau mesure 40 cm × 3 m et couvre 1,2 m², soit environ 19,28 €/m². Au salon, il habille un mur entier façon pierre noble ; en cuisine, il devient une crédence élégante ; en salle de bain, il couvre sol et murs d'un marbre continu, sans joints de carrelage. La pose est simple : décollez le film au dos, collez, lissez progressivement pour chasser les bulles d'air. Aucune colle, aucun chantier, aucune poussière — vous déroulez, vous posez, la pièce est transformée.",
+          points: [
+            "Rouleau : 40 cm × 3 m — couvre 1,2 m², environ 19,28 €/m²",
+            "Effet marbre blanc à veines grises douces — rendu pierre noble, lumineux et haut de gamme",
+            "Extra épais : 2,5 mm, plus couvrant et plus agréable sous les pieds qu'un adhésif fin",
+            "Pose au sol ET au mur : une seule référence pour toute la pièce",
+            "Pose en 3 gestes : décollez le film au dos, collez, lissez",
+            "Cuisine, salle de bain, salon, chambre, entrée",
+            "Se découpe au cutter pour épouser les angles, les plinthes et les contours",
+            "Pose sur surface lisse, propre et sèche pour une tenue durable",
+            "Entretien simple : un passage d'éponge humide suffit"
+          ]
+        },
+        {
+          id: "lames-grain-bois-36",
+          cat: "sol",
+          nom: "Lames de sol vinyle grain de bois — lot de 36 pièces (5,02 m²)",
+          spec: "PVC adhésif · Grain de bois · Lame 91,44 × 15,24 cm · Épaisseur 2 mm · Lot de 36 pièces couvrant 5,02 m² · 3 coloris : Gris foncé, Gris, Bois marron",
+          prix: 55.37,
+          ancien: null,
+          unite: "le lot de 36 pièces · 5,02 m² · dès 11,03 €/m² selon coloris",
+          badge: "Nouveau",
+          apartir: true,
+          img: "asset-40.webp",
+          galerie: [
+            "asset-40.webp",
+            "asset-41.webp",
+            "asset-42.webp",
+            "asset-43.webp",
+            "asset-44.webp"
+          ],
+          video: "asset-70.mp4",
+          stripe: "https://buy.stripe.com/6oUaEXcgxbsDabm4XE4F212",
+          variantes: [
+            { label: "Gris foncé", prix: 55.37, stripe: "https://buy.stripe.com/6oUaEXcgxbsDabm4XE4F212", unite: "le lot de 36 pièces · 5,02 m² · environ 11,03 €/m²" },
+            { label: "Gris", prix: 56.38, stripe: "https://buy.stripe.com/eVqbJ1gwNbsDfvGeye4F213", unite: "le lot de 36 pièces · 5,02 m² · environ 11,23 €/m²" },
+            { label: "Bois marron", prix: 57.11, stripe: "https://buy.stripe.com/bJe00j0xP2W75V6ahY4F20O", unite: "le lot de 36 pièces · 5,02 m² · environ 11,38 €/m²" }
+          ],
+          desc: "Le charme d'un parquet bois, la simplicité du vinyle adhésif : ces lames PVC au grain de bois marqué se posent lame par lame, directement sur un sol propre et lisse, sans colle ni artisan. Chaque lame mesure 91,44 × 15,24 cm pour 2 mm d'épaisseur. Le lot de 36 pièces couvre 5,02 m². Trois coloris au choix — Gris foncé, Gris ou Bois marron (visuels présentés en teinte Bois marron) — pour un sol chaleureux au salon, apaisé en chambre ou pratique en cuisine. Choisissez votre coloris dans la fiche : chaque coloris a son prix et son lien d'achat dédié.",
+          points: [
+            "Chaque lame : 91,44 × 15,24 cm — épaisseur 2 mm, PVC",
+            "Lot de 36 pièces couvrant 5,02 m²",
+            "Gris foncé : 55,37 € le lot — environ 11,03 €/m²",
+            "Gris : 56,38 € le lot — environ 11,23 €/m²",
+            "Bois marron : 57,11 € le lot — environ 11,38 €/m²",
+            "Grain de bois réaliste, rendu parquet fini dès la pose",
+            "Pose adhésive : décollez, collez, lissez — sans colle",
+            "Salon, chambre, cuisine, entrée, bureau",
+            "Découpable au cutter pour les angles et les plinthes",
+            "Pose sur surface lisse, propre et sèche pour une tenue durable"
+          ]
+        },
+        {
+          id: "lames-parquet-marron-36",
+          cat: "sol",
+          nom: "Lames de sol vinyle effet parquet marron foncé — lot de 36 pièces (5,00 m²)",
+          spec: "PVC adhésif · Effet parquet marron foncé · Lame 91,4 × 15,2 cm · Épaisseur 1,5 mm · Lot de 36 pièces couvrant environ 5,00 m² · Coloris unique Marron foncé",
+          prix: 60.19,
+          ancien: null,
+          unite: "le lot de 36 pièces · environ 5,00 m² · environ 12,04 €/m²",
+          badge: "Nouveau",
+          img: "asset-45.webp",
+          galerie: [
+            "asset-45.webp",
+            "asset-46.webp",
+            "asset-47.webp",
+            "asset-48.webp",
+            "asset-49.webp"
+          ],
+          video: null,
+          stripe: "https://buy.stripe.com/fZufZh1BT7cn0AM0Ho4F20P",
+          desc: "Un parquet marron foncé profond, sans ponçage ni vitrification : ces lames vinyle PVC reprennent l'effet parquet classique et se posent une à une sur un sol propre et lisse. Chaque lame mesure 91,4 × 15,2 cm pour 1,5 mm d'épaisseur. Le lot de 36 pièces couvre environ 5,00 m², soit environ 12,04 €/m². Le coloris unique Marron foncé donne du caractère au salon, réchauffe la chambre et supporte le rythme de la cuisine. Pose adhésive simple : décollez le film au dos, collez, lissez.",
+          points: [
+            "Chaque lame : 91,4 × 15,2 cm — épaisseur 1,5 mm, PVC",
+            "Lot de 36 pièces couvrant environ 5,00 m² — environ 12,04 €/m²",
+            "Coloris unique : Marron foncé, effet parquet classique",
+            "Pose adhésive : décollez, collez, lissez — sans colle",
+            "Salon, chambre, cuisine, entrée",
+            "Découpable au cutter pour les angles et les plinthes",
+            "Pose sur surface lisse, propre et sèche pour une tenue durable",
+            "Entretien simple : un passage d'éponge humide suffit"
+          ]
+        },
+        {
+          id: "lames-imitation-bois-50",
+          cat: "sol",
+          nom: "Lames de sol vinyle imitation bois — lot de 50 pièces (3,48 m²)",
+          spec: "Vinyle adhésif · Imitation bois · Lame 15,24 × 45,72 cm · Épaisseur 1 mm · Lot de 50 pièces couvrant 3,48 m² · 8 coloris, 3 niveaux de prix",
+          prix: 46.26,
+          ancien: null,
+          unite: "le lot de 50 pièces · 3,48 m² · dès 13,29 €/m² selon coloris",
+          badge: "Nouveau",
+          apartir: true,
+          img: "asset-50.webp",
+          galerie: [
+            "asset-50.webp",
+            "asset-51.webp",
+            "asset-52.webp",
+            "asset-53.webp",
+            "asset-54.webp"
+          ],
+          video: "asset-71.mp4",
+          stripe: "https://buy.stripe.com/8x29ATbct0NZ4R2gGm4F20Q",
+          variantes: [
+            { label: "Frêne gris", prix: 46.26, stripe: "https://buy.stripe.com/8x29ATbct0NZ4R2gGm4F20Q", unite: "le lot de 50 pièces · 3,48 m² · environ 13,29 €/m²" },
+            { label: "Chêne Charbon", prix: 46.26, stripe: "https://buy.stripe.com/8x29ATbct0NZ4R2gGm4F20Q", unite: "le lot de 50 pièces · 3,48 m² · environ 13,29 €/m²" },
+            { label: "Chêne du désert", prix: 46.26, stripe: "https://buy.stripe.com/8x29ATbct0NZ4R2gGm4F20Q", unite: "le lot de 50 pièces · 3,48 m² · environ 13,29 €/m²" },
+            { label: "Chêne crème", prix: 46.26, stripe: "https://buy.stripe.com/8x29ATbct0NZ4R2gGm4F20Q", unite: "le lot de 50 pièces · 3,48 m² · environ 13,29 €/m²" },
+            { label: "Grès Gris", prix: 46.26, stripe: "https://buy.stripe.com/8x29ATbct0NZ4R2gGm4F20Q", unite: "le lot de 50 pièces · 3,48 m² · environ 13,29 €/m²" },
+            { label: "Gris Pierre", prix: 46.26, stripe: "https://buy.stripe.com/8x29ATbct0NZ4R2gGm4F20Q", unite: "le lot de 50 pièces · 3,48 m² · environ 13,29 €/m²" },
+            { label: "Brume argentée", prix: 58.83, stripe: "https://buy.stripe.com/9B66oH2FX1S383edua4F20R", unite: "le lot de 50 pièces · 3,48 m² · environ 16,91 €/m²" },
+            { label: "Bois flotté ivoire", prix: 58.88, stripe: "https://buy.stripe.com/eVq6oH94l1S397i9dU4F214", unite: "le lot de 50 pièces · 3,48 m² · environ 16,92 €/m²" }
+          ],
+          desc: "Cinquante petites lames faciles à manier pour refaire un sol pièce par pièce : ce vinyle imitation bois de 1 mm d'épaisseur se pose lame par lame, sans colle, et se découpe au cutter pour suivre chaque recoin. Chaque lame mesure 15,24 × 45,72 cm. Le lot de 50 pièces couvre 3,48 m². Huit coloris au choix : Frêne gris, Chêne Charbon, Chêne du désert, Chêne crème, Grès Gris et Gris Pierre à 46,26 € le lot (environ 13,29 €/m²), Brume argentée à 58,83 € (environ 16,91 €/m²) et Bois flotté ivoire à 58,88 € (environ 16,92 €/m²). Visuels présentés en teinte Frêne gris. Choisissez votre coloris dans la fiche : chaque groupe de coloris a son lien d'achat dédié.",
+          points: [
+            "Chaque lame : 15,24 × 45,72 cm — épaisseur 1 mm, vinyle",
+            "Lot de 50 pièces couvrant 3,48 m²",
+            "Frêne gris, Chêne Charbon, Chêne du désert, Chêne crème, Grès Gris, Gris Pierre : 46,26 € le lot — environ 13,29 €/m²",
+            "Brume argentée : 58,83 € le lot — environ 16,91 €/m²",
+            "Bois flotté ivoire : 58,88 € le lot — environ 16,92 €/m²",
+            "Petit format facile à poser et à découper, idéal pour les petites pièces",
+            "Pose adhésive : décollez, collez, lissez — sans colle",
+            "Salon, chambre, cuisine, salle de bain, entrée",
+            "Pose sur surface lisse, propre et sèche pour une tenue durable"
+          ]
+        },
+        {
+          id: "carreaux-bois-45x15",
+          cat: "sol",
+          nom: "Carreaux de sol vinyle aspect bois 45 × 15 cm — lots de 20 ou 40 pièces",
+          spec: "PVC adhésif · Aspect bois · Carreau 45 × 15 cm · Épaisseur 1,5 mm · Lot de 20 pièces = 1,35 m² · Lot de 40 pièces = 2,7 m² · Coloris Chêne ambré et Chêne Cendre Gris",
+          prix: 20.10,
+          ancien: null,
+          unite: "dès le lot de 20 pièces · 1,35 m² · dès 14,89 €/m² selon lot et coloris",
+          badge: "Nouveau",
+          apartir: true,
+          img: "asset-55.webp",
+          galerie: [
+            "asset-55.webp",
+            "asset-56.webp",
+            "asset-57.webp",
+            "asset-58.webp",
+            "asset-59.webp"
+          ],
+          video: "asset-72.mp4",
+          stripe: "https://buy.stripe.com/cNi5kD2FX54ferCeye4F20T",
+          variantes: [
+            { label: "Lot de 20 — Chêne ambré", prix: 20.10, stripe: "https://buy.stripe.com/cNi5kD2FX54ferCeye4F20T", unite: "le lot de 20 pièces · 1,35 m² · environ 14,89 €/m²" },
+            { label: "Lot de 20 — Chêne Cendre Gris", prix: 21.49, stripe: "https://buy.stripe.com/eVqbJ12FX68jdnycq64F20U", unite: "le lot de 20 pièces · 1,35 m² · environ 15,92 €/m²" },
+            { label: "Lot de 40 — Chêne ambré ou Chêne Cendre Gris", prix: 50.82, stripe: "https://buy.stripe.com/bJeeVd1BT68j4R2ahY4F215", unite: "le lot de 40 pièces · 2,7 m² · environ 18,82 €/m²" }
+          ],
+          desc: "Le format carreau, l'aspect bois : ces carreaux vinyle PVC de 45 × 15 cm et 1,5 mm d'épaisseur se posent un à un, sans colle, pour un sol effet bois rapide à transformer. Deux formats au choix : le lot de 20 pièces couvre 1,35 m² — Chêne ambré à 20,10 € (environ 14,89 €/m²) ou Chêne Cendre Gris à 21,49 € (environ 15,92 €/m²) — et le lot de 40 pièces couvre 2,7 m² à 50,82 € (environ 18,82 €/m²), dans l'un ou l'autre des deux coloris. Visuels présentés en teinte Chêne ambré. Parfaits pour la cuisine, la salle de bain, le salon ou l'entrée. Choisissez votre lot et votre coloris dans la fiche : chaque combinaison a son lien d'achat dédié.",
+          points: [
+            "Chaque carreau : 45 × 15 cm — épaisseur 1,5 mm, PVC",
+            "Lot de 20 pièces : 1,35 m² — Chêne ambré 20,10 € (environ 14,89 €/m²)",
+            "Lot de 20 pièces : 1,35 m² — Chêne Cendre Gris 21,49 € (environ 15,92 €/m²)",
+            "Lot de 40 pièces : 2,7 m² — 50,82 € (environ 18,82 €/m²), deux coloris au choix",
+            "Pose adhésive : décollez, collez, lissez — sans colle",
+            "Cuisine, salle de bain, salon, entrée",
+            "Découpable au cutter pour les angles et les plinthes",
+            "Pose sur surface lisse, propre et sèche pour une tenue durable"
+          ]
+        },
+        {
+          id: "dalles-gris-minimaliste-72",
+          cat: "sol",
+          nom: "Dalles de sol vinyle imitation bois gris minimaliste — lot de 72 pièces (10,07 m²)",
+          spec: "PVC adhésif · Imitation bois gris minimaliste · Dalle 91,4 × 15,3 cm · Épaisseur 1,75 mm · Lot de 72 pièces couvrant environ 10,07 m² · Coloris unique Gris Minimaliste",
+          prix: 112.85,
+          ancien: null,
+          unite: "le lot de 72 pièces · environ 10,07 m² · environ 11,21 €/m²",
+          badge: "Nouveau",
+          img: "asset-60.webp",
+          galerie: [
+            "asset-60.webp",
+            "asset-61.webp",
+            "asset-62.webp",
+            "asset-63.webp",
+            "asset-64.webp"
+          ],
+          video: "asset-73.mp4",
+          stripe: "https://buy.stripe.com/14A7sL1BTeEP3MY1Ls4F20W",
+          desc: "Le grand lot pour les grandes pièces : 72 dalles vinyle PVC imitation bois dans un gris minimaliste épuré, qui couvrent environ 10,07 m² en une seule commande. Chaque dalle mesure 91,4 × 15,3 cm pour 1,75 mm d'épaisseur. À 112,85 € le lot, le prix ressort à environ 11,21 €/m² — l'un des plus bas de la collection au mètre carré. La teinte grise claire agrandit visuellement le salon, apaise la chambre et modernise la cuisine. Pose adhésive dalle par dalle : décollez, collez, lissez.",
+          points: [
+            "Chaque dalle : 91,4 × 15,3 cm — épaisseur 1,75 mm, PVC",
+            "Lot de 72 pièces couvrant environ 10,07 m² — environ 11,21 €/m²",
+            "Coloris unique : Gris Minimaliste, imitation bois épurée",
+            "Grand lot pensé pour les grandes surfaces : moins de commandes, un rendu uniforme",
+            "Pose adhésive : décollez, collez, lissez — sans colle",
+            "Salon, chambre, cuisine, bureau, entrée",
+            "Découpable au cutter pour les angles et les plinthes",
+            "Pose sur surface lisse, propre et sèche pour une tenue durable"
+          ]
+        },
+        {
+          id: "planches-bois-vinyle",
+          cat: "sol",
+          nom: "Planches de sol vinyle aspect bois — lots de 18 ou 36 pièces",
+          spec: "Vinyle adhésif · Aspect bois · Épaisseur 2 mm · Lot de 18 pièces = 2,5 m² · Lot de 36 pièces = 5 m² · Coloris Brun, Couleur Du Bois et Jaune",
+          prix: 34.30,
+          ancien: null,
+          unite: "dès le lot de 18 pièces · 2,5 m² · dès 13,72 €/m² selon lot et coloris",
+          badge: "Nouveau",
+          apartir: true,
+          img: "asset-65.webp",
+          galerie: [
+            "asset-65.webp",
+            "asset-66.webp",
+            "asset-67.webp",
+            "asset-68.webp",
+            "asset-69.webp"
+          ],
+          video: "asset-74.mp4",
+          stripe: "https://buy.stripe.com/5kQ7sL6WdcwH97ifcI4F217",
+          variantes: [
+            { label: "Brun — lot de 18 pièces (2,5 m²)", prix: 40.71, stripe: "https://buy.stripe.com/bJeaEX80heEPcju3TA4F216", unite: "le lot de 18 pièces · 2,5 m² · environ 16,28 €/m²" },
+            { label: "Brun — lot de 36 pièces (5 m²)", prix: 73.96, stripe: "https://buy.stripe.com/bJefZh5S91S3erC0Ho4F20Y", unite: "le lot de 36 pièces · 5 m² · environ 14,79 €/m²" },
+            { label: "Couleur Du Bois — lot de 18 pièces (2,5 m²)", prix: 38.64, stripe: "https://buy.stripe.com/eVq9AT80heEP5V64XE4F20Z", unite: "le lot de 18 pièces · 2,5 m² · environ 15,46 €/m²" },
+            { label: "Jaune — lot de 18 pièces (2,5 m²)", prix: 34.30, stripe: "https://buy.stripe.com/5kQ7sL6WdcwH97ifcI4F217", unite: "le lot de 18 pièces · 2,5 m² · environ 13,72 €/m²" }
+          ],
+          desc: "Des planches vinyle aspect bois de 2 mm d'épaisseur, au format qui vous convient : le lot de 18 pièces couvre 2,5 m² pour une pièce ou un coin à rafraîchir, le lot de 36 pièces couvre 5 m² pour une pièce entière. Trois coloris : Brun — 40,71 € le lot de 18 (environ 16,28 €/m²) ou 73,96 € le lot de 36 (environ 14,79 €/m²) —, Couleur Du Bois à 38,64 € le lot de 18 (environ 15,46 €/m²) et Jaune à 34,30 € le lot de 18 (environ 13,72 €/m²). Visuels présentés en teinte Brun. Pose adhésive planche par planche : décollez, collez, lissez — au salon, en cuisine comme en chambre. Choisissez votre coloris et votre lot dans la fiche : chaque combinaison a son lien d'achat dédié.",
+          points: [
+            "Épaisseur 2 mm, vinyle aspect bois",
+            "Brun, lot de 18 pièces : 2,5 m² — 40,71 € (environ 16,28 €/m²)",
+            "Brun, lot de 36 pièces : 5 m² — 73,96 € (environ 14,79 €/m²)",
+            "Couleur Du Bois, lot de 18 pièces : 2,5 m² — 38,64 € (environ 15,46 €/m²)",
+            "Jaune, lot de 18 pièces : 2,5 m² — 34,30 € (environ 13,72 €/m²)",
+            "Pose adhésive : décollez, collez, lissez — sans colle",
+            "Salon, cuisine, chambre, entrée",
+            "Découpable au cutter pour les angles et les plinthes",
+            "Pose sur surface lisse, propre et sèche pour une tenue durable"
+          ]
+        },
+        {
+          id: "carreaux-sol-bois-blanc-gris-60",
+          cat: "sol",
+          nom: "Carreaux de sol vinyle bois blanc et gris — lot de 20 pièces (7,2 m²)",
+          spec: "Vinyle auto-adhésif · Effet bois blanc et gris · Carreau 60 × 60 cm · Lot de 20 pièces couvrant 7,2 m² · Cuisine, salle de bain, salon, chambre, couloir",
+          prix: 33.04,
+          ancien: null,
+          unite: "le lot de 20 pièces · 7,2 m² · environ 4,59 €/m² · soit 1,65 € / pièce",
+          badge: "Nouveau",
+          img: "asset-75.webp",
+          galerie: ["asset-75.webp", "asset-76.webp", "asset-77.webp", "asset-78.webp"],
+          video: null,
+          stripe: "https://buy.stripe.com/8x214n0xP0NZgzKdua4F219",
+          desc: "De grandes dalles effet bois blanchi qui éclaircissent la pièce dès la pose : ces carreaux de sol vinyle autocollants reprennent un bois blanc et gris clair, en grand format 60 × 60 cm qui se pose vite et couvre large. Chaque carreau couvre 0,36 m² ; le lot de 20 pièces couvre 7,2 m², soit environ 4,59 €/m² — le prix au mètre carré le plus bas de la collection sols. Imperméables et amovibles, ils conviennent à la cuisine, à la salle de bain, au salon, à la chambre et au couloir. La pose est simple : décollez le film au dos, collez, lissez.",
+          points: ["Chaque carreau : 60 × 60 cm (0,36 m² par carreau)", "Lot de 20 pièces couvrant 7,2 m² — environ 4,59 €/m²", "Effet bois blanc et gris clair, rendu lumineux et moderne", "Vinyle auto-adhésif imperméable : décollez, collez, lissez — sans colle", "Amovible : se retire sans abîmer le support d'origine", "Cuisine, salle de bain, salon, chambre, couloir", "Découpable au cutter pour les angles et les plinthes", "Pose sur surface lisse, propre et sèche pour une tenue durable"]
+        },
+        {
+          id: "planches-vinyle-bois-36",
+          cat: "sol",
+          nom: "Planches de sol vinyle texture bois — lot de 36 pièces (5,02 m²)",
+          spec: "Vinyle auto-adhésif · Texture bois naturel · Planche 91,44 × 15,24 cm · Lot de 36 pièces couvrant 5,02 m² · Salon, chambre, cuisine, couloir",
+          prix: 55.37,
+          ancien: null,
+          unite: "le lot de 36 pièces · 5,02 m² · environ 11,03 €/m²",
+          badge: "Nouveau",
+          img: "asset-79.webp",
+          galerie: ["asset-79.webp", "asset-80.webp", "asset-81.webp", "asset-82.webp"],
+          video: null,
+          stripe: "https://buy.stripe.com/5kQeVddkBcwH83e89Q4F21a",
+          desc: "Le rendu d'un vrai parquet, posé en une après-midi : ces planches de sol vinyle autocollantes à texture bois naturel se posent en lames parallèles, directement sur un sol propre et lisse, sans colle ni artisan. Chaque planche mesure 91,44 × 15,24 cm. Le lot de 36 pièces couvre 5,02 m², soit environ 11,03 €/m². Imperméables, elles vont au salon, en chambre, en cuisine et dans le couloir. Pose simple : décollez le film au dos, collez, lissez.",
+          points: ["Chaque planche : 91,44 × 15,24 cm", "Lot de 36 pièces couvrant 5,02 m² — environ 11,03 €/m²", "Texture bois naturel, pose en lames parallèles façon parquet", "Vinyle auto-adhésif imperméable : décollez, collez, lissez — sans colle", "Salon, chambre, cuisine, couloir", "Découpable au cutter pour les angles et les plinthes", "Pose sur surface lisse, propre et sèche pour une tenue durable", "Entretien simple : un passage d'éponge humide suffit"]
+        },
+        {
+          id: "carreaux-sol-vinyle-30-20",
+          cat: "sol",
+          nom: "Carreaux de sol vinyle 30 × 30 cm — lot de 20 pièces (1,8 m²)",
+          spec: "Vinyle auto-adhésif · Rendu carrelage moderne neutre · Carreau 30 × 30 cm · Lot de 20 pièces couvrant 1,8 m² · Salle de bain, cuisine, chambre, salon",
+          prix: 34.01,
+          ancien: null,
+          unite: "le lot de 20 pièces · 1,8 m² · environ 18,89 €/m² · soit 1,70 € / pièce",
+          badge: "Nouveau",
+          img: "asset-83.webp",
+          galerie: ["asset-83.webp", "asset-84.webp", "asset-85.webp", "asset-86.webp"],
+          video: null,
+          stripe: "https://buy.stripe.com/aFabJ1eoF54fabmbm24F21b",
+          desc: "Le petit format précis pour les pièces d'eau : ces carreaux de sol vinyle autocollants de 30 × 30 cm, au rendu carrelage moderne neutre, se posent un à un avec des joints réguliers, directement sur un sol propre et lisse. Chaque carreau couvre 0,09 m² ; le lot de 20 pièces couvre 1,8 m², soit environ 18,89 €/m². Imperméables et résistants à l'usure, ils sont pensés pour la salle de bain et la cuisine, et vont aussi en chambre et au salon. Pose simple : décollez le film au dos, collez, lissez.",
+          points: ["Chaque carreau : 30 × 30 cm (0,09 m² par carreau)", "Lot de 20 pièces couvrant 1,8 m² — environ 18,89 €/m²", "Rendu carrelage moderne neutre, facile à assortir", "Vinyle auto-adhésif imperméable et résistant à l'usure", "Pose au sol pièce par pièce, joints réguliers", "Salle de bain, cuisine, chambre, salon", "Découpable au cutter pour les angles, les plinthes et les tuyaux", "Pose sur surface lisse, propre et sèche pour une tenue durable"]
+        },
+        {
+          id: "papier-peint-3d-bois-rouleaux",
+          cat: "murs",
+          nom: "Papier peint 3D autocollant effet bois — lots de 3 ou 6 rouleaux",
+          spec: "Papier peint auto-adhésif · Effet bois à rainures verticales · Relief 3D · Lots de 3 ou 6 rouleaux · Salon, chambre, cuisine",
+          prix: 41.99,
+          ancien: null,
+          unite: "le lot de 3 ou 6 rouleaux",
+          badge: "Nouveau",
+          img: "asset-87.webp",
+          galerie: ["asset-87.webp", "asset-88.webp", "asset-89.webp", "asset-90.webp"],
+          video: null,
+          stripe: "https://buy.stripe.com/aFa7sLa8pcwH5V64XE4F21c",
+          desc: "Un mur d'accent effet bois, sans latte ni clou : ce papier peint autocollant reprend des panneaux à rainures verticales effet bois, avec un relief 3D qui accroche la lumière comme un lambris moderne. Il se déroule et se maroufle bande par bande, directement sur un mur propre et lisse. Texture en relief, résistant à l'humidité et facile à nettoyer, il transforme un mur de salon, une tête de lit ou un pan de cuisine. Vendu en lots de 3 ou 6 rouleaux selon la surface à couvrir.",
+          points: ["Effet bois à rainures verticales, relief 3D marqué", "Papier peint auto-adhésif : décollez, déroulez, marouflez — sans colle", "Lots de 3 ou 6 rouleaux selon la surface à couvrir", "Texture en relief facile à nettoyer", "Résistant à l'humidité : salon, chambre, cuisine", "Amovible : se retire proprement le jour où vous changez de décor", "Pose sur surface lisse, propre et sèche pour une tenue durable"]
+        },
+        {
+          id: "panneaux-muraux-3d-blanc-20",
+          cat: "murs",
+          nom: "Panneaux muraux 3D PVC blanc — lot de 20 pièces (1,8 m²)",
+          spec: "PVC auto-adhésif · Relief géométrique blanc · Panneau 30 × 30 cm · Lot de 20 pièces couvrant 1,8 m² · Salon, chambre, cuisine, salle de bain",
+          prix: 30.90,
+          ancien: null,
+          unite: "le lot de 20 pièces · 1,8 m² · environ 17,17 €/m² · soit 1,55 € / pièce",
+          badge: "Nouveau",
+          img: "asset-91.webp",
+          galerie: ["asset-91.webp", "asset-92.webp", "asset-93.webp", "asset-94.webp"],
+          video: null,
+          stripe: "https://buy.stripe.com/8x25kDfsJaozfvG4XE4F21d",
+          desc: "Le blanc qui prend le relief : ces panneaux muraux 3D en PVC autocollant dessinent un motif géométrique en relief qui change complètement un mur uni, surtout en lumière rasante. Chaque panneau mesure 30 × 30 cm, soit 0,09 m² par panneau. Le lot de 20 pièces couvre 1,8 m², soit environ 17,17 €/m². Texturés, résistants à l'humidité et faciles à nettoyer, ils se posent bord à bord au salon, en chambre, en cuisine ou en salle de bain. Pose simple : décollez le film au dos, collez, lissez.",
+          points: ["Chaque panneau : 30 × 30 cm (0,09 m² par panneau)", "Lot de 20 pièces couvrant 1,8 m² — environ 17,17 €/m²", "Relief géométrique blanc, rendu contemporain en lumière rasante", "PVC auto-adhésif : décollez, collez, lissez — sans colle", "Résistant à l'humidité, facile à nettoyer", "Salon, chambre, cuisine, salle de bain", "Découpable pour les angles, les prises et les interrupteurs", "Pose sur surface lisse, propre et sèche pour une tenue durable"]
+        },
+        {
+          id: "panneaux-muraux-brique-30",
+          cat: "murs",
+          nom: "Panneaux muraux 3D texture brique — lots de 10, 20 ou 50 pièces",
+          spec: "PVC auto-adhésif · Texture brique en relief · Panneau 30 × 30 cm · Lot de 10 pièces = 0,9 m² · Lot de 20 pièces = 1,8 m² · Lot de 50 pièces = 4,5 m² · Salon, chambre, cuisine, salle de bain",
+          prix: 54.15,
+          ancien: null,
+          unite: "selon le lot : 0,9 m² (lot de 10 pièces), 1,8 m² (lot de 20 pièces) ou 4,5 m² (lot de 50 pièces)",
+          badge: "Nouveau",
+          apartir: true,
+          img: "asset-126.webp",
+          galerie: ["asset-126.webp", "asset-127.webp", "asset-128.webp", "asset-129.webp"],
+          video: null,
+          stripe: "https://buy.stripe.com/6oU00j0xPcwH2IUgGm4F21e",
+          desc: "Le mur de brique d'un loft, sans mortier ni poussière : ces panneaux muraux 3D en PVC autocollant reprennent une texture brique en relief qui donne immédiatement un caractère industriel à la pièce. Chaque panneau mesure 30 × 30 cm, soit 0,09 m² par panneau. Trois lots au choix : 10 pièces pour 0,9 m², 20 pièces pour 1,8 m², ou 50 pièces pour 4,5 m² — de quoi habiller un pan de mur, une crédence ou un mur entier. Imperméables et amovibles, ils se posent bord à bord au salon, en chambre, en cuisine ou en salle de bain. Pose simple : décollez le film au dos, collez, lissez.",
+          points: ["Chaque panneau : 30 × 30 cm (0,09 m² par panneau)", "Lot de 10 pièces : 0,9 m² — Lot de 20 pièces : 1,8 m² — Lot de 50 pièces : 4,5 m²", "Texture brique en relief, rendu industriel réaliste", "PVC auto-adhésif imperméable : décollez, collez, lissez — sans colle", "Amovible : se retire sans chantier", "Salon, chambre, cuisine, salle de bain", "Découpable pour les angles, les prises et les interrupteurs", "Pose sur surface lisse, propre et sèche pour une tenue durable"]
+        },
+        {
+          id: "rouleau-marbre-120-300",
+          cat: "murs",
+          cats: ["murs", "plans"],
+          nom: "Rouleau adhésif marbre blanc — 120 × 300 cm (3,6 m²)",
+          spec: "Adhésif effet marbre blanc à veines grises · Rouleau 120 × 300 cm couvrant 3,6 m² · Murs, crédence de cuisine, salle de bain, meubles et tables",
+          prix: 29.41,
+          ancien: null,
+          unite: "le rouleau · 3,6 m² · environ 8,17 €/m²",
+          badge: "Nouveau",
+          img: "asset-130.webp",
+          galerie: ["asset-130.webp", "asset-131.webp", "asset-132.webp", "asset-133.webp"],
+          video: null,
+          stripe: "https://buy.stripe.com/bJe4gzcgxeEPdnybm24F21f",
+          desc: "Le grand format qui couvre un mur entier d'un seul tenant : ce rouleau adhésif effet marbre blanc à veines grises mesure 120 cm de large pour 300 cm de long, soit 3,6 m² couverts, à environ 8,17 €/m². Résistant à l'eau et à l'huile et amovible, il se pose en crédence de cuisine, en mur de salle de bain, mais aussi sur les meubles, les tables et les tiroirs. La pose se fait progressivement : décollez le film au dos, collez, lissez en chassant les bulles d'air.",
+          points: ["Rouleau : 120 × 300 cm — couvre 3,6 m², environ 8,17 €/m²", "Effet marbre blanc à veines grises, rendu pierre noble", "Grand format : moins de raccords, un rendu plus continu", "Résistant à l'eau et à l'huile, facile à nettoyer", "Murs, crédence de cuisine, salle de bain, meubles, tables, tiroirs", "Amovible : se retire proprement", "Se découpe au cutter pour épouser les angles et les contours", "Pose sur surface lisse, propre et sèche pour une tenue durable"]
+        },
+        {
+          id: "rouleaux-marbre-120-45-3",
+          cat: "murs",
+          cats: ["murs", "plans", "sol"],
+          nom: "Rouleaux adhésifs marbre 120 × 45 cm — lot de 3 (1,62 m²)",
+          spec: "Adhésif effet marbre blanc · Rouleau 120 × 45 cm · Lot de 3 rouleaux couvrant 1,62 m² · Murs, sols et meubles · Cuisine, salle de bain, salon",
+          prix: 41.99,
+          ancien: null,
+          unite: "le lot de 3 rouleaux · 1,62 m² · environ 25,92 €/m²",
+          badge: "Nouveau",
+          img: "asset-134.webp",
+          galerie: ["asset-134.webp", "asset-135.webp", "asset-136.webp", "asset-137.webp"],
+          video: null,
+          stripe: "https://buy.stripe.com/aFa9ATfsJ9kvbfq89Q4F21g",
+          desc: "Trois rouleaux marbre à répartir là où ça compte : cet adhésif effet marbre blanc, imperméable et amovible, se pose aussi bien sur les murs que sur les sols et les meubles. Chaque rouleau mesure 120 × 45 cm, soit 0,54 m² par rouleau ; le lot de 3 couvre 1,62 m², soit environ 25,92 €/m². Un format maniable, idéal pour une crédence, un meuble à relooker ou une petite surface au sol, en cuisine, en salle de bain ou au salon. Pose simple : décollez le film au dos, collez, lissez.",
+          points: ["Chaque rouleau : 120 × 45 cm (0,54 m² par rouleau)", "Lot de 3 rouleaux couvrant 1,62 m² — environ 25,92 €/m²", "Effet marbre blanc, rendu lumineux et haut de gamme", "Pose sur murs, sols ET meubles : une référence polyvalente", "Imperméable et amovible", "Cuisine, salle de bain, salon", "Se découpe au cutter pour les angles et les contours", "Pose sur surface lisse, propre et sèche pour une tenue durable"]
+        },
+        {
+          id: "film-blanc-ceramique-500",
+          cat: "plans",
+          nom: "Film adhésif PVC blanc fini céramique — 500 × 61 cm (3,05 m²)",
+          spec: "PVC auto-adhésif · Blanc brillant fini céramique · Rouleau 500 × 61 cm couvrant 3,05 m² · Meubles de cuisine, placards, rénovations",
+          prix: 41.99,
+          ancien: null,
+          unite: "le rouleau · 3,05 m² · environ 13,77 €/m²",
+          badge: "Nouveau",
+          img: "asset-138.webp",
+          galerie: ["asset-138.webp", "asset-139.webp", "asset-140.webp", "asset-141.webp"],
+          video: null,
+          stripe: "https://buy.stripe.com/eVq6oHbct0NZbfq0Ho4F21h",
+          desc: "Une cuisine blanche laquée sans changer les meubles : ce film auto-adhésif en PVC blanc au fini céramique brillant recouvre les façades fatiguées et leur donne un aspect laqué net et lumineux. Le rouleau mesure 500 × 61 cm et couvre 3,05 m², soit environ 13,77 €/m² — de quoi refaire plusieurs portes de placard. Résistant à l'huile et à l'eau, il est pensé pour les meubles de cuisine, les placards et toutes les rénovations de surfaces planes. Pose progressive : décollez le film au dos, collez, lissez à la raclette.",
+          points: ["Rouleau : 500 × 61 cm — couvre 3,05 m², environ 13,77 €/m²", "Blanc brillant fini céramique, rendu laqué haut de gamme", "Grand rouleau : plusieurs façades de placard avec un seul produit", "Résistant à l'huile et à l'eau, facile à nettoyer", "Meubles de cuisine, placards, portes, plans de travail", "Pose à la raclette pour un fini sans bulles", "Se découpe au cutter pour les poignées et les chants", "Pose sur surface lisse, propre et sèche pour une tenue durable"]
+        },
+        {
+          id: "papier-contact-marbre-plan-travail",
+          cat: "plans",
+          nom: "Papier contact marbre pour plan de travail — 45 cm × 3 m (1,35 m²)",
+          spec: "Adhésif effet marbre blanc · Largeur 45 cm · Longueurs 3 m ou 10 m · Plan de travail de cuisine, meubles, salle de bain",
+          prix: 36.20,
+          ancien: null,
+          unite: "le rouleau de 3 m · 1,35 m² · environ 26,82 €/m² · version 10 m (4,5 m²) disponible, à demander",
+          badge: "Nouveau",
+          img: "asset-142.webp",
+          galerie: ["asset-142.webp", "asset-143.webp", "asset-144.webp", "asset-145.webp"],
+          video: null,
+          stripe: "https://buy.stripe.com/aFaaEcxgxaozerCdua4F21i",
+          desc: "Le plan de travail marbre sans remplacer le plan de travail : ce papier contact adhésif effet marbre blanc recouvre un plan de travail marqué ou démodé et lui donne un fini pierre noble, résistant à l'eau et à l'huile et facile à nettoyer. En 45 cm de large pour 3 m de long, le rouleau couvre 1,35 m², soit environ 26,82 €/m² ; une version 10 m (4,5 m²) existe pour les grandes cuisines, à demander lors de la commande. Il convient aussi aux meubles et à la salle de bain. Pose progressive : déroulez, collez, lissez en chassant les bulles.",
+          points: ["Rouleau : 45 cm × 3 m — couvre 1,35 m², environ 26,82 €/m²", "Version 10 m (4,5 m²) disponible sur demande pour les grands plans", "Effet marbre blanc, rendu pierre noble", "Résistant à l'eau et à l'huile, facile à nettoyer", "Plan de travail de cuisine, meubles, salle de bain", "Pose progressive : déroulez, collez, lissez", "Finitions soignées autour de l'évier et des plaques", "Pose sur surface lisse, propre et sèche pour une tenue durable"]
+        },
+        {
+          id: "papier-grain-marbre-meubles",
+          cat: "plans",
+          cats: ["plans", "murs"],
+          nom: "Papier adhésif grain marbre — 60 × 500 cm (3,0 m²)",
+          spec: "Adhésif effet marbre à veines · Rouleau 60 × 500 cm couvrant 3,0 m² · Meubles, cuisine, salle de bain, chambre",
+          prix: 21.90,
+          ancien: null,
+          unite: "le rouleau · 3,0 m² · environ 7,30 €/m²",
+          badge: "Nouveau",
+          img: "asset-146.webp",
+          galerie: ["asset-146.webp", "asset-147.webp", "asset-148.webp", "asset-149.webp"],
+          video: null,
+          stripe: "https://buy.stripe.com/5kQ00j1BT0NZ97i9dU4F21j",
+          desc: "Un meuble effet marbre pour le prix d'un rouleau : cet adhésif au grain marbre fin recouvre commodes, portes de placard et façades fatiguées et leur donne un rendu pierre veinée très réaliste. Le rouleau mesure 60 × 500 cm et couvre 3,0 m², soit environ 7,30 €/m² — l'un des meilleurs prix au mètre carré de la collection. En vinyle imperméable, il convient aux meubles de cuisine, de salle de bain et de chambre. Pose progressive : décollez le film au dos, collez, lissez à la raclette, angles soignés au cutter.",
+          points: ["Rouleau : 60 × 500 cm — couvre 3,0 m², environ 7,30 €/m²", "Grain marbre fin à veines, rendu pierre réaliste", "Grand rouleau : une commode entière et ses tiroirs", "Vinyle imperméable, facile à nettoyer", "Meubles, portes de placard, cuisine, salle de bain, chambre", "Pose à la raclette pour un fini sans bulles", "Angles et poignées finis au cutter", "Pose sur surface lisse, propre et sèche pour une tenue durable"]
+        },
+        {
+          id: "kit-outils-pro-pose",
+          cat: "outils",
+          nom: "Kit d'outils professionnel pour pose de papier peint et revêtements adhésifs",
+          spec: "Raclette plastique et métal · Lisseur · Rouleau à joint · Pour papier peint, papier contact, vinyle et films adhésifs",
+          prix: 20.93,
+          ancien: null,
+          unite: "le kit complet",
+          badge: "Nouveau",
+          img: "asset-150.webp",
+          galerie: ["asset-150.webp", "asset-151.webp", "asset-152.webp", "asset-153.webp"],
+          video: null,
+          stripe: "https://buy.stripe.com/00w7sL6WdbsD2IU3TA4F21k",
+          desc: "Les trois outils qui font la différence entre une pose propre et une pose approximative : ce kit professionnel réunit une raclette plastique et métal pour lisser sans rayer, un lisseur pour chasser les bulles d'air, et un rouleau à joint pour des raccords invisibles entre lés. Il sert pour le papier peint, le papier contact, l'application de vinyle et la pâte à papier peint — bref, pour tous les revêtements adhésifs de la boutique. Regardez les visuels : chaque outil est montré en pleine démonstration d'usage, sur un mur en cours de pose.",
+          points: ["Kit complet : raclette, lisseur et rouleau à joint", "Raclette plastique et métal : lisse sans rayer les revêtements", "Lisseur : chasse les bulles d'air pour un fini net", "Rouleau à joint : des raccords entre lés presque invisibles", "Pour papier peint, papier contact, vinyle et films adhésifs", "Le compagnon de pose de tous les revêtements de la boutique", "Prise en main simple, adapté aux débutants comme aux habitués"]
+        },
+        {
+          id: "kit-lissage-pose",
+          cat: "outils",
+          nom: "Kit de lissage pour papier peint autocollant et films vinyle",
+          spec: "Raclettes et lisseurs de pose · Pour papier peint autocollant, carreaux vinyle de cuisine et films de fenêtre",
+          prix: 7.69,
+          ancien: null,
+          unite: "le kit complet",
+          badge: "Nouveau",
+          img: "asset-154.webp",
+          galerie: ["asset-154.webp", "asset-155.webp", "asset-156.webp", "asset-157.webp"],
+          video: null,
+          stripe: "https://buy.stripe.com/aFa7sL0xP0NZ5V6dua4F21L",
+          desc: "Le petit kit qui évite les bulles et les plis : cet ensemble d'outils de lissage est fait pour appliquer proprement le papier peint autocollant, les carreaux de cuisine en vinyle et les films de fenêtre. Les lisseurs chassent l'air au fur et à mesure de la pose, pour un rendu tendu et régulier dès la première tentative. Les visuels le montrent en démonstration d'usage : lissage d'un carreau vinyle au mur, d'un film sur une surface plane, et gros plan sur une bulle d'air chassée par l'outil. À glisser dans chaque commande de revêtement.",
+          points: ["Kit de lissage complet pour la pose des adhésifs", "Chasse les bulles d'air et les plis pendant la pose", "Pour papier peint autocollant, carreaux vinyle et films de fenêtre", "Petit prix, grand effet sur le rendu final", "Le complément indispensable des dalles, panneaux et rouleaux de la boutique", "Prise en main immédiate, aucun réglage"]
+        },
+        {
+          id: "ensemble-4-outils-grattoir-rouge",
+          cat: "outils",
+          nom: "Ensemble de 4 outils pour papier peint — grattoir rouge inclus",
+          spec: "4 outils de pose · Grattoir rouge · Raclettes et lisseurs · Pour papier peint, papiers adhésifs, films de fenêtre et vinyle",
+          prix: 9.21,
+          ancien: null,
+          unite: "l'ensemble de 4 outils",
+          badge: "Nouveau",
+          img: "asset-158.webp",
+          galerie: ["asset-158.webp", "asset-159.webp", "asset-160.webp", "asset-161.webp"],
+          video: null,
+          stripe: "https://buy.stripe.com/14AeVd3K18grabm4XE4F21m",
+          desc: "Quatre outils, un chantier propre : cet ensemble réunit le grattoir rouge — celui qu'on repère d'un coup d'œil sur les visuels, en pleine démonstration d'usage — et les raclettes et lisseurs pour lisser le papier peint, les papiers adhésifs, les films de fenêtre et même le vinyle. Chaque outil a son rôle : appliquer, lisser, finir les bords. De quoi poser tous les revêtements adhésifs de la boutique avec un rendu régulier, sans bulles ni plis.",
+          points: ["Ensemble de 4 outils de pose complémentaires", "Grattoir rouge inclus : l'outil de lissage principal, bien visible", "Pour papier peint et papiers adhésifs", "Convient aussi aux films de fenêtre et au vinyle", "Lisse, applique et finit les bords", "Le kit de démarrage idéal avec un premier revêtement", "Prise en main simple pour les débutants"]
+        }
+        /* Pour ajouter un produit, copiez un bloc { id, cat, nom,
+           spec, prix, ancien, unite, badge, img, galerie, video, stripe,
+           desc, points } dans ce tableau. Rappel consigne : "img" = la
+           photo du produit posé, rendu fini (jamais le packshot) ; la
+           galerie commence par les pièces finies, packshot en dernier.
+           Produits à variantes : "variantes" = [{ label, prix, stripe,
+           unite }] — la fiche affiche un sélecteur, le prix, le panier
+           et le bouton d'achat suivent la variante choisie. */
+      ];
+
+      var state = { cat: "tous", q: "", favOnly: false };
+      var cart = {};   /* id -> quantité (en mémoire, le temps de la visite) */
+      var favs = {};
+      var SHIP = 6.90, FREE_FROM = 59;
+
+      function fmt(n){ return n.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €"; }
+      function byId(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
+      /* Un produit peut vivre dans plusieurs catégories ("cats") ;
+         "cat" reste sa catégorie principale. */
+      function catsOf(p){ return p.cats && p.cats.length ? p.cats : [p.cat]; }
+      function inCat(p, cat){ return cat==="tous" || catsOf(p).indexOf(cat)!==-1; }
+      /* Image principale adaptée à la catégorie affichée (situation
+         murale dans « Murs », situation au sol dans « Revêtement de sol »). */
+      function imgFor(p, cat){
+        if (cat && cat!=="tous" && p.catImg && p.catImg[cat]) return p.catImg[cat];
+        return p.img;
+      }
+      function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+      var grid = document.getElementById("grid"),
+          resCount = document.getElementById("resCount"),
+          emptyBox = document.getElementById("emptyBox"),
+          catTitle = document.getElementById("catTitle"),
+          toast = document.getElementById("toast"),
+          toastTimer = null;
+
+      function showToast(msg){
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+      }
+
+      /* ---------- Navigation & filtres ---------- */
+      function buildNav(){
+        var nav = document.getElementById("catNav");
+        var html = '<button type="button" class="cat-link" data-cat="tous">Toutes catégories</button>';
+        CATEGORIES.forEach(function(c){ html += '<button type="button" class="cat-link" data-cat="'+c.id+'">'+c.nom+'</button>'; });
+        html += '<span class="spacer"></span><span class="ship-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Livraison en France</span>';
+        nav.innerHTML = html;
+        var f = document.getElementById("filters");
+        var fh = '<button type="button" class="chip" data-cat="tous">Tous les produits</button>';
+        CATEGORIES.forEach(function(c){ fh += '<button type="button" class="chip" data-cat="'+c.id+'">'+c.nom+'</button>'; });
+        f.innerHTML = fh;
+        var fc = document.getElementById("footCats");
+        fc.innerHTML = CATEGORIES.map(function(c){ return '<li><button type="button" data-cat="'+c.id+'">'+c.nom+'</button></li>'; }).join("");
+        document.querySelectorAll("[data-cat]").forEach(function(el){
+          el.addEventListener("click", function(){ setCat(el.getAttribute("data-cat"), true); });
+        });
+      }
+      function buildCatTiles(){
+        document.getElementById("catGrid").innerHTML = CATEGORIES.map(function(c){
+          /* Compteur recalculé depuis les données produits : chaque
+             produit compte une seule fois, dans sa catégorie
+             principale ("cat"). Les catégories secondaires ("cats")
+             servent uniquement à l'affichage croisé dans le catalogue,
+             elles ne gonflent pas les compteurs des tuiles. */
+          var n = PRODUCTS.filter(function(p){ return p.cat === c.id; }).length;
+          return '<button type="button" class="cat-tile" data-tile="'+c.id+'">' +
+            '<img src="'+c.img+'" alt="'+esc(c.nom)+'" loading="lazy" />' +
+            '<span class="ct-in"><b>'+c.nom+'</b><small>'+c.tag+(n>0 ? ' · '+n+' produit'+(n>1?"s":"") : ' · Bientôt disponible')+'</small><br /><span class="ct-arrow">Découvrir →</span></span></button>';
+        }).join("");
+        document.querySelectorAll("[data-tile]").forEach(function(el){
+          el.addEventListener("click", function(){ setCat(el.getAttribute("data-tile"), true); });
+        });
+      }
+      function setCat(cat, scroll){
+        state.cat = cat; state.favOnly = false;
+        document.querySelectorAll(".cat-link,.chip").forEach(function(el){
+          el.classList.toggle("on", el.getAttribute("data-cat")===cat);
+        });
+        catTitle.textContent = cat==="tous" ? "Nos produits populaires" : CATNOM[cat];
+        render();
+        if (scroll) document.getElementById("catalogue").scrollIntoView({ behavior:"smooth" });
+      }
+
+      /* ---------- Catalogue ---------- */
+      function visibleProducts(){
+        return PRODUCTS.filter(function(p){
+          if (state.favOnly && !favs[p.id]) return false;
+          if (!inCat(p, state.cat)) return false;
+          if (state.q){
+            var hay = (p.nom+" "+p.spec+" "+catsOf(p).map(function(c){ return CATNOM[c]; }).join(" ")).toLowerCase();
+            if (hay.indexOf(state.q.toLowerCase())===-1) return false;
+          }
+          return true;
+        });
+      }
+      function render(){
+        var list = visibleProducts();
+        var noProducts = PRODUCTS.length===0;
+        var catEmpty = state.cat!=="tous" && !state.q && !state.favOnly &&
+          PRODUCTS.filter(function(p){ return inCat(p, state.cat); }).length===0;
+        document.getElementById("soonBox").hidden = !((noProducts || catEmpty) && list.length===0);
+        resCount.textContent = (noProducts || catEmpty) ? "Produits bientôt disponibles" : list.length + " produit" + (list.length>1?"s":"") +
+          (state.favOnly ? " dans vos favoris" : state.cat!=="tous" ? " dans « " + CATNOM[state.cat] + " »" : " au catalogue") +
+          (state.q ? " pour « " + state.q + " »" : "");
+        emptyBox.hidden = list.length>0 || noProducts || catEmpty;
+        grid.innerHTML = list.map(function(p){
+          return '<article class="card" data-open="'+p.id+'" tabindex="0" role="button" aria-label="Voir la fiche produit : '+esc(p.nom)+'">' +
+            '<div class="ph"><img src="'+imgFor(p, state.cat)+'" alt="'+esc(p.nom)+'" loading="lazy" />' +
+              (p.badge ? '<span class="badge'+(p.badgeRose?" rose":"")+'">'+p.badge+'</span>' : '') +
+              '<button type="button" class="fav'+(favs[p.id]?" on":"")+'" data-fav="'+p.id+'" aria-label="Ajouter aux favoris">' +
+                '<svg viewBox="0 0 24 24" fill="'+(favs[p.id]?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></button>' +
+            '</div>' +
+            '<div class="bd"><h3>'+p.nom+'</h3><p class="spec">'+p.spec+'</p>' +
+              '<button type="button" class="more" data-more="'+p.id+'">En savoir plus →</button>' +
+              '<div class="price-row"><span class="price">'+(p.apartir ? "dès " : "")+fmt(p.prix)+'</span>' +
+                (p.ancien ? '<span class="old">'+fmt(p.ancien)+'</span>' : '') +
+                (p.unite ? '<span class="per">'+p.unite+'</span>' : '') +
+              '</div>' +
+              '<button type="button" class="add-btn" data-add="'+p.id+'">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>' +
+                'Ajouter au panier</button>' +
+            '</div></article>';
+        }).join("");
+        grid.querySelectorAll("[data-add]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); addToCart(b.getAttribute("data-add"), 1); }); });
+        grid.querySelectorAll("[data-more]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); openProduct(b.getAttribute("data-more")); }); });
+        grid.querySelectorAll("[data-fav]").forEach(function(b){ b.addEventListener("click", function(e){
+          e.stopPropagation();
+          var id = b.getAttribute("data-fav");
+          favs[id] = !favs[id];
+          showToast(favs[id] ? "Ajouté à vos favoris" : "Retiré de vos favoris");
+          render();
+        }); });
+        grid.querySelectorAll("[data-open]").forEach(function(card){
+          card.addEventListener("click", function(e){
+            if (e.target.closest("button")) return;
+            openProduct(card.getAttribute("data-open"));
+          });
+          card.addEventListener("keydown", function(e){
+            if ((e.key==="Enter" || e.key===" ") && e.target===card){
+              e.preventDefault();
+              openProduct(card.getAttribute("data-open"));
+            }
+          });
+        });
+      }
+
+      /* ---------- Fiche produit ---------- */
+      var productModal = document.getElementById("productModal");
+      function openProduct(id){
+        var p = byId(id); if (!p) return;
+        var gal = p.galerie && p.galerie.length ? p.galerie.slice() : [p.img];
+        /* Ouverte depuis une catégorie secondaire (ex. « Murs » pour un
+           produit sol + mur), la fiche démarre sur l'image de situation
+           de cette catégorie. */
+        var lead = imgFor(p, state.cat);
+        if (lead !== p.img){
+          var li = gal.indexOf(lead);
+          if (li > 0){ gal.splice(li, 1); gal.unshift(lead); }
+          else if (li === -1){ gal.unshift(lead); }
+        }
+        var qtyOpts = "";
+        for (var qi=1; qi<=95; qi++) qtyOpts += '<option value="'+qi+'">'+qi+'</option>';
+        document.getElementById("productDetail").innerHTML =
+          '<div class="p-media"><div class="p-img"><img id="pdMainImg" src="'+gal[0]+'" alt="'+esc(p.nom)+'" /></div>' +
+            (gal.length>1 ? '<div class="p-thumbs" id="pdThumbs">'+gal.map(function(g,i){
+              return '<button type="button" data-thumb="'+g+'" class="'+(i===0?"on":"")+'" aria-label="Voir le visuel '+(i+1)+'"><img src="'+g+'" alt="" loading="lazy" /></button>';
+            }).join("")+'</div>' : '') +
+          '</div>' +
+          '<div class="p-in"><span class="p-cat">'+catsOf(p).map(function(c){ return CATNOM[c]; }).join(" · ")+'</span>' +
+          '<h3>'+p.nom+'</h3><p class="p-spec">'+p.spec+'</p>' +
+          '<p class="p-desc">'+p.desc+'</p>' +
+          '<ul>'+p.points.map(function(x){ return "<li>"+x+"</li>"; }).join("")+'</ul>' +
+          '<div><span class="p-price" id="pdPrice">'+fmt(p.prix)+'</span>' +
+            (p.ancien ? '<span class="p-old">'+fmt(p.ancien)+'</span>' : '') +
+            '<div class="p-spec" id="pdUnite" style="margin-top:3px">'+(p.unite || "")+'</div>' +
+          '</div>' +
+          (p.variantes && p.variantes.length ? '<div class="p-qty"><label for="pdVar">Variante</label>' +
+            '<select id="pdVar" aria-label="Choisir la variante">'+p.variantes.map(function(v, vi){
+              return '<option value="'+vi+'">'+v.label+' — '+fmt(v.prix)+'</option>';
+            }).join("")+'</select></div>' : '') +
+          '<div class="p-qty"><label for="pdQty">Quantité (lots)</label>' +
+            '<select id="pdQty" aria-label="Quantité, de 1 à 95 lots">'+qtyOpts+'</select>' +
+            '<span class="q-total" id="pdTotal">'+fmt(p.prix)+'</span>' +
+          '</div>' +
+          '<div class="p-actions">' +
+            '<button type="button" class="add-btn" id="pdAdd">Ajouter au panier</button>' +
+            '<button type="button" class="buy-btn" id="pdBuy">Acheter maintenant</button>' +
+          '</div>' +
+          '<div class="notice" id="pdNotice" hidden></div>' +
+          '<p class="p-spec" style="margin-top:14px">Prix TTC — TVA non applicable, art. 293 B du CGI. Livraison offerte dès 59 € d\'achat.</p>' +
+          '</div>' +
+          (p.video ? '<div class="p-video"><h4>La pose en vidéo</h4><video controls preload="metadata" playsinline src="'+p.video+'"></video></div>' : '');
+        productModal.classList.add("show");
+        var thumbs = document.getElementById("pdThumbs");
+        if (thumbs){
+          thumbs.querySelectorAll("[data-thumb]").forEach(function(b){
+            b.addEventListener("click", function(){
+              document.getElementById("pdMainImg").src = b.getAttribute("data-thumb");
+              thumbs.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
+              b.classList.add("on");
+            });
+          });
+        }
+        var qtySel = document.getElementById("pdQty");
+        var varSel = document.getElementById("pdVar");
+        var curVar = (p.variantes && p.variantes.length) ? p.variantes[0] : null;
+        function curPrice(){ return curVar ? curVar.prix : p.prix; }
+        function curStripe(){ return curVar ? curVar.stripe : p.stripe; }
+        function curKey(){ return curVar ? p.id + "@@" + p.variantes.indexOf(curVar) : p.id; }
+        function refreshPd(){
+          document.getElementById("pdPrice").textContent = fmt(curPrice());
+          var u = document.getElementById("pdUnite");
+          if (u) u.textContent = curVar ? curVar.unite : (p.unite || "");
+          document.getElementById("pdTotal").textContent = fmt(curPrice() * parseInt(qtySel.value, 10));
+        }
+        if (varSel) varSel.addEventListener("change", function(){
+          curVar = p.variantes[parseInt(varSel.value, 10)];
+          refreshPd();
+        });
+        qtySel.addEventListener("change", refreshPd);
+        refreshPd();
+        document.getElementById("pdAdd").addEventListener("click", function(){
+          addToCart(curKey(), parseInt(qtySel.value, 10));
+          closeModal(productModal); openCart();
+        });
+        document.getElementById("pdBuy").addEventListener("click", function(){
+          if (curStripe()){ window.open(curStripe(), "_blank", "noopener"); return; }
+          var n = document.getElementById("pdNotice");
+          n.hidden = false;
+          n.innerHTML = 'Le paiement en ligne de cet article arrive très bientôt. Pour le commander dès maintenant, appelez le <a href="tel:+33751880650"><b>07 51 88 06 50</b></a> ou ajoutez-le au panier.';
+        });
+      }
+      function closeModal(m){
+        m.classList.remove("show");
+        var v = m.querySelector("video");
+        if (v) v.pause();
+      }
+      document.querySelectorAll("[data-close]").forEach(function(b){
+        b.addEventListener("click", function(){ closeModal(b.closest(".modal")); });
+      });
+      [productModal, document.getElementById("legalModal")].forEach(function(m){
+        m.addEventListener("click", function(e){ if (e.target===m) closeModal(m); });
+      });
+
+      /* ---------- Panier ---------- */
+      var drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+      function cartCount(){ var n=0; for (var k in cart) n+=cart[k]; return n; }
+      /* Clé panier : "id" ou "id@@indexVariante" pour les produits à variantes. */
+      function cartEntry(key){
+        var parts = String(key).split("@@");
+        var p = byId(parts[0]); if (!p) return null;
+        if (parts.length > 1 && p.variantes){
+          var v = p.variantes[parseInt(parts[1], 10)];
+          if (v) return { p: p, prix: v.prix, stripe: v.stripe, nom: p.nom + " — " + v.label };
+        }
+        return { p: p, prix: p.prix, stripe: p.stripe, nom: p.nom };
+      }
+      function cartSubtotal(){ var s=0; for (var k in cart){ var e=cartEntry(k); if (e) s+=e.prix*cart[k]; } return s; }
+      function addToCart(id, q){
+        cart[id] = (cart[id]||0) + q;
+        updateCartUI();
+        var e = cartEntry(id);
+        showToast((e ? e.nom : "") + " — ajouté au panier");
+      }
+      function updateCartUI(){
+        var n = cartCount(), sub = cartSubtotal();
+        var cc = document.getElementById("cartCount");
+        cc.hidden = n===0; cc.textContent = n;
+        document.getElementById("cartTotal").textContent = n ? fmt(sub) : "";
+        var box = document.getElementById("cartItems");
+        if (!n){
+          box.innerHTML = '<div class="empty-cart"><p><b>Votre panier est vide.</b></p><p>Parcourez le catalogue et trouvez de quoi transformer votre intérieur.</p></div>';
+        } else {
+          box.innerHTML = Object.keys(cart).map(function(id){
+            var e = cartEntry(id); if (!e) return "";
+            return '<div class="ci"><img src="'+e.p.img+'" alt="" />' +
+              '<div class="ci-in"><b>'+e.nom+'</b><div class="ci-price">'+fmt(e.prix*cart[id])+'</div>' +
+              '<span class="qty"><button type="button" data-dec="'+id+'" aria-label="Réduire">−</button><span>'+cart[id]+'</span><button type="button" data-inc="'+id+'" aria-label="Augmenter">+</button></span></div>' +
+              '<button type="button" class="rm" data-rm="'+id+'" aria-label="Retirer du panier">✕</button></div>';
+          }).join("");
+          box.querySelectorAll("[data-inc]").forEach(function(b){ b.addEventListener("click", function(){ cart[b.getAttribute("data-inc")]++; updateCartUI(); }); });
+          box.querySelectorAll("[data-dec]").forEach(function(b){ b.addEventListener("click", function(){ var id=b.getAttribute("data-dec"); cart[id]--; if (cart[id]<=0) delete cart[id]; updateCartUI(); }); });
+          box.querySelectorAll("[data-rm]").forEach(function(b){ b.addEventListener("click", function(){ delete cart[b.getAttribute("data-rm")]; updateCartUI(); }); });
+        }
+        var ship = sub===0 ? 0 : (sub>=FREE_FROM ? 0 : SHIP);
+        document.getElementById("ctSub").textContent = fmt(sub);
+        document.getElementById("ctShip").textContent = sub===0 ? "—" : (ship===0 ? "Offerte" : fmt(ship));
+        document.getElementById("ctTotal").textContent = fmt(sub+ship);
+        document.getElementById("ctFreeNote").textContent =
+          sub>0 && sub<FREE_FROM ? "Plus que " + fmt(FREE_FROM-sub) + " pour la livraison offerte." :
+          sub>=FREE_FROM ? "Livraison offerte sur cette commande." : "";
+        document.getElementById("cartFoot").style.display = n ? "" : "none";
+      }
+      function openCart(){ drawer.classList.add("show"); scrim.classList.add("show"); }
+      function closeCart(){ drawer.classList.remove("show"); scrim.classList.remove("show"); }
+      document.getElementById("cartBtn").addEventListener("click", openCart);
+      document.getElementById("closeCart").addEventListener("click", closeCart);
+      scrim.addEventListener("click", closeCart);
+      document.getElementById("checkoutBtn").addEventListener("click", function(){
+        var firstStripe = null;
+        for (var k in cart){ var e = cartEntry(k); if (e && e.stripe){ firstStripe = e.stripe; break; } }
+        if (firstStripe){ window.open(firstStripe, "_blank", "noopener"); return; }
+        document.getElementById("checkoutNotice").hidden = false;
+      });
+
+      /* ---------- Recherche & divers ---------- */
+      document.getElementById("searchForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        state.q = document.getElementById("searchInput").value.trim();
+        render();
+        document.getElementById("catalogue").scrollIntoView({ behavior:"smooth" });
+      });
+      document.getElementById("searchInput").addEventListener("input", function(e){
+        state.q = e.target.value.trim(); render();
+      });
+      document.getElementById("resetSearch").addEventListener("click", function(){
+        state.q = ""; document.getElementById("searchInput").value = ""; setCat("tous", false); render();
+      });
+      document.getElementById("favBtn").addEventListener("click", function(){
+        state.favOnly = !state.favOnly;
+        catTitle.textContent = state.favOnly ? "Mes favoris" : (state.cat==="tous" ? "Nos produits populaires" : CATNOM[state.cat]);
+        render();
+        document.getElementById("catalogue").scrollIntoView({ behavior:"smooth" });
+      });
+      document.querySelectorAll("[data-goto-cat]").forEach(function(a){
+        a.addEventListener("click", function(){ setCat(a.getAttribute("data-goto-cat"), false); });
+      });
+      document.addEventListener("keydown", function(e){
+        if (e.key==="Escape"){ closeCart(); closeModal(productModal); closeModal(document.getElementById("legalModal")); }
+      });
+
+      /* ---------- Pages légales ---------- */
+      var LEGAL = {
+        cgv: {
+          titre: "Conditions générales de vente",
+          html:
+          "<h4>Article 1 — Objet et champ d'application</h4>" +
+          "<p>Les présentes conditions générales de vente (CGV) régissent les ventes conclues entre Clipia Studio, ci-après « le Vendeur », et tout consommateur, ci-après « le Client », sur la boutique en ligne Clipia-Stick France Store accessible à l'adresse boutique.clipiax10-ultra.com. Toute commande implique l'acceptation pleine et entière des présentes CGV, qui prévalent sur tout autre document.</p>" +
+          "<h4>Article 2 — Produits</h4>" +
+          "<p>Les produits proposés sont des revêtements adhésifs et accessoires de rénovation intérieure : dalles et lames adhésives de sol, papiers peints et stickers adhésifs, films décoratifs pour plans de travail et meubles, panneaux muraux adhésifs et outils de pose. Les photographies et descriptions présentent les produits avec le plus de fidélité possible ; de légères variations de teinte peuvent exister entre les visuels et le produit livré, notamment selon les écrans et les séries de fabrication.</p>" +
+          "<h4>Article 3 — Prix</h4>" +
+          "<p>Les prix sont indiqués en euros, toutes taxes comprises. Le Vendeur bénéficie de la franchise en base de TVA : « TVA non applicable, art. 293 B du CGI ». Les prix s'entendent hors frais de livraison, qui sont précisés avant la validation de la commande. Le Vendeur se réserve le droit de modifier ses prix à tout moment ; les produits sont facturés au prix en vigueur lors de la validation de la commande.</p>" +
+          "<h4>Article 4 — Commande</h4>" +
+          "<p>Le Client sélectionne les produits, les ajoute au panier, puis valide sa commande après vérification du récapitulatif (produits, quantités, prix total, frais de livraison). La vente est conclue après confirmation du paiement. Un e-mail de confirmation récapitulant la commande est adressé au Client. Le Vendeur se réserve le droit d'annuler toute commande d'un Client avec lequel existerait un litige de paiement antérieur.</p>" +
+          "<h4>Article 5 — Paiement</h4>" +
+          "<p>Le paiement s'effectue en ligne, de manière sécurisée, par carte bancaire (CB, Visa, Mastercard), PayPal ou Apple Pay, via des liens de paiement sécurisés Stripe propres à chaque article. Le débit intervient au moment de la validation de la commande. Les données de paiement sont traitées exclusivement par le prestataire de paiement ; le Vendeur n'y a jamais accès et ne les conserve pas.</p>" +
+          "<h4>Article 6 — Livraison</h4>" +
+          "<p>Les commandes sont expédiées sous 24 heures ouvrées et livrées en France métropolitaine dans un délai indicatif de 3 à 7 jours ouvrés. Les frais de livraison s'élèvent à 6,90 € ; ils sont offerts pour toute commande d'un montant égal ou supérieur à 59 €. Le risque de perte ou d'endommagement des produits est transféré au Client au moment où celui-ci prend physiquement possession des biens. En cas de retard supérieur à 7 jours par rapport au délai annoncé, le Client peut contacter le Vendeur au 07 51 88 06 50 pour convenir d'une solution.</p>" +
+          "<h4>Article 7 — Droit de rétractation</h4>" +
+          "<p>Conformément aux articles L221-18 et suivants du Code de la consommation, le Client dispose d'un délai de 14 jours à compter de la réception des produits pour exercer son droit de rétractation, sans avoir à motiver sa décision. Pour l'exercer, le Client informe le Vendeur de sa décision par e-mail à contact@clipiax10-ultra.com ou par téléphone au 07 51 88 06 50, puis renvoie les produits dans leur état et emballage d'origine. Les produits entamés, posés, découpés ou utilisés ne peuvent pas faire l'objet d'une rétractation, conformément à l'article L221-28 du Code de la consommation (biens confectionnés ou personnalisés selon les spécifications du consommateur et biens descellés ne pouvant être renvoyés pour des raisons d'hygiène ou de protection de la santé lorsqu'ils ont été ouverts).</p>" +
+          "<h4>Article 8 — Retours et remboursements</h4>" +
+          "<p>Au-delà du droit de rétractation légal, la boutique accepte les retours de produits non entamés et dans leur emballage d'origine jusqu'à 30 jours après réception. Les frais de retour sont à la charge du Client, sauf produit défectueux ou erreur du Vendeur. Le remboursement intervient au plus tard 14 jours après réception des produits retournés ou preuve de leur réexpédition, sur le moyen de paiement utilisé lors de la commande.</p>" +
+          "<h4>Article 9 — Garanties légales</h4>" +
+          "<p>Les produits bénéficient de la garantie légale de conformité (articles L217-3 et suivants du Code de la consommation, délai de 2 ans) et de la garantie contre les vices cachés (articles 1641 et suivants du Code civil). En cas de défaut de conformité, le Client peut obtenir la réparation ou le remplacement du produit, ou, à défaut, la résolution de la vente. Pour faire jouer une garantie, le Client contacte le Vendeur au 07 51 88 06 50 en décrivant le défaut constaté.</p>" +
+          "<h4>Article 10 — Responsabilité</h4>" +
+          "<p>Les produits adhésifs doivent être posés conformément aux indications figurant sur la fiche produit et l'emballage (surface propre, sèche, lisse et dégraissée). Le Vendeur ne saurait être tenu responsable des dommages résultant d'une pose non conforme, d'un support inadapté (surface friable, humide ou poussiéreuse) ou d'une utilisation détournée des produits.</p>" +
+          "<h4>Article 11 — Données personnelles</h4>" +
+          "<p>Les données collectées lors d'une commande (nom, adresse, e-mail, téléphone) sont utilisées uniquement pour le traitement et la livraison de la commande. Elles ne sont ni vendues ni cédées à des tiers à des fins commerciales. Le Client dispose d'un droit d'accès, de rectification et de suppression de ses données, exerçable à contact@clipiax10-ultra.com. Voir aussi la page « Confidentialité & cookies ».</p>" +
+          "<h4>Article 12 — Propriété intellectuelle</h4>" +
+          "<p>L'ensemble des éléments de la boutique (logo, textes, visuels, mise en page) est la propriété exclusive de Clipia Studio, sauf mentions contraires. Toute reproduction, même partielle, est interdite sans autorisation écrite préalable.</p>" +
+          "<h4>Article 13 — Litiges et médiation</h4>" +
+          "<p>En cas de litige, le Client s'adresse en priorité au Vendeur (07 51 88 06 50, contact@clipiax10-ultra.com) pour rechercher une solution amiable. À défaut d'accord, le Client peut recourir gratuitement à un médiateur de la consommation conformément aux articles L611-1 et suivants du Code de la consommation, ou saisir la plateforme européenne de règlement en ligne des litiges. À défaut de résolution amiable, les tribunaux français sont seuls compétents.</p>" +
+          "<h4>Article 14 — Droit applicable</h4>" +
+          "<p>Les présentes CGV et les ventes qu'elles régissent sont soumises au droit français. La langue du contrat est le français.</p>"
+        },
+        mentions: {
+          titre: "Mentions légales",
+          html:
+          "<h4>Éditeur de la boutique</h4>" +
+          "<p>Clipia-Stick France Store est édité par Clipia Studio.<br />Adresse : 08160 Flize, France.<br />Téléphone : 07 51 88 06 50.<br />E-mail : contact@clipiax10-ultra.com.<br />Directeur de la publication : Clipia Studio.</p>" +
+          "<h4>Statut fiscal</h4>" +
+          "<p>TVA non applicable, art. 293 B du CGI (franchise en base de TVA).</p>" +
+          "<h4>Hébergement</h4>" +
+          "<p>La boutique est hébergée par GitHub Pages, un service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Les paiements sont traités par Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Dublin 2, Irlande.</p>" +
+          "<h4>Propriété intellectuelle</h4>" +
+          "<p>Le logo Clipia-Stick France Store, les textes et la mise en page de cette boutique sont protégés par le droit d'auteur. Toute reproduction sans autorisation écrite de Clipia Studio est interdite.</p>" +
+          "<h4>Contact</h4>" +
+          "<p>Pour toute question relative à une commande ou à la boutique : 07 51 88 06 50 (7 j/7) ou contact@clipiax10-ultra.com.</p>"
+        },
+        conf: {
+          titre: "Confidentialité & cookies",
+          html:
+          "<h4>Données collectées</h4>" +
+          "<p>Cette boutique ne crée pas de compte client. Les seules données traitées sont celles nécessaires à une commande : identité, adresse de livraison, e-mail et téléphone, transmises lors du paiement sécurisé Stripe. Clipia Studio n'a jamais accès aux coordonnées bancaires.</p>" +
+          "<h4>Utilisation</h4>" +
+          "<p>Vos données servent uniquement à préparer, expédier et suivre votre commande, et à répondre à vos demandes. Elles ne sont ni vendues, ni louées, ni utilisées pour de la publicité de tiers.</p>" +
+          "<h4>Vos droits</h4>" +
+          "<p>Conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition sur vos données. Pour l'exercer : contact@clipiax10-ultra.com ou 07 51 88 06 50. Vous pouvez également introduire une réclamation auprès de la CNIL (www.cnil.fr).</p>" +
+          "<h4>Cookies</h4>" +
+          "<p>Cette boutique n'utilise pas de cookies de suivi ou de publicité. Le panier et les favoris fonctionnent uniquement dans votre navigateur, le temps de votre visite, sans transmission à un serveur.</p>"
+        }
+      };
+      var legalModal = document.getElementById("legalModal");
+      function openLegal(key){
+        var l = LEGAL[key]; if (!l) return;
+        document.getElementById("legalContent").innerHTML =
+          "<h3>" + l.titre + "</h3><p class='upd'>Clipia-Stick France Store — Clipia Studio · Dernière mise à jour : décembre 2026</p>" + l.html;
+        legalModal.classList.add("show");
+        legalModal.querySelector(".modal-box").scrollTop = 0;
+      }
+      document.querySelectorAll("[data-legal]").forEach(function(b){
+        b.addEventListener("click", function(){ openLegal(b.getAttribute("data-legal")); });
+      });
+
+      /* ---------- Démarrage ---------- */
+      buildNav();
+      buildCatTiles();
+      document.querySelectorAll(".cat-link,.chip").forEach(function(el){
+        el.classList.toggle("on", el.getAttribute("data-cat")==="tous");
+      });
+      render();
+      updateCartUI();
+    </script>
+
+    <script>
+      "use strict";
+      /* ============================================================
+         VISUALISEZ VOTRE PIÈCE — configurateur (principe Thermowall :
+         étapes, recalcul instantané et 100 % local à chaque
+         changement, quantité arrondie au supérieur, tableau détaillé)
+         + PWA (installation de la boutique sur le téléphone).
+         Le bouton Commander ouvre toujours la fiche du produit :
+         celle du catalogue quand elle existe déjà ("fiche" = son id,
+         avec son bouton d'achat Stripe), sinon la fiche du
+         configurateur ci-dessous, au même format.
+         "pieces" = visuels de mise en situation par pièce ; à défaut,
+         "img" (image principale du produit) est utilisée.
+         ============================================================ */
+      var VIZ_ROOMS = [
+        { id: "salon",   nom: "Salon",       avant: "asset-02.webp" },
+        { id: "cuisine", nom: "Cuisine",     avant: "asset-25.webp" },
+        { id: "chambre", nom: "Chambre",     avant: "asset-26.webp" },
+        { id: "bain",    nom: "Salle de bain", avant: "asset-27.webp" }
+      ];
+      var VIZ_PRODUCTS = [
+        /* ---- SOL ---- */
+        { id: "v-dalles-noir-gris", types: ["sol"], fiche: "dalles-vinyle-noir-gris-54",
+          nom: "Dalles de sol vinyle marbre noir et gris — lot de 54 pièces", couv: 4.9, prix: 68.31, apartir: false,
+          img: "asset-13.webp",
+          pieces: { salon: "asset-13.webp", cuisine: "asset-14.webp", bain: "asset-15.webp" },
+          avantPieces: { salon: "asset-125.webp", cuisine: "asset-95.webp", bain: "asset-96.webp" },
+          avantImg: "asset-125.webp" },
+        { id: "v-rouleau-marbre", types: ["sol", "mur"], fiche: "rouleau-marbre-epais-25",
+          nom: "Rouleau marbre extra épais 2,5 mm — sol et mur", couv: 1.2, prix: 23.13, apartir: false,
+          img: "asset-19.webp",
+          pieces: { salon: "asset-19.webp", cuisine: "asset-21.webp", bain: "asset-20.webp" },
+          avantPieces: { salon: "asset-97.webp", cuisine: "asset-98.webp", bain: "asset-99.webp" },
+          avantImg: "asset-97.webp" },
+        { id: "v-lames-grain-bois", types: ["sol"], fiche: "lames-grain-bois-36",
+          nom: "Lames de sol vinyle grain de bois — lot de 36 pièces", couv: 5.02, prix: 55.37, apartir: true,
+          img: "asset-40.webp",
+          pieces: { salon: "asset-40.webp", cuisine: "asset-42.webp", chambre: "asset-41.webp" },
+          avantPieces: { salon: "asset-100.webp", cuisine: "asset-101.webp", chambre: "asset-102.webp" },
+          avantImg: "asset-100.webp" },
+        { id: "v-lames-parquet-marron", types: ["sol"], fiche: "lames-parquet-marron-36",
+          nom: "Lames de sol vinyle effet parquet marron foncé — lot de 36 pièces", couv: 5, prix: 60.19, apartir: false,
+          img: "asset-45.webp",
+          pieces: { salon: "asset-45.webp", cuisine: "asset-47.webp", chambre: "asset-46.webp" },
+          avantPieces: { salon: "asset-103.webp", cuisine: "asset-104.webp", chambre: "asset-105.webp" },
+          avantImg: "asset-103.webp" },
+        { id: "v-lames-imitation-bois", types: ["sol"], fiche: "lames-imitation-bois-50",
+          nom: "Lames de sol vinyle imitation bois — lot de 50 pièces", couv: 3.48, prix: 46.26, apartir: true,
+          img: "asset-50.webp",
+          pieces: { salon: "asset-50.webp", cuisine: "asset-52.webp", chambre: "asset-51.webp" },
+          avantPieces: { salon: "asset-106.webp", cuisine: "asset-107.webp", chambre: "asset-108.webp" },
+          avantImg: "asset-106.webp" },
+        { id: "v-carreaux-bois-20", types: ["sol"], fiche: "carreaux-bois-45x15",
+          nom: "Carreaux de sol vinyle aspect bois 45 × 15 cm — lot de 20 pièces", couv: 1.35, prix: 20.10, apartir: true,
+          img: "asset-55.webp",
+          pieces: { salon: "asset-55.webp", cuisine: "asset-56.webp", bain: "asset-57.webp" },
+          avantPieces: { salon: "asset-109.webp", cuisine: "asset-110.webp", bain: "asset-111.webp" },
+          avantImg: "asset-109.webp" },
+        { id: "v-carreaux-bois-40", types: ["sol"], fiche: "carreaux-bois-45x15",
+          nom: "Carreaux de sol vinyle aspect bois 45 × 15 cm — lot de 40 pièces", couv: 2.7, prix: 50.82, apartir: false,
+          img: "asset-55.webp",
+          pieces: { salon: "asset-55.webp", cuisine: "asset-56.webp", bain: "asset-57.webp" },
+          avantPieces: { salon: "asset-109.webp", cuisine: "asset-110.webp", bain: "asset-111.webp" },
+          avantImg: "asset-109.webp" },
+        { id: "v-dalles-gris-72", types: ["sol"], fiche: "dalles-gris-minimaliste-72",
+          nom: "Dalles de sol vinyle imitation bois gris minimaliste — lot de 72 pièces", couv: 10.07, prix: 112.85, apartir: false,
+          img: "asset-60.webp",
+          pieces: { salon: "asset-60.webp", cuisine: "asset-62.webp", chambre: "asset-61.webp" },
+          avantPieces: { salon: "asset-112.webp", cuisine: "asset-113.webp", chambre: "asset-114.webp" },
+          avantImg: "asset-112.webp" },
+        { id: "v-planches-bois-18", types: ["sol"], fiche: "planches-bois-vinyle",
+          nom: "Planches de sol vinyle aspect bois — lot de 18 pièces", couv: 2.5, prix: 34.30, apartir: true,
+          img: "asset-65.webp",
+          pieces: { salon: "asset-65.webp", cuisine: "asset-66.webp", chambre: "asset-67.webp" },
+          avantPieces: { salon: "asset-115.webp", cuisine: "asset-116.webp", chambre: "asset-117.webp" },
+          avantImg: "asset-115.webp" },
+        { id: "v-planches-bois-36", types: ["sol"], fiche: "planches-bois-vinyle",
+          nom: "Planches de sol vinyle aspect bois — lot de 36 pièces (coloris Brun)", couv: 5, prix: 73.96, apartir: false,
+          img: "asset-65.webp",
+          pieces: { salon: "asset-65.webp", cuisine: "asset-66.webp", chambre: "asset-67.webp" },
+          avantPieces: { salon: "asset-115.webp", cuisine: "asset-116.webp", chambre: "asset-117.webp" },
+          avantImg: "asset-115.webp" },
+        /* ---- MUR ---- */
+        { id: "v-panneaux-noir-or", types: ["mur"], fiche: "panneaux-marbre-noir-or-20",
+          nom: "Panneaux muraux 3D marbre noir et or — lot de 20 pièces", couv: 3.6, prix: 41.99, apartir: false,
+          img: "asset-07.webp",
+          pieces: { salon: "asset-08.webp", cuisine: "asset-10.webp", bain: "asset-09.webp", chambre: "asset-07.webp" },
+          avantPieces: { salon: "asset-118.webp", cuisine: "asset-119.webp", bain: "asset-120.webp", chambre: "asset-121.webp" },
+          avantImg: "asset-121.webp" },
+        { id: "v-papier-peint-marbre", types: ["mur"], fiche: null,
+          nom: "Rouleau papier peint mural imitation marbre 60 cm × 3 m", couv: 1.8, prix: 17.92, apartir: false,
+          img: "asset-34.webp", pieces: {},
+          avantPieces: {}, avantImg: "asset-122.webp" },
+        { id: "v-rouleaux-bois-3d-3", types: ["mur"], fiche: null,
+          nom: "Rouleaux muraux 3D effet bois — lot de 3 rouleaux", couv: 3.6, prix: 41.99, apartir: false,
+          img: "asset-35.webp", pieces: {},
+          avantPieces: {}, avantImg: "asset-123.webp" },
+        { id: "v-rouleaux-bois-3d-6", types: ["mur"], fiche: null,
+          nom: "Rouleaux muraux 3D effet bois — lot de 6 rouleaux", couv: 7.2, prix: 93.24, apartir: false,
+          img: "asset-35.webp", pieces: {},
+          avantPieces: {}, avantImg: "asset-123.webp" },
+        { id: "v-panneaux-marbre-60", types: ["mur"], fiche: null,
+          nom: "Panneaux muraux marbre 30 × 60 cm — lot de 60 pièces", couv: 10.8, prix: 62.33, apartir: true,
+          img: "asset-36.webp", pieces: {},
+          avantPieces: {}, avantImg: "asset-124.webp" },
+        { id: "v-panneaux-marbre-100", types: ["mur"], fiche: null,
+          nom: "Panneaux muraux marbre 30 × 60 cm — lot de 100 pièces", couv: 18, prix: 102.13, apartir: true,
+          img: "asset-36.webp", pieces: {},
+          avantPieces: {}, avantImg: "asset-124.webp" }
+      ];
+
+      var viz = { room: "salon", type: "sol", mode: "dims", prod: "v-dalles-noir-gris", view: "avant", touched: false };
+      var vizImg = document.getElementById("vizImg"),
+          vizTag = document.getElementById("vizTag");
+
+      function vizParse(id){
+        var el = document.getElementById(id);
+        if (!el) return NaN;
+        var v = parseFloat(String(el.value).replace(/\s/g, "").replace(",", "."));
+        return isNaN(v) ? NaN : v;
+      }
+      function vizFmtM2(n){
+        return (Math.round(n * 100) / 100).toString().replace(".", ",") + " m²";
+      }
+      function vizRoom(){ for (var i=0;i<VIZ_ROOMS.length;i++) if (VIZ_ROOMS[i].id===viz.room) return VIZ_ROOMS[i]; return VIZ_ROOMS[0]; }
+      function vizProd(){ for (var i=0;i<VIZ_PRODUCTS.length;i++) if (VIZ_PRODUCTS[i].id===viz.prod) return VIZ_PRODUCTS[i]; return null; }
+      function vizSurface(){
+        if (viz.mode === "direct") return vizParse("vizM2");
+        var a = vizParse("vizDimA"), b = vizParse("vizDimB");
+        return (isNaN(a) || isNaN(b)) ? NaN : a * b;
+      }
+      function vizApresImg(p){
+        if (p.pieces && p.pieces[viz.room]) return p.pieces[viz.room];
+        return p.img;
+      }
+      function vizAvantImg(p){
+        if (!p) return vizRoom().avant;
+        if (p.avantPieces && p.avantPieces[viz.room]) return p.avantPieces[viz.room];
+        if (p.avantImg) return p.avantImg;
+        return vizRoom().avant;
+      }
+      function vizRenderProds(){
+        var box = document.getElementById("vizProds");
+        var list = VIZ_PRODUCTS.filter(function(p){ return p.types.indexOf(viz.type) !== -1; });
+        if (!list.some(function(p){ return p.id === viz.prod; })) viz.prod = list[0].id;
+        box.innerHTML = list.map(function(p){
+          return '<button type="button" class="viz-prod' + (p.id===viz.prod ? " on" : "") + '" data-vprod="' + p.id + '">' +
+            '<img src="' + vizApresImg(p) + '" alt="" loading="lazy" />' +
+            '<span class="vp-in"><b>' + p.nom + '</b><small>Lot couvrant ' + vizFmtM2(p.couv) + '</small></span>' +
+            '<span class="vp-price">' + (p.apartir ? "dès " : "") + fmt(p.prix) + '</span></button>';
+        }).join("");
+        box.querySelectorAll("[data-vprod]").forEach(function(b){
+          b.addEventListener("click", function(){
+            viz.prod = b.getAttribute("data-vprod");
+            viz.touched = true;
+            viz.view = "apres";
+            vizUpdate();
+          });
+        });
+      }
+      function vizUpdate(){
+        var room = vizRoom(), p = vizProd();
+        /* Libellés des dimensions selon le type de surface */
+        document.getElementById("vizDimBLabel").textContent = viz.type === "sol" ? "Largeur (m)" : "Hauteur (m)";
+        document.getElementById("vizDims").hidden = viz.mode !== "dims";
+        document.getElementById("vizDirect").hidden = viz.mode !== "direct";
+        /* Image avant / après */
+        var showApres = viz.view === "apres" && viz.touched && p;
+        vizImg.src = showApres ? vizApresImg(p) : vizAvantImg(p);
+        vizImg.alt = showApres ? ("Votre " + room.nom.toLowerCase() + " après la pose : " + p.nom) : ("Votre " + room.nom.toLowerCase() + " avant la pose du revêtement");
+        vizTag.textContent = showApres ? "APRÈS" : "AVANT";
+        vizTag.classList.toggle("apres", !!showApres);
+        document.getElementById("vizBtnAvant").classList.toggle("on", !showApres);
+        document.getElementById("vizBtnApres").classList.toggle("on", !!showApres);
+        document.getElementById("vizBtnApres").disabled = !viz.touched;
+        /* Surface */
+        var surf = vizSurface();
+        document.getElementById("vizSurfDims").textContent = isNaN(surf) ? "—" : vizFmtM2(surf);
+        /* Calcul instantané */
+        var ok = p && !isNaN(surf) && surf > 0;
+        var qty = ok ? Math.ceil(surf / p.couv) : 0;
+        document.getElementById("vizCalcSurf").textContent = isNaN(surf) ? "—" : vizFmtM2(surf);
+        document.getElementById("vizCalcCouv").textContent = p ? vizFmtM2(p.couv) : "—";
+        document.getElementById("vizCalcQty").textContent = ok ? qty + (qty > 1 ? " lots" : " lot") : "—";
+        document.getElementById("vizCalcUnit").textContent = p ? (p.apartir ? "à partir de " : "") + fmt(p.prix) : "—";
+        document.getElementById("vizCalcTotal").textContent = ok ? (p.apartir ? "à partir de " : "") + fmt(qty * p.prix) : "—";
+        vizRenderProds();
+      }
+
+      /* Pièces */
+      document.getElementById("vizRooms").innerHTML = VIZ_ROOMS.map(function(r){
+        return '<button type="button" class="viz-opt' + (r.id===viz.room ? " on" : "") + '" data-vroom="' + r.id + '">' + r.nom + '</button>';
+      }).join("");
+      document.querySelectorAll("[data-vroom]").forEach(function(b){
+        b.addEventListener("click", function(){
+          viz.room = b.getAttribute("data-vroom");
+          document.querySelectorAll("[data-vroom]").forEach(function(x){ x.classList.toggle("on", x===b); });
+          vizUpdate();
+        });
+      });
+      /* Type de surface */
+      document.querySelectorAll("[data-vtype]").forEach(function(b){
+        b.addEventListener("click", function(){
+          viz.type = b.getAttribute("data-vtype");
+          document.querySelectorAll("[data-vtype]").forEach(function(x){ x.classList.toggle("on", x===b); });
+          vizUpdate();
+        });
+      });
+      /* Mode de saisie */
+      document.querySelectorAll("[data-vmode]").forEach(function(b){
+        b.addEventListener("click", function(){
+          viz.mode = b.getAttribute("data-vmode");
+          document.querySelectorAll("[data-vmode]").forEach(function(x){ x.classList.toggle("on", x===b); });
+          vizUpdate();
+        });
+      });
+      /* Recalcul à chaque frappe */
+      ["vizDimA", "vizDimB", "vizM2"].forEach(function(id){
+        document.getElementById(id).addEventListener("input", vizUpdate);
+      });
+      /* Avant / Après */
+      document.getElementById("vizBtnAvant").addEventListener("click", function(){ viz.view = "avant"; vizUpdate(); });
+      document.getElementById("vizBtnApres").addEventListener("click", function(){ if (viz.touched){ viz.view = "apres"; vizUpdate(); } });
+      /* Commander → fiche du produit (bouton d'achat Stripe) */
+      var vizModal = document.getElementById("vizModal");
+      function closeVizModal(){
+        vizModal.classList.remove("show");
+        var v = vizModal.querySelector("video");
+        if (v) v.pause();
+      }
+      document.getElementById("vizModalClose").addEventListener("click", closeVizModal);
+      document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeVizModal(); });
+      vizModal.addEventListener("click", function(e){ if (e.target === vizModal) closeVizModal(); });
+      function openVizFiche(p){
+        var surf = vizSurface();
+        var ok = !isNaN(surf) && surf > 0;
+        var qty = ok ? Math.ceil(surf / p.couv) : 0;
+        var catLabel = p.types.map(function(t){ return t === "sol" ? "Revêtement de sol" : "Murs"; }).join(" · ");
+        document.getElementById("vizDetail").innerHTML =
+          '<div class="p-media"><div class="p-img"><img src="' + vizApresImg(p) + '" alt="' + p.nom + '" /></div></div>' +
+          '<div class="p-in"><span class="p-cat">' + catLabel + '</span>' +
+          '<h3>' + p.nom + '</h3>' +
+          '<p class="p-spec">Lot couvrant ' + vizFmtM2(p.couv) + ' · Pose adhésive, sans travaux</p>' +
+          '<p class="p-desc">Votre calcul dans le configurateur « Visualisez votre pièce » :</p>' +
+          '<ul>' +
+            '<li>Surface à couvrir : ' + (ok ? vizFmtM2(surf) : "à saisir dans le configurateur") + '</li>' +
+            '<li>Couverture par lot : ' + vizFmtM2(p.couv) + '</li>' +
+            '<li>Quantité à commander : ' + (ok ? qty + (qty > 1 ? " lots" : " lot") : "—") + '</li>' +
+          '</ul>' +
+          '<div><span class="p-price">' + (p.apartir ? "à partir de " : "") + fmt(ok ? qty * p.prix : p.prix) + '</span>' +
+            '<div class="p-spec" style="margin-top:3px">' + (ok ? "pour " + qty + (qty > 1 ? " lots" : " lot") + " · " : "") + fmt(p.prix) + ' le lot</div>' +
+          '</div>' +
+          '<div class="p-actions">' +
+            '<button type="button" class="buy-btn" id="vizBuy">Acheter maintenant</button>' +
+          '</div>' +
+          '<div class="notice" id="vizNotice" hidden></div>' +
+          '<p class="p-spec" style="margin-top:14px">Prix TTC — TVA non applicable, art. 293 B du CGI. Livraison offerte dès 59 € d\'achat.</p>' +
+          '</div>';
+        vizModal.classList.add("show");
+        vizModal.querySelector(".modal-box").scrollTop = 0;
+        document.getElementById("vizBuy").addEventListener("click", function(){
+          var n = document.getElementById("vizNotice");
+          n.hidden = false;
+          n.innerHTML = 'Le paiement en ligne de cet article arrive très bientôt. Pour le commander dès maintenant, appelez le <a href="tel:+33751880650"><b>07 51 88 06 50</b></a> — on prépare votre commande tout de suite.';
+        });
+      }
+      document.getElementById("vizOrder").addEventListener("click", function(){
+        var p = vizProd(); if (!p) return;
+        if (p.fiche && byId(p.fiche)){ openProduct(p.fiche); return; }
+        openVizFiche(p);
+      });
+      vizUpdate();
+
+      /* ---------- PWA : installation + hors ligne ---------- */
+      var deferredInstall = null;
+      var installBtn = document.getElementById("installBtn");
+      var qrInstallBtn = document.getElementById("qrInstallBtn");
+      var installModal = document.getElementById("installModal");
+      function vizIsStandalone(){
+        return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      }
+      if (vizIsStandalone()){ installBtn.style.display = "none"; if (qrInstallBtn) qrInstallBtn.style.display = "none"; }
+      window.addEventListener("beforeinstallprompt", function(e){
+        e.preventDefault();
+        deferredInstall = e;
+      });
+      window.addEventListener("appinstalled", function(){
+        deferredInstall = null;
+        installBtn.style.display = "none";
+        if (qrInstallBtn) qrInstallBtn.style.display = "none";
+        closeModal(installModal);
+        showToast("Application installée — retrouvez la boutique sur votre écran d'accueil.");
+      });
+
+      /* Contexte d'ouverture : l'installation est impossible depuis le
+         navigateur intégré d'une autre application (WhatsApp, Muse,
+         Facebook…) — il faut rouvrir la boutique dans Chrome ou Safari.
+         C'est le blocage le plus fréquent : le téléphone propose alors
+         seulement « ouvrir dans Chrome », sans jamais installer. */
+      function installContext(){
+        var ua = navigator.userAgent || "";
+        var iOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        return {
+          iOS: iOS,
+          android: /Android/i.test(ua),
+          inApp: /FBAN|FBAV|Instagram|WhatsApp|Messenger|TikTok|musical_ly|Snapchat|Line\/|LinkedInApp/i.test(ua) || (/Android/i.test(ua) && /; wv\)/.test(ua)),
+          chromeIOS: /CriOS/i.test(ua),
+          firefoxIOS: /FxiOS/i.test(ua)
+        };
+      }
+      function openInstallGuide(){
+        var ctx = installContext();
+        var html = "";
+        if (ctx.inApp && !ctx.iOS){
+          html += '<div class="inst-warn"><b>Vous avez ouvert la boutique dans une autre application.</b> L\'installation y est bloquée : c\'est pour cela que le téléphone propose seulement de l\'ouvrir dans Chrome, sans jamais l\'installer. Ouvrez-la dans Chrome et l\'installation marchera.</div>'
+            + '<ol class="inst-steps">'
+            + '<li><span>Touchez le menu <b>⋮</b> (ou <b>…</b>) en haut ou en bas de l\'écran.</span></li>'
+            + '<li><span>Choisissez <b>« Ouvrir dans Chrome »</b>.</span></li>'
+            + '<li><span>Dans Chrome, touchez à nouveau <b>« Installer »</b> en haut de la boutique : la fenêtre d\'installation s\'ouvre, touchez <b>« Installer »</b>.</span></li>'
+            + '</ol>';
+        } else if (ctx.inApp && ctx.iOS){
+          html += '<div class="inst-warn"><b>Vous avez ouvert la boutique dans une autre application.</b> L\'installation y est bloquée : ouvrez-la dans Safari et l\'installation marchera.</div>'
+            + '<ol class="inst-steps">'
+            + '<li><span>Touchez le bouton <b>Partager</b> ou le menu de l\'application.</span></li>'
+            + '<li><span>Choisissez <b>« Ouvrir dans Safari »</b>.</span></li>'
+            + '<li><span>Dans Safari, suivez les étapes affichées par le bouton <b>« Installer »</b> de la boutique.</span></li>'
+            + '</ol>';
+        } else if (ctx.iOS && (ctx.chromeIOS || ctx.firefoxIOS)){
+          html += '<div class="inst-warn"><b>Sur iPhone, l\'installation se fait uniquement depuis Safari</b> (Chrome et Firefox pour iPhone ne peuvent pas installer d\'application). Copiez l\'adresse de la boutique ci-dessous, ouvrez <b>Safari</b>, collez-la dans la barre d\'adresse, puis suivez les étapes du bouton « Installer ».</div>';
+        } else if (ctx.iOS){
+          html += '<ol class="inst-steps">'
+            + '<li><span>Touchez le bouton <b>Partager</b> (le carré avec une flèche vers le haut), en bas de Safari.</span></li>'
+            + '<li><span>Faites défiler et touchez <b>« Sur l\'écran d\'accueil »</b>.</span></li>'
+            + '<li><span>Touchez <b>« Ajouter »</b> : l\'icône Clipia Store apparaît sur votre écran d\'accueil.</span></li>'
+            + '</ol>';
+        } else if (ctx.android){
+          html += '<ol class="inst-steps">'
+            + '<li><span>Touchez le menu <b>⋮</b> en haut à droite de Chrome.</span></li>'
+            + '<li><span>Touchez <b>« Installer l\'application »</b> (parfois « Ajouter à l\'écran d\'accueil »).</span></li>'
+            + '<li><span>Confirmez avec <b>« Installer »</b> : l\'icône Clipia Store apparaît sur votre écran d’accueil.</span></li>'
+            + '</ol>'
+            + '<p class="inst-sub">Si « Installer l\'application » n\'apparaît pas dans le menu, vérifiez que la boutique est bien ouverte <b>directement dans Chrome</b> (pas dans une autre application) et que Chrome est à jour, puis réessayez.</p>';
+        } else {
+          html += '<ol class="inst-steps">'
+            + '<li><span>Ouvrez le menu de votre navigateur (en haut à droite).</span></li>'
+            + '<li><span>Cliquez sur <b>« Installer Clipia France Store »</b> ou <b>« Installer l\'application »</b>.</span></li>'
+            + '<li><span>Confirmez : la boutique s\'ouvre ensuite dans sa propre fenêtre, comme un logiciel.</span></li>'
+            + '</ol>';
+        }
+        document.getElementById("installBody").innerHTML = html;
+        installModal.classList.add("show");
+      }
+      installModal.addEventListener("click", function(e){ if (e.target === installModal) closeModal(installModal); });
+      function tryInstall(){
+        if (vizIsStandalone()){ showToast("L'application est déjà installée sur cet appareil."); return; }
+        if (deferredInstall){
+          /* Invite d'installation native du navigateur (PWA) :
+             ce n'est pas une boîte de dialogue de la page. */
+          var showInstallPrompt = deferredInstall.prompt;
+          showInstallPrompt.call(deferredInstall);
+          deferredInstall.userChoice.then(function(){ deferredInstall = null; });
+          return;
+        }
+        openInstallGuide();
+      }
+      installBtn.addEventListener("click", tryInstall);
+      if (qrInstallBtn){
+        qrInstallBtn.addEventListener("click", tryInstall);
+      }
+      document.getElementById("copyAddrBtn").addEventListener("click", function(){
+        var addr = "boutique.clipiax10-ultra.com";
+        function done(){ showToast("Adresse copiée — collez-la dans Chrome ou Safari pour installer l'application."); }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(addr).then(done, function(){ fallbackCopy(); });
+        } else { fallbackCopy(); }
+        function fallbackCopy(){
+          var ta = document.createElement("textarea");
+          ta.value = addr; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { showToast("Adresse de la boutique : " + addr); }
+          document.body.removeChild(ta);
+        }
+      });
+      if ("serviceWorker" in navigator){
+        window.addEventListener("load", function(){
+          try {
+            navigator.serviceWorker.register("sw.js").catch(function(){
+              return navigator.serviceWorker.register("data:application/javascript;base64,LyogQ2xpcGlhIEZyYW5jZSBTdG9yZSDigJQgc2VydmljZSB3b3JrZXIKICAgSW5zdGFsbGF0aW9uIGRlIGxhIFBXQSArIGNvbnN1bHRhdGlvbiBob3JzIGxpZ25lIGRlcyBwYWdlcyBldAogICB2aXN1ZWxzIGTDqWrDoCB2aXNpdMOpcyA6IGNoYXF1ZSBwYWdlIGV0IGNoYXF1ZSBmaWNoaWVyIGNvbnN1bHTDqXMKICAgc29udCBnYXJkw6lzIGVuIGNhY2hlIGV0IHJlc3NlcnZpcyBob3JzIGxpZ25lLiAqLwp2YXIgQ0FDSEUgPSAiY2xpcGlhLWZyYW5jZS1zdG9yZS12MSI7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIC8qIFByw6ktY2FjaGUgZGUgbGEgcGFnZSBkJ2FjY3VlaWwgKHBvcnTDqWUgZHUgc2VydmljZSB3b3JrZXIpLiAqLwogICAgICByZXR1cm4gY2FjaGUuYWRkKHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKCiAgaWYgKHJlcS5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICAvKiBQYWdlcyA6IHLDqXNlYXUgZCdhYm9yZCwgY2FjaGUgZW4gc2Vjb3VycyAoaG9ycyBsaWduZSkuICovCiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICAgICAgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goc2VsZi5yZWdpc3RyYXRpb24uc2NvcGUpOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CgogIC8qIEZpY2hpZXJzIChpbWFnZXMsIG1hbmlmZXN0ZSwgaWPDtG5lc+KApikgOiBjYWNoZSBkJ2Fib3JkLCByw6lzZWF1CiAgICAgZW5zdWl0ZSwgZXQgbWlzZSBlbiBjYWNoZSBkZSB0b3V0IGNlIHF1aSBlc3QgY29uc3VsdMOpLiAqLwogIGUucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgaWYgKGhpdCkgcmV0dXJuIGhpdDsKICAgICAgcmV0dXJuIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMuc3RhdHVzID09PSAyMDApIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg==");
+            }).catch(function(){});
+          } catch (e) { /* hébergement sans service worker : la boutique reste utilisable dans le navigateur */ }
+        });
+      }
+    </script>
+  </body>
+</html>
