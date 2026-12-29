@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="Clipia-Stick France Store — dalles adhésives, papiers peints adhésifs, films décoratifs et outils de pose. Rénover sans travaux, tout se colle." />
-    <link rel="icon" type="image/png" sizes="192x192" href="asset-37.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="asset-178.png" />
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#07060f" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Clipia Store" />
+    <meta name="apple-mobile-web-app-title" content="Clipia-Stick" />
     <link rel="apple-touch-icon" href="asset-38.png" />
     <title>Clipia-Stick France Store — Rénover sans travaux, tout se colle</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,6 +81,31 @@
       .cats .spacer{flex:1}
       .ship-note{color:var(--mut);font-size:.85rem;display:flex;align-items:center;gap:6px}
       .ship-note svg{width:15px;height:15px;color:var(--cyn)}
+
+      /* Bouton hamburger (mobile uniquement) */
+      .burger{display:none;flex:none;width:46px;height:46px;border:1px solid var(--line2);border-radius:12px;background:#17132e;color:#fff;place-items:center;padding:0}
+      .burger svg{width:24px;height:24px}
+
+      /* Panneau de navigation mobile : coulisse depuis la gauche */
+      .mscrim{position:fixed;inset:0;background:rgba(3,2,8,.66);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:94}
+      .mscrim.show{opacity:1;pointer-events:auto}
+      .mnav{position:fixed;top:0;left:0;height:100dvh;width:min(320px,86vw);background:#0e0b20;border-right:1px solid var(--line2);z-index:95;display:flex;flex-direction:column;transform:translateX(-105%);visibility:hidden;transition:transform .32s ease,visibility 0s linear .32s}
+      .mnav.open{transform:translateX(0);visibility:visible;transition:transform .32s ease}
+      .mnav-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+      .mnav-head b{font-size:1.1rem}
+      .mnav-list{flex:1;overflow:auto;padding:12px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      .mnav-sec{margin:16px 6px 6px;color:var(--mut2);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+      .mnav-sec:first-of-type{margin-top:4px}
+      .mnav-link{display:flex;align-items:center;width:100%;text-align:left;background:none;border:none;color:#e7e3ff;font-weight:600;font-size:.98rem;padding:10px;border-radius:10px;min-height:48px}
+      .mnav-link:hover{background:#1a1533}
+      .mnav-link.on{background:var(--grad);color:#fff}
+
+      /* Mobile : la barre de catégories permanente disparaît,
+         remplacée par le bouton hamburger + le panneau coulissant */
+      @media(max-width:860px){
+        nav.cats{display:none}
+        .burger{display:grid}
+      }
 
       /* Hero */
       .hero{margin-top:22px}
@@ -364,6 +389,85 @@
       .auth-account .auth-mail{color:#fff;font-weight:800;word-break:break-all}
       .auth-out{width:100%;margin-top:8px;background:#1a1533;color:#fff;border:1px solid var(--line2);border-radius:12px;min-height:50px;font-weight:800;font-size:.95rem}
 
+      /* Espace « Mes projets » — plein écran, comme une application dans l'application */
+      .pspace{position:fixed;inset:0;z-index:110;background:var(--bg);display:flex;flex-direction:column}
+      .pspace[hidden]{display:none}
+      .pspace [hidden]{display:none!important}
+      .ps-head{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);background:rgba(8,6,18,.94)}
+      .ps-head b{font-size:1.28rem}
+      .ps-head .ps-note{margin-left:auto;color:var(--mut);font-size:.8rem;line-height:1.4;text-align:right;max-width:52%}
+      .ps-body{flex:1;overflow:auto;padding:22px 18px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      .ps-inner{max-width:900px;margin:0 auto}
+      .ps-new{width:100%;min-height:62px;font-size:1.06rem;justify-content:center;margin-bottom:22px}
+      .ps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}
+      .ps-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column}
+      .ps-thumb{aspect-ratio:4/3;background:#000}
+      .ps-thumb img,.ps-thumb video{width:100%;height:100%;object-fit:cover}
+      .ps-cbd{padding:13px 15px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
+      .ps-cbd h3{margin:0;font-size:1.03rem;line-height:1.3}
+      .ps-date{color:var(--mut2);font-size:.78rem;margin:0}
+      .ps-mats{display:flex;gap:6px;flex-wrap:wrap}
+      .ps-mat{border:1px solid var(--line2);border-radius:99px;padding:3px 10px;font-size:.74rem;font-weight:600;color:#ddd8f7;background:#141126}
+      .ps-status{font-size:.8rem;font-weight:700;margin:0}
+      .ps-status.ok{color:#6ee7b7}
+      .ps-status.wait{color:#fbbf24}
+      .ps-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+      .ps-mini{flex:1;border:1px solid var(--line2);background:#141126;color:#ddd8f7;border-radius:11px;min-height:46px;font-weight:700;font-size:.88rem;padding:7px 10px}
+      .ps-mini.primary{background:var(--grad);color:#fff;border-color:transparent}
+      .ps-mini.danger{color:#fda4af}
+      .ps-mini.confirm{background:#7f1d2e;color:#fff;border-color:#fb7185}
+      .ps-empty{border:1px dashed var(--line2);border-radius:var(--rad);padding:42px 20px;text-align:center;color:var(--mut)}
+      .ps-empty p{margin:0 0 8px;line-height:1.55}
+      .ps-step{margin-bottom:26px}
+      .ps-step>h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:1.05rem}
+      .ps-step>h3 .num{width:28px;height:28px;flex:none;border-radius:9px;background:var(--grad);display:grid;place-items:center;font-weight:900;font-size:.9rem;color:#fff}
+      .ps-hint{color:var(--mut);font-size:.9rem;line-height:1.55;margin:0 0 16px}
+      .ps-view{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a0817;aspect-ratio:4/3}
+      .ps-view img,.ps-view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .ps-view video{background:#000}
+      .ps-none{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mut);padding:22px;line-height:1.6;margin:0}
+      .ps-capture{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+      .ps-capbtn{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line2);background:#141126;color:#e7e3ff;border-radius:13px;min-height:58px;font-weight:800;font-size:.95rem;padding:8px}
+      .ps-capbtn svg{width:21px;height:21px;flex:none;color:var(--cyn)}
+      .ps-capbtn.main{background:var(--grad);color:#fff;border-color:transparent}
+      .ps-capbtn.main svg{color:#fff}
+      .ps-remove{width:100%;margin-top:10px;border:1px solid var(--line2);background:transparent;color:var(--mut2);border-radius:11px;min-height:42px;font-weight:600;font-size:.85rem}
+      .ps-surf{margin-bottom:20px}
+      .ps-surf h4{margin:0 0 10px;font-size:.98rem}
+      .ps-surf h4 span{color:var(--mut2);font-weight:600;font-size:.82rem}
+      .ps-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+      .ps-opt{display:flex;flex-direction:column;gap:7px;text-align:left;background:#141126;border:2px solid var(--line);border-radius:13px;padding:9px;color:var(--txt);min-height:44px}
+      .ps-opt img{width:100%;height:76px;object-fit:cover;border-radius:8px}
+      .ps-opt b{font-size:.8rem;line-height:1.32;font-weight:700}
+      .ps-opt small{color:var(--cyn);font-weight:800;font-size:.84rem;margin-top:auto}
+      .ps-opt.on{border-color:var(--cyn);background:#181331}
+      .ps-namein{width:100%;background:#17132e;border:1px solid var(--line2);border-radius:12px;color:var(--txt);padding:0 15px;min-height:56px;font-size:1.05rem;font-weight:700;outline:none}
+      .ps-namein:focus{border-color:var(--vio2)}
+      .ps-genmsg{background:#241531;border:1px solid var(--vio2);border-radius:13px;padding:15px 17px;color:#ede9fe;font-size:.93rem;line-height:1.6;margin:0 0 16px}
+      .ps-genmsg b{color:#fff}
+      .ps-bigrow{display:grid;gap:10px}
+      .ps-gen{width:100%;min-height:62px;font-size:1.06rem;justify-content:center}
+      .ps-save{width:100%;background:#1a1533;color:#fff;border:1px solid var(--line2);border-radius:12px;min-height:56px;font-weight:800;font-size:1rem}
+      .ps-ab2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+      .ps-pane{display:flex;flex-direction:column;gap:10px}
+      .ps-ptag{align-self:flex-start;background:rgba(8,6,18,.8);border:1px solid var(--line2);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.1em;padding:5px 11px;border-radius:99px}
+      .ps-ptag.apres{background:var(--grad);border-color:transparent}
+      .ps-norender{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mut);padding:22px;line-height:1.6;font-size:.92rem}
+      .ps-dl{width:100%}
+      .ps-namelbl{display:block;font-size:.85rem;font-weight:700;color:var(--mut);margin-bottom:7px}
+      .ps-matrow{display:flex;flex-direction:column;gap:9px}
+      .ps-matline{display:flex;align-items:center;gap:12px;background:#141126;border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;text-align:left;color:var(--txt)}
+      .ps-matline img{width:56px;height:44px;object-fit:cover;border-radius:8px;flex:none}
+      .ps-matline .pm-in{flex:1;min-width:0}
+      .ps-matline b{display:block;font-size:.88rem;line-height:1.3}
+      .ps-matline small{color:var(--mut);font-size:.76rem}
+      .ps-matline .pm-price{font-weight:900;color:var(--cyn);white-space:nowrap;font-size:.92rem}
+      @media(max-width:680px){
+        .ps-ab2{grid-template-columns:1fr}
+        .ps-capture{grid-template-columns:1fr}
+        .ps-head .ps-note{display:none}
+      }
+
       @media(max-width:1020px){
         .viz{grid-template-columns:1fr}
         .services{grid-template-columns:repeat(2,1fr)}
@@ -413,6 +517,9 @@
 
     <header class="site">
       <div class="wrap head-row">
+        <button class="burger" type="button" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
         <a class="brand" href="#" aria-label="Clipia-Stick France Store — accueil">
           <img src="asset-01.webp" alt="Clipia-Stick — France Store" />
         </a>
@@ -726,6 +833,25 @@
       </div>
     </aside>
 
+    <!-- Menu mobile (panneau coulissant depuis la gauche) -->
+    <div class="mscrim" id="mscrim"></div>
+    <aside class="mnav" id="mnav" aria-label="Menu de navigation" aria-hidden="true">
+      <div class="mnav-head">
+        <b>Menu</b>
+        <button class="x-btn" type="button" id="mnavClose" aria-label="Fermer le menu">✕</button>
+      </div>
+      <nav class="mnav-list">
+        <button type="button" class="mnav-link" id="mnavHome">Accueil</button>
+        <p class="mnav-sec">Catégories</p>
+        <div id="mnavCats"></div>
+        <p class="mnav-sec">La boutique</p>
+        <button type="button" class="mnav-link" id="mnavConfig">Configurateur — Visualisez votre pièce</button>
+        <button type="button" class="mnav-link" id="mnavProjects">Mes projets</button>
+        <button type="button" class="mnav-link" id="mnavCart">Panier</button>
+        <button type="button" class="mnav-link" id="mnavAccount"><span id="mnavAccountLbl">Se connecter</span></button>
+      </nav>
+    </aside>
+
     <!-- Fiche produit -->
     <div class="modal" id="productModal" role="dialog" aria-modal="true">
       <div class="modal-box">
@@ -805,6 +931,132 @@
             <p>Votre panier est enregistré avec votre compte : il vous suit sur tous vos appareils et vous le retrouvez à chaque connexion.</p>
             <button class="auth-out" type="button" id="signOutBtn">Se déconnecter</button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Espace « Mes projets » : plein écran, comme une application dans l'application -->
+    <div class="pspace" id="projSpace" hidden role="dialog" aria-modal="true" aria-label="Mes projets">
+      <div class="ps-head">
+        <button class="x-btn" type="button" id="projClose" aria-label="Fermer Mes projets">✕</button>
+        <b>Mes projets</b>
+        <span class="ps-note" id="projNote"></span>
+      </div>
+      <div class="ps-body">
+        <div class="ps-inner">
+
+          <!-- Liste des projets -->
+          <div id="projListView">
+            <button class="btn btn-grad ps-new" type="button" id="projNew">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              Nouveau projet
+            </button>
+            <div class="ps-grid" id="projGrid"></div>
+            <div class="ps-empty" id="projEmpty">
+              <p><b>Aucun projet pour le moment</b></p>
+              <p>Prenez une photo de votre pièce, choisissez vos matériaux, et retrouvez votre projet ici à chaque visite.</p>
+            </div>
+          </div>
+
+          <!-- Création d'un projet -->
+          <div id="projEditView" hidden>
+            <div class="ps-step">
+              <h3><span class="num">1</span>Votre pièce en photo ou en vidéo</h3>
+              <div class="ps-view">
+                <p class="ps-none" id="peNone">Aucune photo pour le moment.<br />Prenez une photo de la pièce à rénover, ou choisissez-en une dans vos fichiers.</p>
+                <img id="peImg" alt="Votre pièce — photo du projet" hidden />
+                <video id="peVideo" controls playsinline hidden></video>
+              </div>
+              <div class="ps-capture">
+                <button type="button" class="ps-capbtn main" id="peBtnCamPhoto">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.6"/></svg>
+                  Prendre une photo
+                </button>
+                <button type="button" class="ps-capbtn" id="peBtnFilePhoto">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4.5 18.5 5-5 3.5 3.5 2.5-2.5 4 4"/></svg>
+                  Choisir une photo
+                </button>
+                <button type="button" class="ps-capbtn" id="peBtnCamVideo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>
+                  Filmer ma pièce
+                </button>
+                <button type="button" class="ps-capbtn" id="peBtnFileVideo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h4l2 2.5h7A1.5 1.5 0 0 1 20 8v10.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5Z"/></svg>
+                  Choisir une vidéo
+                </button>
+              </div>
+              <button type="button" class="ps-remove" id="peRemoveMedia" hidden>Retirer cette photo / vidéo</button>
+              <input type="file" id="peFilePhoto" accept="image/*" hidden />
+              <input type="file" id="peFilePhotoCam" accept="image/*" capture="environment" hidden />
+              <input type="file" id="peFileVideo" accept="video/*" hidden />
+              <input type="file" id="peFileVideoCam" accept="video/*" capture="environment" hidden />
+            </div>
+
+            <div class="ps-step">
+              <h3><span class="num">2</span>Vos matériaux, surface par surface</h3>
+              <p class="ps-hint">Combinez plusieurs surfaces sur la même photo : un produit pour le mur <b>et</b> un produit pour le sol, par exemple — le rendu appliquera chaque matériau à sa zone. Touchez un produit pour le choisir, touchez-le à nouveau pour le retirer.</p>
+              <div class="ps-surf">
+                <h4>Pour le mur</h4>
+                <div class="ps-opts" id="peOptsMur"></div>
+              </div>
+              <div class="ps-surf">
+                <h4>Pour le sol</h4>
+                <div class="ps-opts" id="peOptsSol"></div>
+              </div>
+              <div class="ps-surf">
+                <h4>Pour le plan de travail / les meubles</h4>
+                <div class="ps-opts" id="peOptsPlan"></div>
+              </div>
+            </div>
+
+            <div class="ps-step">
+              <h3><span class="num">3</span>Nommez votre projet</h3>
+              <input class="ps-namein" id="peName" type="text" placeholder="Ex. Cuisine, Salle de bain, Salon…" maxlength="60" autocomplete="off" />
+            </div>
+
+            <p class="ps-genmsg" id="peGenMsg" hidden></p>
+            <div class="ps-bigrow">
+              <button type="button" class="btn btn-grad ps-gen" id="peGenerate">Générer l'après</button>
+              <button type="button" class="ps-save" id="peSave">Enregistrer le projet</button>
+              <button type="button" class="ps-mini" id="peCancel">Retour à mes projets</button>
+            </div>
+          </div>
+
+          <!-- Détail d'un projet -->
+          <div id="projDetailView" hidden>
+            <div class="ps-step">
+              <label class="ps-namelbl" for="pdName">Nom du projet — touchez pour renommer</label>
+              <input class="ps-namein" id="pdName" type="text" maxlength="60" autocomplete="off" />
+              <p class="ps-date" id="pdDate" style="margin-top:9px"></p>
+            </div>
+            <div class="ps-ab2">
+              <div class="ps-pane">
+                <span class="ps-ptag" id="pdTagAvant">AVANT — VOTRE PHOTO</span>
+                <div class="ps-view">
+                  <img id="pdImg" alt="Photo d'origine du projet" hidden />
+                  <video id="pdVideo" controls playsinline hidden></video>
+                </div>
+                <button type="button" class="btn btn-grad ps-dl" id="pdDlAvant">Télécharger la photo d'origine</button>
+              </div>
+              <div class="ps-pane">
+                <span class="ps-ptag apres">APRÈS — LE RENDU</span>
+                <div class="ps-view">
+                  <img id="pdRendu" alt="Rendu après pose des matériaux choisis" hidden />
+                  <p class="ps-norender" id="pdNoRendu">Rendu pas encore généré.<br />La génération d'images n'est pas encore active sur la boutique : votre photo et vos matériaux sont bien enregistrés, le rendu pourra être produit dès l'activation du service.</p>
+                </div>
+                <button type="button" class="btn btn-grad ps-dl" id="pdDlApres" hidden>Télécharger le rendu</button>
+              </div>
+            </div>
+            <div class="ps-step">
+              <h3>Vos matériaux</h3>
+              <div class="ps-matrow" id="pdMats"></div>
+            </div>
+            <div class="ps-bigrow">
+              <button type="button" class="ps-mini" id="pdBack">Retour à mes projets</button>
+              <button type="button" class="ps-mini danger" id="pdDelete">Supprimer le projet</button>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
@@ -1438,8 +1690,12 @@
         var nav = document.getElementById("catNav");
         var html = '<button type="button" class="cat-link" data-cat="tous">Toutes catégories</button>';
         CATEGORIES.forEach(function(c){ html += '<button type="button" class="cat-link" data-cat="'+c.id+'">'+c.nom+'</button>'; });
-        html += '<span class="spacer"></span><span class="ship-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Livraison en France</span>';
+        html += '<span class="spacer"></span><button type="button" class="cat-link" id="navProjects">Mes projets</button><span class="ship-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Livraison en France</span>';
         nav.innerHTML = html;
+        var mn = document.getElementById("mnavCats");
+        var mh = '<button type="button" class="mnav-link" data-cat="tous">Toutes catégories</button>';
+        CATEGORIES.forEach(function(c){ mh += '<button type="button" class="mnav-link" data-cat="'+c.id+'">'+c.nom+'</button>'; });
+        mn.innerHTML = mh;
         var f = document.getElementById("filters");
         var fh = '<button type="button" class="chip" data-cat="tous">Tous les produits</button>';
         CATEGORIES.forEach(function(c){ fh += '<button type="button" class="chip" data-cat="'+c.id+'">'+c.nom+'</button>'; });
@@ -1468,7 +1724,7 @@
       }
       function setCat(cat, scroll){
         state.cat = cat; state.favOnly = false;
-        document.querySelectorAll(".cat-link,.chip").forEach(function(el){
+        document.querySelectorAll(".cat-link,.chip,.mnav-link").forEach(function(el){
           el.classList.toggle("on", el.getAttribute("data-cat")===cat);
         });
         catTitle.textContent = cat==="tous" ? "Nos produits populaires" : CATNOM[cat];
@@ -1691,6 +1947,37 @@
       document.getElementById("cartBtn").addEventListener("click", openCart);
       document.getElementById("closeCart").addEventListener("click", closeCart);
       scrim.addEventListener("click", closeCart);
+
+      /* ---------- Menu mobile (hamburger + panneau coulissant) ---------- */
+      var mnav = document.getElementById("mnav"), mscrim = document.getElementById("mscrim"),
+          burgerBtn = document.getElementById("burgerBtn");
+      function openMenu(){
+        document.getElementById("mnavAccountLbl").textContent = document.getElementById("accountLbl").textContent;
+        mnav.classList.add("open"); mscrim.classList.add("show");
+        mnav.setAttribute("aria-hidden", "false"); burgerBtn.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+      }
+      function closeMenu(){
+        if (!mnav.classList.contains("open")) return;
+        mnav.classList.remove("open"); mscrim.classList.remove("show");
+        mnav.setAttribute("aria-hidden", "true"); burgerBtn.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+      burgerBtn.addEventListener("click", openMenu);
+      document.getElementById("mnavClose").addEventListener("click", closeMenu);
+      mscrim.addEventListener("click", closeMenu);
+      document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeMenu(); });
+      document.getElementById("mnavCats").addEventListener("click", closeMenu);
+      document.getElementById("mnavHome").addEventListener("click", function(){
+        closeMenu(); setCat("tous", false); window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.getElementById("mnavConfig").addEventListener("click", function(){
+        closeMenu(); document.getElementById("visualiseur").scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("mnavCart").addEventListener("click", function(){ closeMenu(); openCart(); });
+      document.getElementById("mnavAccount").addEventListener("click", function(){
+        closeMenu(); document.getElementById("accountBtn").click();
+      });
       document.getElementById("checkoutBtn").addEventListener("click", function(){
         var firstStripe = null;
         for (var k in cart){ var e = cartEntry(k); if (e && e.stripe){ firstStripe = e.stripe; break; } }
@@ -1777,6 +2064,8 @@
           html:
           "<h4>Données collectées</h4>" +
           "<p>La boutique propose un compte client facultatif : si vous en créez un, votre adresse e-mail et le contenu de votre panier sont enregistrés dans notre base sécurisée (service d'authentification Supabase) pour que vous retrouviez votre panier à chaque visite, sur tous vos appareils. Votre mot de passe y est conservé chiffré : Clipia Studio n'y a jamais accès. Les autres données traitées sont celles nécessaires à une commande : identité, adresse de livraison, e-mail et téléphone, transmises lors du paiement sécurisé Stripe. Clipia Studio n'a jamais accès aux coordonnées bancaires.</p>" +
+          "<h4>Espace « Mes projets »</h4>" +
+          "<p>Les photos et vidéos que vous ajoutez dans l'espace « Mes projets » servent uniquement à préparer le rendu de votre pièce. Sans compte, vos projets (photo ou vidéo d'origine, matériaux choisis, nom du projet) sont enregistrés sur votre appareil uniquement, dans le stockage local de votre navigateur : ils ne quittent pas votre téléphone ou votre ordinateur. Si vous êtes connecté à votre compte, vos projets photos sont en plus rattachés à votre compte dans la même base sécurisée que votre panier, pour les retrouver sur vos autres appareils ; les vidéos, trop lourdes, restent sur l'appareil où le projet a été créé. Vous pouvez supprimer un projet à tout moment depuis l'espace « Mes projets » : il est alors effacé de l'appareil et, s'il y était rattaché, de votre compte.</p>" +
           "<h4>Utilisation</h4>" +
           "<p>Vos données servent uniquement à préparer, expédier et suivre votre commande, et à répondre à vos demandes. Elles ne sont ni vendues, ni louées, ni utilisées pour de la publicité de tiers.</p>" +
           "<h4>Vos droits</h4>" +
@@ -2500,6 +2789,567 @@
         sb.auth.onAuthStateChange(function(event, session){ onSession(session); });
       }
       updateAccountUI();
+    </script>
+
+    <script>
+      "use strict";
+      /* ============================================================
+         MES PROJETS — espace plein écran (application dans
+         l'application) : le client photographie ou filme sa pièce,
+         choisit ses matériaux surface par surface (mur + sol + plan
+         de travail combinables sur la même photo), nomme son projet
+         et le retrouve à chaque visite.
+
+         ENREGISTREMENT (demande de Fab) :
+           - Projets conservés durablement sur l'appareil, dans une
+             base IndexedDB du navigateur (« clipia-mes-projets ») :
+             photo/vidéo d'origine, matériaux choisis, nom, date.
+           - Client connecté : ses projets PHOTO sont aussi rattachés
+             à son compte Supabase, comme le panier, dans la table
+             « store_projects » si elle existe ; sinon ils restent
+             sur l'appareil (les photos sont trop lourdes pour le
+             repli « métadonnées du compte » utilisé par le panier).
+             Les VIDÉOS restent toujours sur l'appareil d'origine.
+           Pour activer la table, exécuter une fois dans l'éditeur
+           SQL du projet Supabase :
+             create table public.store_projects (
+               user_id uuid not null references auth.users(id) on delete cascade,
+               id text not null,
+               data jsonb not null default '{}'::jsonb,
+               updated_at timestamptz not null default now(),
+               primary key (user_id, id)
+             );
+             alter table public.store_projects enable row level security;
+             create policy "own projects" on public.store_projects
+               for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+         GÉNÉRATION DU RENDU « APRÈS » : cette boutique est une page
+         statique, sans serveur ni clé d'API : aucun service
+         d'édition d'image n'y est branché. Le bouton « Générer
+         l'après » l'explique donc honnêtement au client et AUCUN
+         faux rendu n'est fabriqué. Le jour où un service de
+         génération est connecté, il recevra la photo du projet et
+         les visuels des produits choisis (rec.choix), et le champ
+         « renduBlob » du projet accueillera l'image produite :
+         l'affichage avant/après et le téléchargement du rendu sont
+         déjà prêts à la recevoir.
+         ============================================================ */
+      (function(){
+        var space = document.getElementById("projSpace");
+        var listView = document.getElementById("projListView"),
+            editView = document.getElementById("projEditView"),
+            detailView = document.getElementById("projDetailView");
+        var grid = document.getElementById("projGrid"),
+            emptyBox = document.getElementById("projEmpty"),
+            note = document.getElementById("projNote");
+
+        var projects = [];        /* projets chargés (avec leurs Blob) */
+        var loaded = false;
+        var idb = null;
+        var projTableOK = null;   /* table store_projects : null = pas encore testée */
+        var liveUrls = [];        /* URL objets à libérer au prochain affichage */
+        var current = null;       /* projet ouvert en détail */
+
+        function escA(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+        function newId(){ return "p" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
+        /* Matériaux choisissables, par surface : les produits du
+           configurateur (avec leur visuel de matière), PLUS les
+           produits du catalogue « Plans de travail et recouvrement
+           de meubles » qui n'y figurent pas (film blanc céramique,
+           papier grain marbre) pour que la surface « plan » propose
+           toute la catégorie. */
+        var MATS = null;
+        function buildMats(){
+          if (MATS) return MATS;
+          MATS = [];
+          VIZ_PRODUCTS.forEach(function(p){
+            var surfs = [];
+            if (p.types.indexOf("mur") > -1) surfs.push("mur");
+            if (p.id === "v-plan-marbre") surfs.push("plan");
+            else if (p.types.indexOf("sol") > -1) surfs.push("sol");
+            MATS.push({ id: p.id, nom: p.nom, prix: p.prix, apartir: !!p.apartir, img: p.img, fiche: p.fiche, surfs: surfs });
+          });
+          PRODUCTS.forEach(function(p){
+            if (catsOf(p).indexOf("plans") === -1) return;
+            var seen = MATS.some(function(m){ return m.fiche === p.id; });
+            if (seen) return;
+            MATS.push({ id: "cat-" + p.id, nom: p.nom, prix: p.prix, apartir: !!(p.variantes && p.variantes.length), img: p.img, fiche: p.id, surfs: ["plan"] });
+          });
+          return MATS;
+        }
+        function matById(id){
+          if (!id) return null;
+          var list = buildMats();
+          for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+          return null;
+        }
+        function fmtDate(iso){
+          try {
+            var d = new Date(iso);
+            return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) +
+                   " à " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+          } catch (e) { return ""; }
+        }
+        function slug(s){
+          var t = String(s || "projet").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+          return t || "projet";
+        }
+        function extFor(rec){
+          if (rec.kind === "video") return (rec.type && rec.type.indexOf("webm") > -1) ? "webm" : "mp4";
+          if (rec.type && rec.type.indexOf("png") > -1) return "png";
+          if (rec.type && rec.type.indexOf("webp") > -1) return "webp";
+          return "jpg";
+        }
+        function trackUrl(u){ liveUrls.push(u); return u; }
+        function revokeUrls(){ liveUrls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch (e) {} }); liveUrls = []; }
+        function dlBlob(blob, filename){
+          if (!blob) return;
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url; a.download = filename;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+        }
+
+        /* ---------- Stockage local durable (IndexedDB) ---------- */
+        function idbOpen(){
+          return new Promise(function(resolve){
+            if (!("indexedDB" in window)) { resolve(null); return; }
+            var req;
+            try { req = indexedDB.open("clipia-mes-projets", 1); } catch (e) { resolve(null); return; }
+            req.onupgradeneeded = function(){ try { req.result.createObjectStore("projets", { keyPath: "id" }); } catch (e) {} };
+            req.onsuccess = function(){ resolve(req.result); };
+            req.onerror = function(){ resolve(null); };
+          });
+        }
+        function idbAll(){
+          return new Promise(function(resolve){
+            if (!idb) { resolve([]); return; }
+            var req = idb.transaction("projets", "readonly").objectStore("projets").getAll();
+            req.onsuccess = function(){ resolve(req.result || []); };
+            req.onerror = function(){ resolve([]); };
+          });
+        }
+        function idbPut(rec){
+          return new Promise(function(resolve){
+            if (!idb) { resolve(); return; }
+            try {
+              var tx = idb.transaction("projets", "readwrite");
+              tx.objectStore("projets").put(rec);
+              tx.oncomplete = function(){ resolve(); };
+              tx.onerror = function(){ resolve(); };
+            } catch (e) { resolve(); }
+          });
+        }
+        function idbDel(id){
+          return new Promise(function(resolve){
+            if (!idb) { resolve(); return; }
+            try {
+              var tx = idb.transaction("projets", "readwrite");
+              tx.objectStore("projets").delete(id);
+              tx.oncomplete = function(){ resolve(); };
+              tx.onerror = function(){ resolve(); };
+            } catch (e) { resolve(); }
+          });
+        }
+        function loadAll(){
+          if (loaded) return Promise.resolve();
+          loaded = true;
+          return idbOpen().then(function(db){
+            idb = db;
+            return idbAll();
+          }).then(function(rows){
+            projects = (rows || []).filter(function(r){ return r && r.id && r.blob; });
+            projects.sort(function(a, b){ return (b.date || "") < (a.date || "") ? -1 : 1; });
+          });
+        }
+
+        /* ---------- Compte Supabase : rattachement des projets photo ---------- */
+        function curUser(){ return window.authUser || null; }
+        function curSb(){ return window.sb || null; }
+        function noteUpdate(){
+          var u = curUser(), t;
+          if (u && projTableOK) t = "Projets liés à votre compte : " + u.email;
+          else if (u) t = "Connecté : " + u.email + " — projets conservés sur cet appareil";
+          else t = "Projets conservés sur cet appareil — connectez-vous pour les lier à votre compte";
+          note.textContent = t;
+        }
+        function photoDataURL(rec){
+          if (rec._durl) return Promise.resolve(rec._durl);
+          return new Promise(function(resolve){
+            var url = URL.createObjectURL(rec.blob);
+            var img = new Image();
+            img.onload = function(){
+              try {
+                var max = 1280, w = img.naturalWidth, h = img.naturalHeight, sc = Math.min(1, max / Math.max(w, h));
+                var cv = document.createElement("canvas");
+                cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc));
+                cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+                URL.revokeObjectURL(url);
+                rec._durl = cv.toDataURL("image/jpeg", 0.82);
+                resolve(rec._durl);
+              } catch (e) { URL.revokeObjectURL(url); resolve(null); }
+            };
+            img.onerror = function(){ URL.revokeObjectURL(url); resolve(null); };
+            img.src = url;
+          });
+        }
+        function dataURLToBlob(durl){
+          return fetch(durl).then(function(r){ return r.blob(); }).catch(function(){ return null; });
+        }
+        function pushRemote(rec){
+          var u = curUser(), s = curSb();
+          if (!s || !u || projTableOK === false || rec.kind !== "image") return;
+          photoDataURL(rec).then(function(durl){
+            if (!durl) return;
+            var data = { nom: rec.nom, date: rec.date, kind: rec.kind, choix: rec.choix, media: durl };
+            s.from("store_projects")
+              .upsert({ user_id: u.id, id: rec.id, data: data, updated_at: new Date().toISOString() }, { onConflict: "user_id,id" })
+              .then(function(res){
+                if (res.error) { projTableOK = false; } else { projTableOK = true; rec.synced = true; }
+                noteUpdate();
+              }, function(){ projTableOK = false; noteUpdate(); });
+          });
+        }
+        function deleteRemote(id){
+          var u = curUser(), s = curSb();
+          if (!s || !u || projTableOK === false) return;
+          s.from("store_projects").delete().eq("user_id", u.id).eq("id", id)
+            .then(function(){}, function(){});
+        }
+        function pullRemote(){
+          var u = curUser(), s = curSb();
+          if (!s || !u || projTableOK === false) return;
+          s.from("store_projects").select("id,data").eq("user_id", u.id)
+            .then(function(res){
+              if (res.error) { projTableOK = false; noteUpdate(); return; }
+              projTableOK = true;
+              var rows = res.data || [], chain = Promise.resolve();
+              rows.forEach(function(row){
+                var exists = projects.some(function(p){ return p.id === row.id; });
+                if (!exists && row.data && row.data.media) {
+                  chain = chain.then(function(){
+                    return dataURLToBlob(row.data.media).then(function(blob){
+                      if (!blob) return;
+                      var rec = { id: row.id, nom: row.data.nom || "Projet", date: row.data.date || new Date().toISOString(),
+                                  kind: "image", type: blob.type || "image/jpeg", blob: blob,
+                                  choix: row.data.choix || { mur: null, sol: null, plan: null },
+                                  renduBlob: null, renduType: "", synced: true };
+                      projects.push(rec);
+                      return idbPut(rec);
+                    });
+                  });
+                }
+              });
+              chain.then(function(){
+                projects.sort(function(a, b){ return (b.date || "") < (a.date || "") ? -1 : 1; });
+                projects.forEach(function(p){ if (!p.synced && p.kind === "image") pushRemote(p); });
+                if (!space.hidden && !listView.hidden) renderList();
+                noteUpdate();
+              });
+            }, function(){ projTableOK = false; noteUpdate(); });
+        }
+
+        /* ---------- Vues ---------- */
+        function showView(which){
+          listView.hidden = which !== "list";
+          editView.hidden = which !== "edit";
+          detailView.hidden = which !== "detail";
+          space.querySelector(".ps-body").scrollTop = 0;
+        }
+        function openSpace(){
+          space.hidden = false;
+          document.body.style.overflow = "hidden";
+          showView("list");
+          noteUpdate();
+          loadAll().then(function(){ renderList(); pullRemote(); });
+        }
+        function closeSpace(){
+          revokeUrls();
+          var v1 = document.getElementById("peVideo"), v2 = document.getElementById("pdVideo");
+          if (v1) v1.pause(); if (v2) v2.pause();
+          space.hidden = true;
+          document.body.style.overflow = "";
+        }
+
+        /* ---------- Liste des projets ---------- */
+        function choixChips(rec){
+          var out = "", defs = [["mur", "Mur"], ["sol", "Sol"], ["plan", "Plan / meuble"]];
+          defs.forEach(function(d){
+            var p = matById(rec.choix ? rec.choix[d[0]] : null);
+            if (p) out += '<span class="ps-mat">' + d[1] + " : " + esc(p.nom) + "</span>";
+          });
+          return out || '<span class="ps-mat">Aucun matériau choisi</span>';
+        }
+        function armConfirm(btn, label, fn){
+          if (btn.getAttribute("data-armed")) {
+            btn.removeAttribute("data-armed"); btn.textContent = label; btn.classList.remove("confirm"); fn(); return;
+          }
+          btn.setAttribute("data-armed", "1"); btn.textContent = "Confirmer ?"; btn.classList.add("confirm");
+          setTimeout(function(){
+            if (btn.getAttribute("data-armed")) { btn.removeAttribute("data-armed"); btn.textContent = label; btn.classList.remove("confirm"); }
+          }, 3200);
+        }
+        function deleteProject(rec){
+          projects = projects.filter(function(p){ return p.id !== rec.id; });
+          idbDel(rec.id);
+          deleteRemote(rec.id);
+          if (current && current.id === rec.id) current = null;
+          renderList();
+          showToast("Projet supprimé.");
+        }
+        function renderList(){
+          revokeUrls();
+          emptyBox.hidden = projects.length > 0;
+          grid.innerHTML = projects.map(function(rec){
+            var url = trackUrl(URL.createObjectURL(rec.blob));
+            var media = rec.kind === "video"
+              ? '<video src="' + url + '" muted playsinline preload="metadata" aria-label="Vidéo du projet"></video>'
+              : '<img src="' + url + '" alt="Photo du projet ' + escA(rec.nom) + '" loading="lazy" />';
+            var status = rec.renduBlob
+              ? '<p class="ps-status ok">Rendu « après » généré</p>'
+              : '<p class="ps-status wait">Rendu « après » en attente de génération</p>';
+            var where = rec.kind === "video" ? "Vidéo conservée sur cet appareil"
+              : (rec.synced ? "Lié à votre compte" : "Conservé sur cet appareil");
+            return '<article class="ps-card">' +
+              '<div class="ps-thumb">' + media + "</div>" +
+              '<div class="ps-cbd"><h3>' + esc(rec.nom) + "</h3>" +
+              '<p class="ps-date">' + fmtDate(rec.date) + " · " + where + "</p>" +
+              '<div class="ps-mats">' + choixChips(rec) + "</div>" + status +
+              '<div class="ps-actions">' +
+                '<button type="button" class="ps-mini primary" data-act="open" data-id="' + rec.id + '">Ouvrir</button>' +
+                '<button type="button" class="ps-mini" data-act="dl" data-id="' + rec.id + '">Télécharger</button>' +
+                '<button type="button" class="ps-mini danger" data-act="del" data-id="' + rec.id + '">Supprimer</button>' +
+              "</div></div></article>";
+          }).join("");
+          grid.querySelectorAll("[data-act]").forEach(function(b){
+            b.addEventListener("click", function(){
+              var rec = null;
+              projects.forEach(function(p){ if (p.id === b.getAttribute("data-id")) rec = p; });
+              if (!rec) return;
+              var act = b.getAttribute("data-act");
+              if (act === "open") openDetail(rec);
+              else if (act === "dl") dlBlob(rec.blob, slug(rec.nom) + "-original." + extFor(rec));
+              else if (act === "del") armConfirm(b, "Supprimer", function(){ deleteProject(rec); });
+            });
+          });
+        }
+
+        /* ---------- Création : brouillon ---------- */
+        var draft = { blob: null, kind: null, url: null, choix: { mur: null, sol: null, plan: null } };
+        var peImg = document.getElementById("peImg"), peVideo = document.getElementById("peVideo"),
+            peNone = document.getElementById("peNone"), peRemove = document.getElementById("peRemoveMedia"),
+            peName = document.getElementById("peName"), peGenMsg = document.getElementById("peGenMsg");
+
+        var SURFACES = [
+          { key: "mur",  box: "peOptsMur" },
+          { key: "sol",  box: "peOptsSol" },
+          { key: "plan", box: "peOptsPlan" }
+        ];
+        function buildOptions(){
+          var list = buildMats();
+          SURFACES.forEach(function(s){
+            var box = document.getElementById(s.box);
+            box.innerHTML = list.filter(function(p){ return p.surfs.indexOf(s.key) > -1; }).map(function(p){
+              return '<button type="button" class="ps-opt" data-surf="' + s.key + '" data-pid="' + p.id + '">' +
+                '<img src="' + p.img + '" alt="" loading="lazy" />' +
+                "<b>" + esc(p.nom) + "</b>" +
+                "<small>" + (p.apartir ? "dès " : "") + fmt(p.prix) + "</small></button>";
+            }).join("");
+          });
+          space.querySelectorAll(".ps-opt").forEach(function(b){
+            b.addEventListener("click", function(){
+              var surf = b.getAttribute("data-surf"), pid = b.getAttribute("data-pid");
+              draft.choix[surf] = draft.choix[surf] === pid ? null : pid;
+              refreshOptions();
+            });
+          });
+        }
+        function refreshOptions(){
+          space.querySelectorAll(".ps-opt").forEach(function(b){
+            b.classList.toggle("on", draft.choix[b.getAttribute("data-surf")] === b.getAttribute("data-pid"));
+          });
+        }
+        function peSetMedia(kind, file){
+          if (!file) return;
+          if (draft.url) URL.revokeObjectURL(draft.url);
+          draft.blob = file; draft.kind = kind;
+          draft.url = URL.createObjectURL(file);
+          peNone.hidden = true;
+          if (kind === "video") {
+            peImg.hidden = true; peVideo.hidden = false; peVideo.src = draft.url;
+          } else {
+            peVideo.pause(); peVideo.hidden = true; peImg.hidden = false; peImg.src = draft.url;
+          }
+          peRemove.hidden = false;
+          peGenMsg.hidden = true;
+        }
+        function peClearMedia(){
+          if (draft.url) URL.revokeObjectURL(draft.url);
+          draft.blob = null; draft.kind = null; draft.url = null;
+          peVideo.pause(); peVideo.removeAttribute("src"); peVideo.load(); peVideo.hidden = true;
+          peImg.hidden = true; peImg.removeAttribute("src");
+          peNone.hidden = false; peRemove.hidden = true;
+        }
+        function resetDraft(){
+          peClearMedia();
+          draft.choix = { mur: null, sol: null, plan: null };
+          peName.value = "";
+          peGenMsg.hidden = true;
+          refreshOptions();
+        }
+        function genMsg(html){
+          peGenMsg.innerHTML = html;
+          peGenMsg.hidden = false;
+          peGenMsg.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        document.getElementById("peGenerate").addEventListener("click", function(){
+          if (!draft.blob) {
+            genMsg("<b>Ajoutez d'abord votre photo.</b> Prenez une photo de votre pièce ou choisissez-en une dans vos fichiers (étape 1), puis relancez la génération.");
+            return;
+          }
+          if (draft.kind === "video") {
+            genMsg("<b>Le rendu se génère à partir d'une photo.</b> Votre projet est une vidéo : enregistrez-le tel quel pour le garder et pouvoir le télécharger. Pour un rendu « après », créez un projet à partir d'une photo de la pièce.");
+            return;
+          }
+          var n = (draft.choix.mur ? 1 : 0) + (draft.choix.sol ? 1 : 0) + (draft.choix.plan ? 1 : 0);
+          if (!n) {
+            genMsg("<b>Choisissez au moins un matériau</b> à l'étape 2 — un produit pour le mur, le sol ou le plan de travail — puis relancez la génération.");
+            return;
+          }
+          genMsg("<b>Le rendu n'a pas pu être généré.</b> Il manque à la boutique un service de retouche d'image par IA — le programme qui reçoit votre photo et les visuels de vos matériaux pour produire l'image « après ». Cette boutique est une page statique, sans serveur : ce service devra être branché côté serveur, avec sa clé d'accès, avant que le bouton puisse produire un vrai rendu. Nous ne voulons pas vous montrer une fausse image. Rien n'est perdu : touchez « Enregistrer le projet » ci-dessous — votre photo et vos matériaux sont conservés tels quels, et le rendu pourra être produit dès le branchement du service.");
+        });
+        document.getElementById("peSave").addEventListener("click", function(){
+          if (!draft.blob) {
+            showToast("Ajoutez d'abord une photo ou une vidéo de votre pièce.");
+            document.getElementById("peBtnCamPhoto").scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          var nom = peName.value.trim();
+          if (!nom) {
+            var d = new Date();
+            nom = "Projet du " + d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+          }
+          var rec = { id: newId(), nom: nom, date: new Date().toISOString(), kind: draft.kind,
+                      type: draft.blob.type || "", blob: draft.blob,
+                      choix: { mur: draft.choix.mur, sol: draft.choix.sol, plan: draft.choix.plan },
+                      renduBlob: null, renduType: "", synced: false };
+          projects.unshift(rec);
+          idbPut(rec).then(function(){
+            pushRemote(rec);
+            resetDraft();
+            showView("list");
+            renderList();
+            showToast("Projet « " + nom + " » enregistré.");
+          });
+        });
+        document.getElementById("peCancel").addEventListener("click", function(){ resetDraft(); showView("list"); renderList(); });
+        document.getElementById("peRemoveMedia").addEventListener("click", peClearMedia);
+        document.getElementById("peBtnFilePhoto").addEventListener("click", function(){ document.getElementById("peFilePhoto").click(); });
+        document.getElementById("peBtnCamPhoto").addEventListener("click", function(){ document.getElementById("peFilePhotoCam").click(); });
+        document.getElementById("peBtnFileVideo").addEventListener("click", function(){ document.getElementById("peFileVideo").click(); });
+        document.getElementById("peBtnCamVideo").addEventListener("click", function(){ document.getElementById("peFileVideoCam").click(); });
+        document.getElementById("peFilePhoto").addEventListener("change", function(){ peSetMedia("image", this.files && this.files[0]); this.value = ""; });
+        document.getElementById("peFilePhotoCam").addEventListener("change", function(){ peSetMedia("image", this.files && this.files[0]); this.value = ""; });
+        document.getElementById("peFileVideo").addEventListener("change", function(){ peSetMedia("video", this.files && this.files[0]); this.value = ""; });
+        document.getElementById("peFileVideoCam").addEventListener("change", function(){ peSetMedia("video", this.files && this.files[0]); this.value = ""; });
+        document.getElementById("projNew").addEventListener("click", function(){ resetDraft(); showView("edit"); });
+
+        /* ---------- Détail d'un projet ---------- */
+        var pdName = document.getElementById("pdName"), pdDate = document.getElementById("pdDate"),
+            pdImg = document.getElementById("pdImg"), pdVideo = document.getElementById("pdVideo"),
+            pdRendu = document.getElementById("pdRendu"), pdNoRendu = document.getElementById("pdNoRendu"),
+            pdDlAvant = document.getElementById("pdDlAvant"), pdDlApres = document.getElementById("pdDlApres"),
+            pdMats = document.getElementById("pdMats"), pdTagAvant = document.getElementById("pdTagAvant");
+        function openDetail(rec){
+          current = rec;
+          revokeUrls();
+          pdName.value = rec.nom;
+          pdDate.textContent = "Créé le " + fmtDate(rec.date) + (rec.kind === "video" ? " · Vidéo conservée sur cet appareil" : (rec.synced ? " · Lié à votre compte" : " · Conservé sur cet appareil"));
+          var url = trackUrl(URL.createObjectURL(rec.blob));
+          pdTagAvant.textContent = rec.kind === "video" ? "AVANT — VOTRE VIDÉO" : "AVANT — VOTRE PHOTO";
+          if (rec.kind === "video") {
+            pdImg.hidden = true; pdVideo.hidden = false; pdVideo.src = url;
+            pdDlAvant.textContent = "Télécharger la vidéo";
+          } else {
+            pdVideo.pause(); pdVideo.hidden = true; pdImg.hidden = false; pdImg.src = url;
+            pdDlAvant.textContent = "Télécharger la photo d'origine";
+          }
+          if (rec.renduBlob) {
+            pdNoRendu.hidden = true; pdRendu.hidden = false;
+            pdRendu.src = trackUrl(URL.createObjectURL(rec.renduBlob));
+            pdDlApres.hidden = false;
+          } else {
+            pdRendu.hidden = true; pdNoRendu.hidden = false; pdDlApres.hidden = true;
+          }
+          var defs = [["mur", "Pour le mur"], ["sol", "Pour le sol"], ["plan", "Pour le plan de travail / les meubles"]], html = "";
+          defs.forEach(function(d){
+            var p = matById(rec.choix ? rec.choix[d[0]] : null);
+            if (!p) return;
+            html += '<button type="button" class="ps-matline" data-fiche="' + escA(p.fiche || "") + '" data-pid="' + p.id + '">' +
+              '<img src="' + p.img + '" alt="" loading="lazy" />' +
+              '<span class="pm-in"><small>' + d[1] + "</small><b>" + esc(p.nom) + "</b></span>" +
+              '<span class="pm-price">' + (p.apartir ? "dès " : "") + fmt(p.prix) + "</span></button>";
+          });
+          pdMats.innerHTML = html || '<p class="ps-hint" style="margin:0">Aucun matériau choisi pour ce projet.</p>';
+          pdMats.querySelectorAll("[data-fiche]").forEach(function(b){
+            b.addEventListener("click", function(){
+              var f = b.getAttribute("data-fiche");
+              if (f && byId(f)) { closeSpace(); openProduct(f); }
+            });
+          });
+          showView("detail");
+        }
+        pdName.addEventListener("change", function(){
+          if (!current) return;
+          var nom = pdName.value.trim();
+          if (!nom) { pdName.value = current.nom; return; }
+          current.nom = nom;
+          idbPut(current);
+          pushRemote(current);
+          showToast("Projet renommé « " + nom + " ».");
+        });
+        pdDlAvant.addEventListener("click", function(){
+          if (current) dlBlob(current.blob, slug(current.nom) + "-original." + extFor(current));
+        });
+        pdDlApres.addEventListener("click", function(){
+          if (current && current.renduBlob) dlBlob(current.renduBlob, slug(current.nom) + "-apres." + (current.renduType.indexOf("png") > -1 ? "png" : "jpg"));
+        });
+        document.getElementById("pdBack").addEventListener("click", function(){ current = null; showView("list"); renderList(); });
+        document.getElementById("pdDelete").addEventListener("click", function(){
+          var b = this;
+          armConfirm(b, "Supprimer le projet", function(){
+            if (!current) return;
+            var rec = current; current = null;
+            showView("list");
+            deleteProject(rec);
+          });
+        });
+
+        /* ---------- Ouverture / fermeture ---------- */
+        document.getElementById("projClose").addEventListener("click", closeSpace);
+        document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !space.hidden) closeSpace(); });
+        var navBtn = document.getElementById("navProjects");
+        if (navBtn) navBtn.addEventListener("click", openSpace);
+        var mnBtn = document.getElementById("mnavProjects");
+        if (mnBtn) mnBtn.addEventListener("click", function(){ closeMenu(); openSpace(); });
+
+        /* Suit la connexion : à la connexion, les projets du compte
+           sont récupérés et les projets photo locaux rattachés. */
+        var lastUid = null;
+        setInterval(function(){
+          var u = curUser(), id = u ? u.id : null;
+          if (id !== lastUid) {
+            lastUid = id;
+            noteUpdate();
+            if (id) loadAll().then(function(){ pullRemote(); if (!space.hidden && !listView.hidden) renderList(); });
+          }
+        }, 1500);
+
+        buildOptions();
+        noteUpdate();
+      })();
     </script>
   </body>
 </html>

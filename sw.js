@@ -2,7 +2,7 @@
    Installation de la PWA + consultation hors ligne des pages et
    visuels déjà visités : chaque page et chaque fichier consultés
    sont gardés en cache et resservis hors ligne. */
-var CACHE = "clipia-france-store-v1";
+var CACHE = "clipia-france-store-v2";
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
