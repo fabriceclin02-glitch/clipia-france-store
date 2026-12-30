@@ -445,6 +445,11 @@
       .ps-namein:focus{border-color:var(--vio2)}
       .ps-genmsg{background:#241531;border:1px solid var(--vio2);border-radius:13px;padding:15px 17px;color:#ede9fe;font-size:.93rem;line-height:1.6;margin:0 0 16px}
       .ps-genmsg b{color:#fff}
+      .ps-rendu{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:11px}
+      .ps-rendu[hidden]{display:none}
+      .ps-tag{align-self:flex-start;background:var(--grad);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.1em;padding:5px 11px;border-radius:99px;margin:0}
+      .ps-rendu img{width:100%;border-radius:10px;display:block;background:#0a0817}
+      .ps-rendu .ps-mini{flex:none;width:100%}
       .ps-bigrow{display:grid;gap:10px}
       .ps-gen{width:100%;min-height:62px;font-size:1.06rem;justify-content:center}
       .ps-save{width:100%;background:#1a1533;color:#fff;border:1px solid var(--line2);border-radius:12px;min-height:56px;font-weight:800;font-size:1rem}
@@ -1017,6 +1022,11 @@
             <p class="ps-genmsg" id="peGenMsg" hidden></p>
             <div class="ps-bigrow">
               <button type="button" class="btn btn-grad ps-gen" id="peGenerate">Générer l'après</button>
+              <div class="ps-rendu" id="peRenduBox" hidden>
+                <p class="ps-tag">APRÈS — VOTRE RENDU</p>
+                <img id="peRenduImg" alt="Rendu après pose des matériaux choisis" />
+                <button type="button" class="ps-mini" id="peRenduDl">Télécharger le rendu</button>
+              </div>
               <button type="button" class="ps-save" id="peSave">Enregistrer le projet</button>
               <button type="button" class="ps-mini" id="peCancel">Retour à mes projets</button>
             </div>
@@ -1042,7 +1052,7 @@
                 <span class="ps-ptag apres">APRÈS — LE RENDU</span>
                 <div class="ps-view">
                   <img id="pdRendu" alt="Rendu après pose des matériaux choisis" hidden />
-                  <p class="ps-norender" id="pdNoRendu">Rendu pas encore généré.<br />La génération d'images n'est pas encore active sur la boutique : votre photo et vos matériaux sont bien enregistrés, le rendu pourra être produit dès l'activation du service.</p>
+                  <p class="ps-norender" id="pdNoRendu">Rendu pas encore généré pour ce projet.<br />Pour le produire : créez un projet avec la photo de la pièce, choisissez vos matériaux, puis touchez « Générer l'après ».</p>
                 </div>
                 <button type="button" class="btn btn-grad ps-dl" id="pdDlApres" hidden>Télécharger le rendu</button>
               </div>
@@ -2065,7 +2075,7 @@
           "<h4>Données collectées</h4>" +
           "<p>La boutique propose un compte client facultatif : si vous en créez un, votre adresse e-mail et le contenu de votre panier sont enregistrés dans notre base sécurisée (service d'authentification Supabase) pour que vous retrouviez votre panier à chaque visite, sur tous vos appareils. Votre mot de passe y est conservé chiffré : Clipia Studio n'y a jamais accès. Les autres données traitées sont celles nécessaires à une commande : identité, adresse de livraison, e-mail et téléphone, transmises lors du paiement sécurisé Stripe. Clipia Studio n'a jamais accès aux coordonnées bancaires.</p>" +
           "<h4>Espace « Mes projets »</h4>" +
-          "<p>Les photos et vidéos que vous ajoutez dans l'espace « Mes projets » servent uniquement à préparer le rendu de votre pièce. Sans compte, vos projets (photo ou vidéo d'origine, matériaux choisis, nom du projet) sont enregistrés sur votre appareil uniquement, dans le stockage local de votre navigateur : ils ne quittent pas votre téléphone ou votre ordinateur. Si vous êtes connecté à votre compte, vos projets photos sont en plus rattachés à votre compte dans la même base sécurisée que votre panier, pour les retrouver sur vos autres appareils ; les vidéos, trop lourdes, restent sur l'appareil où le projet a été créé. Vous pouvez supprimer un projet à tout moment depuis l'espace « Mes projets » : il est alors effacé de l'appareil et, s'il y était rattaché, de votre compte.</p>" +
+          "<p>Les photos et vidéos que vous ajoutez dans l'espace « Mes projets » servent uniquement à préparer le rendu de votre pièce. Si vous demandez la génération d'un rendu « après », votre photo (en version réduite) et les visuels des matériaux choisis transitent par le service d'image utilisé pour la génération (Cloudflare), le temps de produire l'image : ils n'y sont pas conservés. Sans compte, vos projets (photo ou vidéo d'origine, matériaux choisis, nom du projet) sont enregistrés sur votre appareil uniquement, dans le stockage local de votre navigateur : ils ne quittent pas votre téléphone ou votre ordinateur. Si vous êtes connecté à votre compte, vos projets photos sont en plus rattachés à votre compte dans la même base sécurisée que votre panier, pour les retrouver sur vos autres appareils ; les vidéos, trop lourdes, restent sur l'appareil où le projet a été créé. Vous pouvez supprimer un projet à tout moment depuis l'espace « Mes projets » : il est alors effacé de l'appareil et, s'il y était rattaché, de votre compte.</p>" +
           "<h4>Utilisation</h4>" +
           "<p>Vos données servent uniquement à préparer, expédier et suivre votre commande, et à répondre à vos demandes. Elles ne sont ni vendues, ni louées, ni utilisées pour de la publicité de tiers.</p>" +
           "<h4>Vos droits</h4>" +
@@ -3137,10 +3147,11 @@
         }
 
         /* ---------- Création : brouillon ---------- */
-        var draft = { blob: null, kind: null, url: null, choix: { mur: null, sol: null, plan: null } };
+        var draft = { blob: null, kind: null, url: null, choix: { mur: null, sol: null, plan: null }, renduBlob: null, renduType: "" };
         var peImg = document.getElementById("peImg"), peVideo = document.getElementById("peVideo"),
             peNone = document.getElementById("peNone"), peRemove = document.getElementById("peRemoveMedia"),
-            peName = document.getElementById("peName"), peGenMsg = document.getElementById("peGenMsg");
+            peName = document.getElementById("peName"), peGenMsg = document.getElementById("peGenMsg"),
+            peRenduBox = document.getElementById("peRenduBox"), peRenduImg = document.getElementById("peRenduImg");
 
         var SURFACES = [
           { key: "mur",  box: "peOptsMur" },
@@ -3162,6 +3173,7 @@
             b.addEventListener("click", function(){
               var surf = b.getAttribute("data-surf"), pid = b.getAttribute("data-pid");
               draft.choix[surf] = draft.choix[surf] === pid ? null : pid;
+              renduPerime();
               refreshOptions();
             });
           });
@@ -3175,6 +3187,7 @@
           if (!file) return;
           if (draft.url) URL.revokeObjectURL(draft.url);
           draft.blob = file; draft.kind = kind;
+          renduPerime();
           draft.url = URL.createObjectURL(file);
           peNone.hidden = true;
           if (kind === "video") {
@@ -3195,16 +3208,55 @@
         function resetDraft(){
           peClearMedia();
           draft.choix = { mur: null, sol: null, plan: null };
+          draft.renduBlob = null; draft.renduType = "";
+          peRenduBox.hidden = true;
           peName.value = "";
           peGenMsg.hidden = true;
           refreshOptions();
+        }
+        /* Un rendu déjà généré devient périmé dès que la photo ou un
+           choix de matériau change : on le masque et on l'oublie. */
+        function renduPerime(){
+          if (!draft.renduBlob) return;
+          draft.renduBlob = null; draft.renduType = "";
+          peRenduBox.hidden = true;
         }
         function genMsg(html){
           peGenMsg.innerHTML = html;
           peGenMsg.hidden = false;
           peGenMsg.scrollIntoView({ behavior: "smooth", block: "center" });
         }
-        document.getElementById("peGenerate").addEventListener("click", function(){
+        /* Réduit une image (Blob ou URL) dans le navigateur : plus grand
+           côté = coteMax px, export JPEG qualité 0,85. Renvoie
+           { data: base64 sans préfixe, type: "image/jpeg" }. */
+        function reduireEnBase64(source, coteMax){
+          var blobP = (source instanceof Blob)
+            ? Promise.resolve(source)
+            : fetch(source).then(function(r){ return r.blob(); });
+          return blobP.then(function(blob){
+            return new Promise(function(resolve, reject){
+              var url = URL.createObjectURL(blob);
+              var img = new Image();
+              img.onload = function(){
+                try {
+                  var w = img.naturalWidth, h = img.naturalHeight;
+                  var sc = Math.min(1, coteMax / Math.max(w, h));
+                  var cv = document.createElement("canvas");
+                  cv.width = Math.max(1, Math.round(w * sc));
+                  cv.height = Math.max(1, Math.round(h * sc));
+                  cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+                  URL.revokeObjectURL(url);
+                  var durl = cv.toDataURL("image/jpeg", 0.85);
+                  resolve({ data: durl.split(",")[1], type: "image/jpeg" });
+                } catch (e) { URL.revokeObjectURL(url); reject(e); }
+              };
+              img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("image illisible")); };
+              img.src = url;
+            });
+          });
+        }
+        var peGenBtn = document.getElementById("peGenerate");
+        peGenBtn.addEventListener("click", async function(){
           if (!draft.blob) {
             genMsg("<b>Ajoutez d'abord votre photo.</b> Prenez une photo de votre pièce ou choisissez-en une dans vos fichiers (étape 1), puis relancez la génération.");
             return;
@@ -3218,7 +3270,75 @@
             genMsg("<b>Choisissez au moins un matériau</b> à l'étape 2 — un produit pour le mur, le sol ou le plan de travail — puis relancez la génération.");
             return;
           }
-          genMsg("<b>Le rendu n'a pas pu être généré.</b> Il manque à la boutique un service de retouche d'image par IA — le programme qui reçoit votre photo et les visuels de vos matériaux pour produire l'image « après ». Cette boutique est une page statique, sans serveur : ce service devra être branché côté serveur, avec sa clé d'accès, avant que le bouton puisse produire un vrai rendu. Nous ne voulons pas vous montrer une fausse image. Rien n'est perdu : touchez « Enregistrer le projet » ci-dessous — votre photo et vos matériaux sont conservés tels quels, et le rendu pourra être produit dès le branchement du service.");
+          /* La génération est réservée aux comptes clients : sans
+             session, on s'arrête ici, sans aucun appel réseau. */
+          var s = curSb();
+          var session = null;
+          try { session = s ? (await s.auth.getSession()).data.session : null; } catch (e) { session = null; }
+          if (!session) {
+            genMsg("<b>Connectez-vous pour générer votre rendu.</b> La génération d'images est réservée aux comptes clients (bouton « Se connecter » en haut de la boutique) : elle protège le nombre de rendus gratuits de chaque jour. Votre photo et vos matériaux restent en place, rien n'est perdu.");
+            return;
+          }
+          var libelle = peGenBtn.textContent;
+          peGenBtn.disabled = true;
+          peGenBtn.textContent = "Génération en cours…";
+          genMsg("<b>Génération du rendu en cours…</b> Comptez une trentaine de secondes, ne fermez pas la page.");
+          try {
+            var photo = await reduireEnBase64(draft.blob, 500);
+            var references = [];
+            var ordre = ["mur", "sol", "plan"];
+            for (var i = 0; i < ordre.length; i++) {
+              var surf = ordre[i];
+              if (!draft.choix[surf]) continue;
+              var m = matById(draft.choix[surf]);
+              if (!m) continue;
+              var r = await reduireEnBase64(m.img, 500);
+              references.push({ surface: surf, nom: m.nom, data: r.data, type: r.type });
+            }
+            var ctrl = new AbortController();
+            var timer = setTimeout(function(){ ctrl.abort(); }, 90000);
+            var resp;
+            try {
+              resp = await fetch(SB_URL + "/functions/v1/generer-apres", {
+                method: "POST",
+                headers: {
+                  "Authorization": "Bearer " + session.access_token,
+                  "apikey": SB_KEY,
+                  "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                  photo: { data: photo.data, type: "image/jpeg" },
+                  references: references,
+                  largeur: 1024,
+                  hauteur: 1024
+                }),
+                signal: ctrl.signal
+              });
+            } finally { clearTimeout(timer); }
+            var corps = null;
+            try { corps = await resp.json(); } catch (e) { corps = null; }
+            if (resp.ok && corps && corps.image) {
+              var rtype = corps.type || "image/png";
+              var rblob = await fetch("data:" + rtype + ";base64," + corps.image).then(function(r2){ return r2.blob(); });
+              draft.renduBlob = rblob;
+              draft.renduType = rtype;
+              peRenduImg.src = trackUrl(URL.createObjectURL(draft.renduBlob));
+              peRenduBox.hidden = false;
+              genMsg("<b>Votre rendu est prêt.</b> Il est sous le bouton, en « APRÈS ». Enregistrez le projet pour le conserver et le retrouver sur vos autres appareils.");
+            } else {
+              var erreur = (corps && corps.erreur) ? corps.erreur : "Le service a renvoyé une réponse inattendue. Réessayez dans un instant.";
+              genMsg("<b>Le rendu n'a pas pu être généré.</b> " + erreur);
+            }
+          } catch (e) {
+            genMsg("<b>Le rendu n'a pas pu être généré.</b> La connexion a échoué ou le service met trop longtemps à répondre. Vérifiez votre connexion, puis réessayez.");
+          } finally {
+            peGenBtn.disabled = false;
+            peGenBtn.textContent = libelle;
+          }
+        });
+        document.getElementById("peRenduDl").addEventListener("click", function(){
+          if (!draft.renduBlob) return;
+          dlBlob(draft.renduBlob, slug(peName.value) + "-apres." + (draft.renduType.indexOf("png") > -1 ? "png" : "jpg"));
         });
         document.getElementById("peSave").addEventListener("click", function(){
           if (!draft.blob) {
@@ -3234,7 +3354,7 @@
           var rec = { id: newId(), nom: nom, date: new Date().toISOString(), kind: draft.kind,
                       type: draft.blob.type || "", blob: draft.blob,
                       choix: { mur: draft.choix.mur, sol: draft.choix.sol, plan: draft.choix.plan },
-                      renduBlob: null, renduType: "", synced: false };
+                      renduBlob: draft.renduBlob, renduType: draft.renduType, synced: false };
           projects.unshift(rec);
           idbPut(rec).then(function(){
             pushRemote(rec);
