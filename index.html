@@ -194,6 +194,17 @@
       .card .per{color:var(--mut);font-size:.76rem}
       .add-btn{margin-top:9px;background:var(--grad);color:#fff;border:none;border-radius:11px;min-height:46px;font-weight:800;font-size:.93rem;display:flex;align-items:center;justify-content:center;gap:9px;width:100%}
       .add-btn svg{width:17px;height:17px}
+      .soon-btn{margin-top:9px;width:100%;min-height:46px;border-radius:11px;border:1px solid var(--line2);background:var(--panel2);color:var(--mut);font-weight:800;font-size:.93rem;opacity:.6;cursor:not-allowed}
+      .cam-overlay{position:fixed;inset:0;z-index:200;background:rgba(3,2,8,.92);display:flex;align-items:center;justify-content:center;padding:18px;padding-bottom:max(env(safe-area-inset-bottom,0px),18px)}
+      .cam-overlay[hidden]{display:none}
+      .cam-overlay [hidden]{display:none !important}
+      .cam-box{width:min(680px,100%);background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;max-height:100%;overflow:auto}
+      .cam-box video{width:100%;border-radius:14px;background:#000;max-height:60vh;object-fit:cover}
+      .cam-box video[hidden]{display:none}
+      .cam-msg{margin:0;color:var(--txt);font-size:.95rem;line-height:1.55}
+      .cam-actions{display:flex;gap:10px;flex-wrap:wrap}
+      .cam-actions .btn{flex:1;min-width:140px;min-height:48px}
+      .cam-alt{flex:1;min-width:140px;min-height:48px;border-radius:11px;border:1px solid var(--line2);background:var(--panel2);color:var(--txt);font-weight:800;font-size:.93rem}
       .add-btn:hover{filter:brightness(1.12)}
       .empty{border:1px dashed var(--line2);border-radius:var(--rad);padding:44px 20px;text-align:center;color:var(--mut)}
 
@@ -336,6 +347,7 @@
       .p-qty select{background:#17132e;border:1px solid var(--line2);border-radius:10px;color:var(--txt);padding:0 12px;min-height:46px;font-size:.95rem;font-weight:700}
       .p-qty .q-total{color:var(--cyn);font-weight:800;font-size:.95rem}
       .buy-btn{flex:1;min-width:180px;background:#fff;color:#14102a;border:none;border-radius:11px;min-height:46px;font-weight:800;font-size:.93rem}
+      .buy-btn[disabled]{opacity:.55;cursor:not-allowed}
       .legal{padding:30px 30px 40px}
       .legal h3{margin:0 34px 6px 0;font-size:1.5rem}
       .legal .upd{color:var(--mut2);font-size:.82rem;margin-bottom:18px}
@@ -471,6 +483,64 @@
         .ps-ab2{grid-template-columns:1fr}
         .ps-capture{grid-template-columns:1fr}
         .ps-head .ps-note{display:none}
+      }
+
+      /* Espace « Occasion » — petites annonces entre particuliers */
+      .occ-band{border:1px solid rgba(34,211,238,.45);background:rgba(6,40,54,.4);border-radius:14px;padding:13px 16px;color:#cffafe;font-size:.9rem;line-height:1.55;margin-bottom:18px}
+      .occ-band b{color:#fff}
+      .occ-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+      .occ-tab{border:1px solid var(--line2);background:#141126;color:#ddd8f7;border-radius:99px;padding:0 18px;min-height:42px;font-weight:700;font-size:.9rem}
+      .occ-tab:hover{border-color:var(--vio2)}
+      .occ-tab.on{background:var(--grad);color:#fff;border-color:transparent}
+      .occ-search{width:100%;background:#17132e;border:1px solid var(--line2);border-radius:12px;color:var(--txt);padding:0 15px;min-height:50px;font-size:1rem;outline:none;margin-bottom:14px}
+      .occ-search:focus{border-color:var(--vio2)}
+      .occ-card{cursor:pointer}
+      .occ-ph{position:relative;aspect-ratio:4/3;background:#0a0817}
+      .occ-ph img{width:100%;height:100%;object-fit:cover}
+      .occ-nophoto{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut2);font-size:.85rem;font-weight:700;text-align:center;padding:10px}
+      .occ-price{font-size:1.3rem;font-weight:900;color:#fff}
+      .occ-meta{display:flex;gap:6px;flex-wrap:wrap}
+      .occ-chip{border:1px solid var(--line2);border-radius:99px;padding:3px 10px;font-size:.74rem;font-weight:600;color:#ddd8f7;background:#141126}
+      .occ-sold{align-self:flex-start;background:linear-gradient(92deg,#e11d48,#fb7185);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:7px}
+      .occ-gal{background:#0a0817;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+      .occ-gal .occ-main{width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}
+      .occ-gal .occ-nophoto{position:static;aspect-ratio:4/3}
+      .occ-dtitle{margin:16px 0 4px;font-size:1.5rem;line-height:1.25}
+      .occ-dprice{font-size:1.8rem;font-weight:900;margin:2px 0 10px}
+      .occ-desc{color:#ddd8f7;font-size:.95rem;line-height:1.65;white-space:pre-wrap;margin:12px 0}
+      .occ-field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+      .occ-field label{font-size:.82rem;font-weight:700;color:var(--mut)}
+      .occ-field input,.occ-field select,.occ-field textarea{background:#17132e;border:1px solid var(--line2);border-radius:10px;color:var(--txt);padding:0 13px;min-height:48px;font-size:1rem;outline:none;width:100%;font-family:inherit}
+      .occ-field textarea{padding:11px 13px;min-height:110px;resize:vertical}
+      .occ-field input:focus,.occ-field select:focus,.occ-field textarea:focus{border-color:var(--vio2)}
+      .occ-photos{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+      .occ-photo{position:relative;width:86px;height:86px;border-radius:11px;overflow:hidden;border:1px solid var(--line);flex:none}
+      .occ-photo img{width:100%;height:100%;object-fit:cover}
+      .occ-photo button{position:absolute;top:3px;right:3px;width:26px;height:26px;min-height:26px;border-radius:8px;border:none;background:rgba(8,6,18,.82);color:#fff;font-size:.78rem;display:grid;place-items:center;padding:0}
+      .occ-thread{display:flex;flex-direction:column;gap:9px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px;max-height:52dvh;overflow:auto;margin-bottom:12px}
+      .occ-msg{max-width:80%;padding:10px 13px;border-radius:15px;font-size:.93rem;line-height:1.5;word-break:break-word;white-space:pre-wrap}
+      .occ-msg small{display:block;margin-top:5px;font-size:.7rem;opacity:.75;white-space:normal}
+      .occ-msg.me{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:5px}
+      .occ-msg.them{align-self:flex-start;background:#1a1533;border:1px solid var(--line);color:#ede9fe;border-bottom-left-radius:5px}
+      .occ-sendrow{display:flex;gap:9px}
+      .occ-sendrow input{flex:1;min-width:0;background:#17132e;border:1px solid var(--line2);border-radius:11px;color:var(--txt);padding:0 14px;min-height:50px;font-size:1rem;outline:none}
+      .occ-sendrow input:focus{border-color:var(--vio2)}
+      .occ-sendrow .btn{flex:none;justify-content:center}
+      .occ-err{background:#2a1430;border:1px solid #fb7185;color:#ffe4e6;border-radius:11px;padding:11px 14px;font-size:.88rem;line-height:1.5;margin-bottom:14px}
+      .occ-err[hidden]{display:none}
+      .occ-back{margin-bottom:16px}
+      .occ-conv{display:flex;align-items:center;gap:12px;background:#141126;border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;text-align:left;color:var(--txt)}
+      .occ-conv:hover{border-color:var(--line2)}
+      .occ-conv img{width:56px;height:44px;object-fit:cover;border-radius:8px;flex:none;background:#0a0817}
+      .occ-conv .occ-conv-noph{width:56px;height:44px;border-radius:8px;flex:none;background:#0a0817}
+      .occ-conv .pm-in{flex:1;min-width:0}
+      .occ-conv .pm-in b{display:block;font-size:.88rem;line-height:1.3}
+      .occ-conv .pm-in small{color:var(--mut);font-size:.76rem;display:block}
+      .occ-conv .pm-in small.occ-last{color:#ddd8f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .occ-conv .pm-price{font-weight:900;color:var(--cyn);white-space:nowrap;font-size:.92rem}
+      @media(max-width:680px){
+        .occ-msg{max-width:88%}
+        .occ-dprice{font-size:1.5rem}
       }
 
       @media(max-width:1020px){
@@ -852,6 +922,7 @@
         <p class="mnav-sec">La boutique</p>
         <button type="button" class="mnav-link" id="mnavConfig">Configurateur — Visualisez votre pièce</button>
         <button type="button" class="mnav-link" id="mnavProjects">Mes projets</button>
+        <button type="button" class="mnav-link" id="mnavOccasion">Occasion</button>
         <button type="button" class="mnav-link" id="mnavCart">Panier</button>
         <button type="button" class="mnav-link" id="mnavAccount"><span id="mnavAccountLbl">Se connecter</span></button>
       </nav>
@@ -1065,6 +1136,153 @@
               <button type="button" class="ps-mini" id="pdBack">Retour à mes projets</button>
               <button type="button" class="ps-mini danger" id="pdDelete">Supprimer le projet</button>
             </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Espace « Occasion » : petites annonces entre particuliers, plein écran -->
+    <div class="pspace" id="occSpace" hidden role="dialog" aria-modal="true" aria-label="Occasion — petites annonces entre particuliers">
+      <div class="ps-head">
+        <button class="x-btn" type="button" id="occClose" aria-label="Fermer la section Occasion">✕</button>
+        <b>Occasion</b>
+        <span class="ps-note" id="occNote"></span>
+      </div>
+      <div class="ps-body">
+        <div class="ps-inner">
+          <div class="occ-band"><b>Annonces entre particuliers.</b> Les achats d'occasion se règlent directement entre acheteur et vendeur, via la discussion. Clipia-Stick ne prend aucun paiement pour les annonces d'occasion.</div>
+          <div class="occ-tabs">
+            <button type="button" class="occ-tab on" data-occ-tab="browse">Annonces</button>
+            <button type="button" class="occ-tab" data-occ-tab="new">Déposer une annonce</button>
+            <button type="button" class="occ-tab" data-occ-tab="mine">Mes annonces</button>
+            <button type="button" class="occ-tab" data-occ-tab="convs">Mes conversations</button>
+          </div>
+
+          <!-- Parcourir les annonces -->
+          <div id="occBrowseView">
+            <input type="search" class="occ-search" id="occSearch" placeholder="Rechercher une annonce : un produit, une description, une ville…" aria-label="Rechercher une annonce d'occasion" />
+            <p class="res-count" id="occCount"></p>
+            <div class="occ-err" id="occErr" hidden></div>
+            <div class="ps-grid" id="occGrid"></div>
+            <div class="ps-empty" id="occEmpty" hidden>
+              <p><b id="occEmptyTitle">Aucune annonce pour le moment</b></p>
+              <p id="occEmptyText">Les annonces d'occasion des membres apparaîtront ici. Soyez le premier à déposer la vôtre avec l'onglet « Déposer une annonce ».</p>
+            </div>
+          </div>
+
+          <!-- Détail d'une annonce -->
+          <div id="occDetailView" hidden>
+            <button type="button" class="ps-mini occ-back" id="occBackList">← Retour</button>
+            <div id="occDetail"></div>
+          </div>
+
+          <!-- Déposer une annonce -->
+          <div id="occNewView" hidden>
+            <div class="ps-empty" id="occNewLogin">
+              <p><b>Connectez-vous pour déposer une annonce</b></p>
+              <p>Le dépôt d'annonces est réservé aux membres connectés : votre annonce est rattachée à votre compte, et les acheteurs peuvent discuter avec vous directement depuis la boutique.</p>
+              <button type="button" class="btn btn-grad" data-occ-login>Se connecter / créer un compte</button>
+            </div>
+            <form id="occForm" novalidate hidden>
+              <div class="ps-step">
+                <h3><span class="num">1</span>Les photos de votre article</h3>
+                <div class="ps-capture">
+                  <button type="button" class="ps-capbtn main" id="occBtnCam">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.6"/></svg>
+                    Prendre une photo
+                  </button>
+                  <button type="button" class="ps-capbtn" id="occBtnFile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4.5 18.5 5-5 3.5 3.5 2.5-2.5 4 4"/></svg>
+                    Choisir une photo
+                  </button>
+                </div>
+                <input type="file" id="occFilePhoto" accept="image/*" multiple hidden />
+                <input type="file" id="occFilePhotoCam" accept="image/*" capture="environment" hidden />
+                <div class="occ-photos" id="occPhotos"></div>
+                <p class="ps-hint" style="margin:10px 0 0">Jusqu'à 6 photos. Elles sont réduites dans votre navigateur avant l'envoi, comme pour vos projets.</p>
+              </div>
+              <div class="ps-step">
+                <h3><span class="num">2</span>Décrivez votre article</h3>
+                <div class="occ-field">
+                  <label for="occTitle">Titre de l'annonce *</label>
+                  <input id="occTitle" type="text" maxlength="90" placeholder="Ex. Dalles de sol vinyle — lot de 20 pièces" autocomplete="off" />
+                </div>
+                <div class="occ-field">
+                  <label for="occDesc">Description</label>
+                  <textarea id="occDesc" maxlength="2000" placeholder="État réel, dimensions, quantité, raison de la vente…"></textarea>
+                </div>
+                <div class="occ-field">
+                  <label for="occPrice">Prix (en euros) *</label>
+                  <input id="occPrice" type="text" inputmode="decimal" placeholder="Ex. 25 ou 25,50" autocomplete="off" />
+                </div>
+                <div class="occ-field">
+                  <label for="occCond">État *</label>
+                  <select id="occCond">
+                    <option value="Comme neuf">Comme neuf</option>
+                    <option value="Très bon état">Très bon état</option>
+                    <option value="Bon état" selected>Bon état</option>
+                    <option value="État correct">État correct</option>
+                  </select>
+                </div>
+                <div class="occ-field">
+                  <label for="occCity">Ville *</label>
+                  <input id="occCity" type="text" maxlength="60" placeholder="Ex. Charleville-Mézières" autocomplete="off" />
+                </div>
+                <div class="occ-field">
+                  <label for="occCat">Catégorie *</label>
+                  <input id="occCat" type="text" maxlength="60" list="occCatList" placeholder="Choisissez une catégorie de la boutique, ou écrivez la vôtre" autocomplete="off" />
+                  <datalist id="occCatList"></datalist>
+                </div>
+              </div>
+              <div class="occ-err" id="occFormErr" hidden></div>
+              <button type="submit" class="btn btn-grad ps-gen" id="occSubmit">Publier mon annonce</button>
+              <p class="ps-hint" style="margin-top:12px">Votre annonce paraît immédiatement dans la section Occasion. Les achats d'occasion se règlent directement entre acheteur et vendeur, via la discussion. Clipia-Stick ne prend aucun paiement pour les annonces d'occasion.</p>
+            </form>
+          </div>
+
+          <!-- Mes annonces -->
+          <div id="occMineView" hidden>
+            <div class="ps-empty" id="occMineLogin">
+              <p><b>Connectez-vous pour gérer vos annonces</b></p>
+              <p>Vos annonces sont rattachées à votre compte : connectez-vous pour les retrouver, les marquer vendues ou les retirer.</p>
+              <button type="button" class="btn btn-grad" data-occ-login>Se connecter / créer un compte</button>
+            </div>
+            <div id="occMineWrap" hidden>
+              <div class="ps-grid" id="occMineGrid"></div>
+              <div class="ps-empty" id="occMineEmpty" hidden>
+                <p><b>Vous n'avez pas encore d'annonce</b></p>
+                <p>Déposez votre première annonce avec l'onglet « Déposer une annonce ».</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mes conversations -->
+          <div id="occConvsView" hidden>
+            <div class="ps-empty" id="occConvsLogin">
+              <p><b>Connectez-vous pour voir vos conversations</b></p>
+              <p>Les discussions avec les vendeurs et les acheteurs sont rattachées à votre compte.</p>
+              <button type="button" class="btn btn-grad" data-occ-login>Se connecter / créer un compte</button>
+            </div>
+            <div id="occConvsWrap" hidden>
+              <div class="ps-matrow" id="occConvList"></div>
+              <div class="ps-empty" id="occConvsEmpty" hidden>
+                <p><b>Aucune conversation pour le moment</b></p>
+                <p>Ouvrez une annonce et touchez « Contacter le vendeur » pour démarrer une discussion.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fil de discussion -->
+          <div id="occThreadView" hidden>
+            <button type="button" class="ps-mini occ-back" id="occThreadBack">← Retour</button>
+            <h3 class="occ-dtitle" id="occThreadTitle" style="margin-top:0"></h3>
+            <p class="ps-hint" id="occThreadSub"></p>
+            <div class="occ-thread" id="occThreadMsgs"></div>
+            <form class="occ-sendrow" id="occSendForm">
+              <input type="text" id="occSendInput" placeholder="Écrivez votre message…" maxlength="2000" autocomplete="off" aria-label="Votre message" />
+              <button class="btn btn-grad" type="submit">Envoyer</button>
+            </form>
           </div>
 
         </div>
@@ -1651,6 +1869,323 @@
           stripe: "https://buy.stripe.com/14AeVd3K18grabm4XE4F21m",
           desc: "Quatre outils, un chantier propre : cet ensemble réunit le grattoir rouge — celui qu'on repère d'un coup d'œil sur les visuels, en pleine démonstration d'usage — et les raclettes et lisseurs pour lisser le papier peint, les papiers adhésifs, les films de fenêtre et même le vinyle. Chaque outil a son rôle : appliquer, lisser, finir les bords. De quoi poser tous les revêtements adhésifs de la boutique avec un rendu régulier, sans bulles ni plis.",
           points: ["Ensemble de 4 outils de pose complémentaires", "Grattoir rouge inclus : l'outil de lissage principal, bien visible", "Pour papier peint et papiers adhésifs", "Convient aussi aux films de fenêtre et au vinyle", "Lisse, applique et finit les bords", "Le kit de démarrage idéal avec un premier revêtement", "Prise en main simple pour les débutants"]
+        },
+        {
+          id: "kit-epoxy-marbre-decoratif",
+          cat: "enduits",
+          nom: "Kit revêtement de sol époxy décoratif effet marbre",
+          spec: "Revêtement époxy décoratif · Effet marbre blanc et gris · Sol intérieur · Salon, cuisine, salle de bain, commerce",
+          prix: 57.97,
+          ancien: null,
+          unite: "le kit · contenance et surface couverte à confirmer sur la fiche fournisseur (ne pas afficher de m² tant que non confirmé)",
+          badge: "Nouveau",
+          img: "asset-184.webp",
+          galerie: [
+            "asset-184.webp",
+            "asset-183.webp",
+            "asset-182.webp"
+          ],
+          video: "asset-185.mp4",
+          stripe: "https://buy.stripe.com/9B68wPdkBbsDcju3TA4F22a",
+          desc: "Un sol effet marbre sans casser l'ancien : ce kit de revêtement époxy décoratif se coule directement sur un support propre, sain et préparé, et se nivelle tout seul en séchant pour former une surface lisse, brillante et sans joints. Les veines grises se dessinent dans la masse pendant l'application : chaque sol est unique, comme une vraie dalle de marbre, pour une fraction du prix et sans démolition. Idéal pour donner un coup de haut de gamme à un salon, une cuisine, une salle de bain ou un local commercial.",
+          points: [
+            "Effet marbre blanc et gris, fini brillant sans joints",
+            "Se coule sur support préparé : aucun gros œuvre, aucune démolition",
+            "Surface lisse et continue, facile à nettoyer au quotidien",
+            "Chaque sol est unique : les veines se forment pendant l'application",
+            "Salon, cuisine, salle de bain, bureau, commerce",
+            "Préparer le support : propre, sec, dégraissé et apprêté avant coulée",
+            "Respecter les temps de mélange et de séchage indiqués sur le kit"
+          ]
+        },
+        {
+          id: "enduit-decoratif-sable-colore",
+          cat: "enduits",
+          nom: "Enduit décoratif coloré effet sable",
+          spec: "Enduit de décoration mural · Effet sable fin coloré · Application à la taloche · Mur intérieur · Salon, chambre, entrée",
+          prix: 31.05,
+          ancien: null,
+          unite: "le pot · contenance et surface couverte à confirmer sur la fiche fournisseur",
+          badge: "Nouveau",
+          img: "asset-203.webp",
+          galerie: [
+            "asset-203.webp",
+            "asset-204.webp"
+          ],
+          video: "asset-205.mp4",
+          stripe: "https://buy.stripe.com/dRm14nfsJ0NZ6Za61I4F22g",
+          desc: "Le mur devient matière : cet enduit décoratif coloré effet sable habille un mur intérieur d'un grain fin et chaud, entre peinture et enduit traditionnel. Il s'étale à la taloche en couche régulière, accroche la lumière et donne du relief à une pièce sans aucun papier peint. Parfait pour un mur d'accent derrière un lit, un canapé ou dans une entrée, il transforme un mur blanc ordinaire en surface décorative durable.",
+          points: [
+            "Effet sable fin coloré : relief doux et chaleureux",
+            "Application à la taloche, en couche régulière",
+            "Idéal en mur d'accent : chambre, salon, entrée, couloir",
+            "Rendu mat minéral, sans effet plastique",
+            "Sur mur propre, sec et préparé (sous-couche si le support est poreux)",
+            "Se nettoie d'un coup d'éponge légèrement humide une fois sec"
+          ]
+        },
+        {
+          id: "pigment-sable-colore-bleu-epoxy",
+          cat: "enduits",
+          nom: "Pigment sable coloré bleu pour époxy",
+          spec: "Pigment décoratif pour revêtement époxy · Sable coloré bleu · À mélanger dans la résine · Sols et plans époxy",
+          prix: 33.10,
+          ancien: null,
+          unite: "le sachet · poids exact à confirmer sur la fiche fournisseur",
+          badge: "Nouveau",
+          img: "asset-186.webp",
+          galerie: [
+            "asset-186.webp",
+            "asset-187.webp"
+          ],
+          video: "asset-188.mp4",
+          stripe: "https://buy.stripe.com/3cI7sL94l1S30AMcq64F22b",
+          desc: "La couleur se met dans la masse : ce sable pigmenté bleu se mélange directement à la résine époxy avant la coulée et teinte le revêtement en profondeur, avec un léger scintillement minéral. Le bleu profond donne des sols de salle de bain spectaculaires et des plans de travail uniques. Dosage libre : une pincée pour un voile coloré, davantage pour un bleu intense et homogène.",
+          points: [
+            "Pigment bleu à mélanger dans la résine époxy avant coulée",
+            "Teinte dans la masse : la couleur ne s'écaille pas en surface",
+            "Effet minéral légèrement scintillant sous la lumière",
+            "Dosage libre selon l'intensité de bleu souhaitée",
+            "Sols époxy, plans de travail, tables et objets déco en résine",
+            "Mélanger lentement pour répartir le pigment sans bulles d'air"
+          ]
+        },
+        {
+          id: "pigment-epoxy-blanc",
+          cat: "enduits",
+          nom: "Pigment époxy blanc",
+          spec: "Pigment décoratif pour revêtement époxy · Blanc pur · À mélanger dans la résine · Sols et plans époxy",
+          prix: 33.59,
+          ancien: null,
+          unite: "le sachet · poids exact à confirmer sur la fiche fournisseur",
+          badge: "Nouveau",
+          img: "asset-189.webp",
+          galerie: [
+            "asset-189.webp",
+            "asset-187.webp"
+          ],
+          video: "asset-190.mp4",
+          stripe: "https://buy.stripe.com/cNi14n80hdAL5V661I4F22c",
+          desc: "Le blanc pur, en profondeur : ce pigment blanc se mélange à la résine époxy pour obtenir des sols et des plans de travail d'un blanc net et lumineux, impossible à obtenir avec une simple peinture de surface. Base idéale des effets marbre (blanc veiné de gris ou d'or avec un second pigment), il s'utilise seul pour un rendu scandinave épuré ou en mélange pour créer vos propres teintes pastel.",
+          points: [
+            "Pigment blanc pur à mélanger dans la résine époxy",
+            "Base parfaite des effets marbre blanc veiné",
+            "Teinte dans la masse, stable et homogène",
+            "S'utilise seul ou mélangé à d'autres pigments pour créer vos teintes",
+            "Sols époxy, plans de travail, plateaux de table en résine",
+            "Incorporer progressivement en mélangeant pour éviter les grumeaux"
+          ]
+        },
+        {
+          id: "gel-nettoyant-toilettes-gardenia-x2",
+          cat: "entretien",
+          nom: "Gel nettoyant toilettes parfum gardénia — lot de 2 boîtes",
+          spec: "Gel nettoyant anti-tartre et anti-taches · Parfum gardénia · Distributeur et gel inclus · Toilettes, salle de bain, cuisine, lavabos",
+          prix: 13.02,
+          ancien: null,
+          unite: "le lot de 2 boîtes",
+          badge: "Nouveau",
+          img: "asset-180.webp",
+          galerie: [
+            "asset-180.webp",
+            "asset-179.webp"
+          ],
+          video: "asset-181.mp4",
+          stripe: "https://buy.stripe.com/6oU9ATcgx68j0AMbm24F228",
+          desc: "Des toilettes propres et parfumées sans frotter pendant des heures : ce gel nettoyant s'applique sous le rebord de la cuvette, accroche à la céramique et dissout progressivement le tartre et les taches à chaque chasse d'eau, en diffusant un parfum de gardénia. Le lot comprend 2 boîtes avec le distributeur et le gel : on charge, on applique, et l'entretien se fait tout seul pendant plusieurs semaines. Vendeur vérifié : boutique officielle, plus de 3 000 ventes, note 4,7/5.",
+          points: [
+            "Lot de 2 boîtes, distributeur et gel inclus",
+            "Anti-tartre et anti-taches : agit à chaque chasse d'eau",
+            "Parfum gardénia longue durée",
+            "Application en quelques secondes sous le rebord de la cuvette",
+            "Toilettes, mais aussi salle de bain, cuisine et lavabos",
+            "Vendeur boutique officielle : 3 000+ ventes, 4,7/5",
+            "Stock en entrepôt local, livraison en 5 jours ouvrés"
+          ]
+        },
+        {
+          id: "colle-construction-260ml",
+          cat: "entretien",
+          nom: "Colle de construction forte et résistante à l'eau — 260 ml",
+          spec: "Colle polyvalente tout usage · Tube de 260 ml · Résistante à l'eau · Sols, murs, carrelage céramique, sanitaires, bricolage",
+          prix: 15.16,
+          ancien: null,
+          unite: "le tube de 260 ml",
+          badge: "Nouveau",
+          img: "asset-201.webp",
+          galerie: [
+            "asset-201.webp",
+            "asset-200.webp"
+          ],
+          video: "asset-202.mp4",
+          stripe: "https://buy.stripe.com/4gM7sLeoF68j0AM2Pw4F229",
+          desc: "Le tube à tout faire de la rénovation : cette colle de construction de 260 ml colle fort et résiste à l'eau, sur les sols, les murs, les carreaux de céramique et autour des sanitaires. Elle remplace vis et chevilles pour les petites fixations, recolle un carreau descellé, scelle une plinthe ou un élément de salle de bain. Format tube pratique : on coupe l'embout, on applique en cordon ou en plots, on presse, c'est fixé.",
+          points: [
+            "Tube de 260 ml, embout applicateur intégré",
+            "Forte adhérence et résistante à l'eau",
+            "Sols, murs, carrelage céramique, toilettes, salle de bain",
+            "Recollage de carreaux, plinthes, éléments décoratifs et petites fixations",
+            "Alternative aux vis et chevilles pour les charges légères et moyennes",
+            "Supports propres, secs et dépoussiérés pour une tenue durable"
+          ]
+        },
+        {
+          id: "nettoyeur-vapeur-portable-17-accessoires",
+          cat: "entretien",
+          nom: "Nettoyeur vapeur portable — 17 accessoires",
+          spec: "Nettoyage vapeur haute pression · Portable à main · 17 accessoires inclus · Tapis, canapés, cuisine, sols, voiture, vitres, salle de bain",
+          prix: 60.12,
+          ancien: null,
+          unite: "l'appareil avec ses 17 accessoires",
+          badge: "Nouveau",
+          img: "asset-207.webp",
+          galerie: [
+            "asset-207.webp",
+            "asset-208.webp"
+          ],
+          video: "asset-206.mp4",
+          stripe: "https://buy.stripe.com/fZu14n1BT9kvfvG61I4F22h",
+          desc: "La vapeur remplace les produits chimiques : ce nettoyeur vapeur portable projette un jet de vapeur sous pression qui décolle la graisse de cuisine, ravive les joints de carrelage, désincruste les tapis et canapés et fait briller les vitres, avec de l'eau du robinet et rien d'autre. Ses 17 accessoires couvrent toute la maison : brosses, buses, raclette vitres, embout tissus. Léger et à main, il se range dans un placard et se dégaine en une minute pour un nettoyage de printemps comme pour la tache du quotidien.",
+          points: [
+            "Jet de vapeur sous pression : dégraisse et désincruste sans produits chimiques",
+            "17 accessoires inclus pour toutes les surfaces",
+            "Tapis, canapés, cuisine, sols, voiture, vitres, salle de bain",
+            "Format portable à main, prêt en quelques instants",
+            "Idéal après chantier : joints, traces et poussières incrustées",
+            "Eau du robinet uniquement : économique et sans odeur de détergent"
+          ]
+        },
+        {
+          id: "pulverisateur-electrique-5l",
+          cat: "entretien",
+          nom: "Pulvérisateur électrique portable sans fil 5 L — 3 buses",
+          spec: "Pulvérisateur de jardin rechargeable USB · Réservoir 5 L · 3 buses incluses · Poignée rétractable · Pelouse, plantes, nettoyage extérieur",
+          prix: 37.72,
+          ancien: null,
+          unite: "l'appareil avec ses 3 buses",
+          badge: "Nouveau",
+          img: "asset-213.webp",
+          galerie: [
+            "asset-213.webp",
+            "asset-214.webp"
+          ],
+          video: "asset-212.mp4",
+          stripe: "https://buy.stripe.com/eVqfZh4O568jgzKgGm4F22j",
+          desc: "Fini le pompage à la main : ce pulvérisateur électrique sans fil de 5 litres met le liquide en pression tout seul et pulvérise en continu, au jardin comme pour le nettoyage extérieur. Trois buses pour trois usages : jet fin pour les traitements des plantes, brume pour les feuillages délicats, jet droit pour rincer une terrasse ou une allée. Rechargeable en USB et équipé d'une poignée rétractable, il se transporte partout sans effort.",
+          points: [
+            "Réservoir de 5 litres : de longues sessions sans recharger",
+            "Pompe électrique sans fil : aucun pompage manuel",
+            "3 buses incluses selon l'usage : traitement, brume, rinçage",
+            "Rechargeable en USB, poignée rétractable pour le transport",
+            "Pelouse, plantes, potager, terrasse, allée, mobilier de jardin",
+            "Stock en entrepôt local (lu sur le listing)"
+          ]
+        },
+        {
+          id: "kit-epoxy-autonivelant-3kg-gris-clair",
+          cat: "reagreage",
+          nom: "Kit revêtement de sol époxy métallique autonivelant — 3 kg, gris clair",
+          spec: "Époxy métallique 2 composants · Kit de 3 kg · Gris clair · Durcisseur, apprêt époxy et pigments inclus · Sol intérieur",
+          prix: 80.04,
+          ancien: null,
+          unite: "le kit de 3 kg (résine + durcisseur + apprêt + pigments) · surface couverte à confirmer sur la fiche fournisseur",
+          badge: "Nouveau",
+          img: "asset-209.webp",
+          galerie: [
+            "asset-209.webp",
+            "asset-210.webp"
+          ],
+          video: "asset-211.mp4",
+          stripe: "https://buy.stripe.com/8x24gzeoF9kvdny4XE4F22i",
+          desc: "Le sol d'un loft, coulé en un week-end : ce kit époxy métallique autonivelant de 3 kg en gris clair contient tout — la résine, son durcisseur, l'apprêt époxy et les pigments métalliques. L'apprêt prépare le support, la résine se coule et se nivelle d'elle-même, et les pigments créent ces reflets métalliques profonds qu'on voit dans les lofts et les showrooms. Le kit est complet et pensé pour être posé sans matériel professionnel : mélange, coulée, étalement à la raclette, séchage.",
+          points: [
+            "Kit complet de 3 kg : résine, durcisseur, apprêt époxy et pigments inclus",
+            "Autonivelant : la surface se lisse d'elle-même pendant la coulée",
+            "Effet métallique gris clair, reflets profonds façon loft",
+            "Surface finale dure, sans joints, facile d'entretien",
+            "Garage, salon, bureau, commerce, pièce à vivre",
+            "Support propre, sec et sain indispensable ; apprêt fourni dans le kit",
+            "Respecter scrupuleusement les proportions et les temps de séchage"
+          ]
+        },
+        {
+          id: "enduit-rebouchage-pret-emploi",
+          cat: "reagreage",
+          nom: "Enduit de rebouchage prêt à l'emploi",
+          spec: "Enduit de rebouchage en pâte · Prêt à l'emploi, sans mélange · Trous, fissures et imperfections · Murs et plafonds intérieurs",
+          prix: 29.82,
+          ancien: null,
+          unite: "le pot · contenance à confirmer sur la fiche fournisseur",
+          badge: "Nouveau",
+          img: "asset-195.webp",
+          galerie: [
+            "asset-195.webp",
+            "asset-194.webp"
+          ],
+          video: "asset-196.mp4",
+          stripe: "https://buy.stripe.com/9B6aEXbct68jfvGfCi4F22e",
+          desc: "Le pot qu'on ouvre et qu'on applique : cet enduit de rebouchage prêt à l'emploi bouche trous de chevilles, fissures, éclats et imperfections des murs et plafonds sans aucun mélange ni gâchage. Texture pâteuse facile à étaler au couteau, retrait faible au séchage, ponçage facile : le mur redevient lisse et prêt à peindre. L'allié de toutes les remises en état avant peinture ou pose de revêtement.",
+          points: [
+            "Prêt à l'emploi : aucun mélange, aucune perte de produit",
+            "Trous, fissures, éclats, trous de chevilles et de vis",
+            "Application au couteau ou à la spatule, lissage facile",
+            "Faible retrait au séchage, ponçage aisé",
+            "Murs et plafonds intérieurs, avant peinture ou revêtement",
+            "Refermer le pot après usage : le produit restant se conserve"
+          ]
+        },
+        {
+          id: "ciment-blanc-joints-reparations",
+          cat: "reagreage",
+          nom: "Ciment blanc — joints et réparations",
+          spec: "Ciment blanc en poudre · Joints de carrelage et de pierre, réparations et finitions claires · Intérieur et extérieur",
+          prix: 13.50,
+          ancien: null,
+          unite: "le sac · poids exact à confirmer sur la fiche fournisseur",
+          badge: "Nouveau",
+          img: "asset-198.webp",
+          galerie: [
+            "asset-198.webp",
+            "asset-197.webp"
+          ],
+          video: "asset-199.mp4",
+          stripe: "https://buy.stripe.com/7sY9ATcgx40bgzK2Pw4F22f",
+          desc: "La finition claire qui change tout : ce ciment blanc réalise des joints de carrelage et de pierre d'un blanc lumineux, des réparations discrètes sur supports clairs et des petits scellements nets, là où un ciment gris ternirait le résultat. Il se gâche à l'eau comme un ciment classique, s'applique à la truelle ou à la spatule et se nettoie facilement avant prise. Intérieur comme extérieur : terrasses, salles de bain, cuisines, parements.",
+          points: [
+            "Blanc lumineux : joints et réparations invisibles sur supports clairs",
+            "Joints de carrelage, de pierre et de dalles de terrasse",
+            "Petits scellements et réparations nettes, intérieur et extérieur",
+            "Gâchage à l'eau, application à la truelle ou à la spatule",
+            "Base idéale teintable avec des pigments pour joints colorés",
+            "Support propre et légèrement humidifié avant application"
+          ]
+        },
+        {
+          id: "kit-sol-autonivelant",
+          cat: "reagreage",
+          nom: "Kit de sol époxy autonivelant",
+          spec: "Kit de ragréage époxy autonivelant · Rattrape les défauts de planéité · Base parfaite avant revêtement ou finition directe · Sol intérieur",
+          prix: 72.81,
+          ancien: null,
+          unite: "le kit · surface couverte à confirmer sur la fiche fournisseur",
+          badge: "Nouveau",
+          img: "asset-192.webp",
+          galerie: [
+            "asset-192.webp",
+            "asset-191.webp"
+          ],
+          video: "asset-193.mp4",
+          stripe: "https://buy.stripe.com/cNi00jcgx9kv2IU2Pw4F22d",
+          desc: "Un sol droit avant tout : ce kit autonivelant se coule sur le sol existant et s'étale de lui-même pour rattraper les défauts de planéité, les creux et les petites irrégularités qui font gondoler les revêtements. Après séchage, la surface est plane, dure et régulière : prête à recevoir dalles, lames ou rouleau adhésif de la boutique, ou à rester en finition brute moderne. C'est l'étape invisible qui décide de la qualité de tout ce qui vient après.",
+          points: [
+            "Autonivelant : s'étale et se lisse par gravité pendant la coulée",
+            "Rattrape creux, bosses légères et défauts de planéité",
+            "Base parfaite avant dalles et lames adhésives",
+            "Surface finale plane, dure et régulière",
+            "Sol intérieur : pièce à vivre, cuisine, salle de bain, garage",
+            "Préparer le support : propre, sec, dépoussiéré, zones fragiles réparées",
+            "Travailler par zones et respecter le temps ouvert du produit"
+          ]
         }
         /* Pour ajouter un produit, copiez un bloc { id, cat, nom,
            spec, prix, ancien, unite, badge, img, galerie, video, stripe,
@@ -1700,7 +2235,7 @@
         var nav = document.getElementById("catNav");
         var html = '<button type="button" class="cat-link" data-cat="tous">Toutes catégories</button>';
         CATEGORIES.forEach(function(c){ html += '<button type="button" class="cat-link" data-cat="'+c.id+'">'+c.nom+'</button>'; });
-        html += '<span class="spacer"></span><button type="button" class="cat-link" id="navProjects">Mes projets</button><span class="ship-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Livraison en France</span>';
+        html += '<span class="spacer"></span><button type="button" class="cat-link" id="navOccasion">Occasion</button><button type="button" class="cat-link" id="navProjects">Mes projets</button><span class="ship-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Livraison en France</span>';
         nav.innerHTML = html;
         var mn = document.getElementById("mnavCats");
         var mh = '<button type="button" class="mnav-link" data-cat="tous">Toutes catégories</button>';
@@ -1780,6 +2315,7 @@
               '<button type="button" class="add-btn" data-add="'+p.id+'">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>' +
                 'Ajouter au panier</button>' +
+              (p.stripe === "EN_ATTENTE_LIEN_STRIPE" ? '<button type="button" class="soon-btn" disabled>Bientôt en vente</button>' : '') +
             '</div></article>';
         }).join("");
         grid.querySelectorAll("[data-add]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); addToCart(b.getAttribute("data-add"), 1); }); });
@@ -1845,7 +2381,9 @@
           '</div>' +
           '<div class="p-actions">' +
             '<button type="button" class="add-btn" id="pdAdd">Ajouter au panier</button>' +
-            '<button type="button" class="buy-btn" id="pdBuy">Acheter maintenant</button>' +
+            (p.stripe === "EN_ATTENTE_LIEN_STRIPE"
+              ? '<button type="button" class="buy-btn" id="pdBuy" disabled>Bientôt en vente</button>'
+              : '<button type="button" class="buy-btn" id="pdBuy">Acheter maintenant</button>') +
           '</div>' +
           '<div class="notice" id="pdNotice" hidden></div>' +
           '<p class="p-spec" style="margin-top:14px">Prix TTC — TVA non applicable, art. 293 B du CGI. Livraison offerte dès 59 € d\'achat.</p>' +
@@ -1885,7 +2423,7 @@
           closeModal(productModal); openCart();
         });
         document.getElementById("pdBuy").addEventListener("click", function(){
-          if (curStripe()){ window.open(curStripe(), "_blank", "noopener"); return; }
+          if (curStripe() && curStripe() !== "EN_ATTENTE_LIEN_STRIPE"){ window.open(curStripe(), "_blank", "noopener"); return; }
           var n = document.getElementById("pdNotice");
           n.hidden = false;
           n.innerHTML = 'Le paiement en ligne de cet article arrive très bientôt. Pour le commander dès maintenant, appelez le <a href="tel:+33751880650"><b>07 51 88 06 50</b></a> ou ajoutez-le au panier.';
@@ -1990,7 +2528,7 @@
       });
       document.getElementById("checkoutBtn").addEventListener("click", function(){
         var firstStripe = null;
-        for (var k in cart){ var e = cartEntry(k); if (e && e.stripe){ firstStripe = e.stripe; break; } }
+        for (var k in cart){ var e = cartEntry(k); if (e && e.stripe && e.stripe.indexOf("https://")===0){ firstStripe = e.stripe; break; } }
         if (firstStripe){ window.open(firstStripe, "_blank", "noopener"); return; }
         document.getElementById("checkoutNotice").hidden = false;
       });
@@ -2095,6 +2633,119 @@
       document.querySelectorAll("[data-legal]").forEach(function(b){
         b.addEventListener("click", function(){ openLegal(b.getAttribute("data-legal")); });
       });
+
+      /* ---------- Capture caméra en direct ----------
+         « Prendre une photo » (configurateur et « Mes projets ») :
+         ouvre un vrai flux caméra via getUserMedia, aperçu plein
+         écran au style de la boutique, capture par canvas, puis la
+         photo suit exactement le même parcours qu'un fichier choisi.
+         Caméra arrière par défaut sur mobile (facingMode
+         "environment", valeur indicative : la webcam est utilisée
+         sur ordinateur). Repli propre vers le choix de fichier si
+         la caméra est refusée ou indisponible. */
+      var camStream = null, camOnCapture = null, camFallbackInput = null;
+      function camBuild(){
+        if (document.getElementById("camOverlay")) return;
+        var d = document.createElement("div");
+        d.className = "cam-overlay";
+        d.id = "camOverlay";
+        d.hidden = true;
+        d.innerHTML =
+          '<div class="cam-box" role="dialog" aria-modal="true" aria-label="Prendre une photo avec la caméra">' +
+            '<video id="camVideo" autoplay playsinline muted></video>' +
+            '<p class="cam-msg" id="camMsg" hidden></p>' +
+            '<div class="cam-actions">' +
+              '<button type="button" class="btn btn-grad" id="camCapture">Capturer</button>' +
+              '<button type="button" class="cam-alt" id="camFile" hidden>Choisir un fichier</button>' +
+              '<button type="button" class="cam-alt" id="camClose">Fermer</button>' +
+            '</div>' +
+          '</div>';
+        document.body.appendChild(d);
+        document.getElementById("camCapture").addEventListener("click", camShoot);
+        document.getElementById("camClose").addEventListener("click", camClose);
+        document.getElementById("camFile").addEventListener("click", function(){
+          var inp = camFallbackInput;
+          camClose();
+          if (inp) inp.click();
+        });
+      }
+      function camStop(){
+        if (camStream){
+          camStream.getTracks().forEach(function(t){ t.stop(); });
+          camStream = null;
+        }
+        var v = document.getElementById("camVideo");
+        if (v) v.srcObject = null;
+      }
+      function camClose(){
+        camStop();
+        var o = document.getElementById("camOverlay");
+        if (o) o.hidden = true;
+        camOnCapture = null; camFallbackInput = null;
+      }
+      function camFallback(msg){
+        camStop();
+        var video = document.getElementById("camVideo"),
+            btnCap = document.getElementById("camCapture"),
+            msgEl = document.getElementById("camMsg"),
+            btnFile = document.getElementById("camFile");
+        video.hidden = true;
+        btnCap.hidden = true;
+        msgEl.hidden = false;
+        msgEl.textContent = msg;
+        btnFile.hidden = false;
+      }
+      function camShoot(){
+        var v = document.getElementById("camVideo");
+        if (!v || !v.videoWidth || !v.videoHeight) return;
+        var cv = document.createElement("canvas");
+        cv.width = v.videoWidth; cv.height = v.videoHeight;
+        cv.getContext("2d").drawImage(v, 0, 0, cv.width, cv.height);
+        if (!cv.toBlob){
+          camFallback("La capture d'image n'est pas possible dans ce navigateur. Vous pouvez choisir une photo dans vos fichiers à la place.");
+          return;
+        }
+        cv.toBlob(function(blob){
+          if (!blob){
+            camFallback("La capture a échoué. Vous pouvez choisir une photo dans vos fichiers à la place.");
+            return;
+          }
+          var file = blob;
+          try { file = new File([blob], "photo-camera.jpg", { type: "image/jpeg", lastModified: Date.now() }); } catch (err) {}
+          var cb = camOnCapture;
+          camClose();
+          if (cb) cb(file);
+        }, "image/jpeg", 0.92);
+      }
+      window.openCameraCapture = function(onCapture, fallbackInput){
+        camBuild();
+        camOnCapture = onCapture; camFallbackInput = fallbackInput;
+        var overlay = document.getElementById("camOverlay"),
+            video = document.getElementById("camVideo"),
+            btnCap = document.getElementById("camCapture"),
+            msgEl = document.getElementById("camMsg"),
+            btnFile = document.getElementById("camFile");
+        overlay.hidden = false;
+        video.hidden = false;
+        btnCap.hidden = false;
+        btnFile.hidden = true;
+        msgEl.hidden = false;
+        msgEl.textContent = "Activation de la caméra…";
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+          camFallback("La caméra n'est pas accessible dans ce navigateur (contexte non sécurisé ou fonction absente). Vous pouvez choisir une photo dans vos fichiers à la place.");
+          return;
+        }
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false })
+          .then(function(stream){
+            if (overlay.hidden){ stream.getTracks().forEach(function(t){ t.stop(); }); return; }
+            camStream = stream;
+            video.srcObject = stream;
+            msgEl.hidden = true;
+          })
+          .catch(function(err){
+            camFallback("La caméra est refusée ou indisponible sur cet appareil. Vérifiez l'autorisation d'accès à la caméra, ou choisissez une photo dans vos fichiers.");
+          });
+      };
 
       /* ---------- Démarrage ---------- */
       buildNav();
@@ -2378,7 +3029,7 @@
         c.hidden = !c.hidden;
       });
       document.getElementById("vizBtnPhotoFile").addEventListener("click", function(){ document.getElementById("vizFilePhoto").click(); });
-      document.getElementById("vizBtnPhotoCam").addEventListener("click", function(){ document.getElementById("vizFilePhotoCam").click(); });
+      document.getElementById("vizBtnPhotoCam").addEventListener("click", function(){ window.openCameraCapture(function(f){ vizShowMedia("image", f); }, document.getElementById("vizFilePhoto")); });
       document.getElementById("vizBtnVideoFile").addEventListener("click", function(){ document.getElementById("vizFileVideo").click(); });
       document.getElementById("vizBtnVideoCam").addEventListener("click", function(){ document.getElementById("vizFileVideoCam").click(); });
       document.getElementById("vizFilePhoto").addEventListener("change", function(){ vizShowMedia("image", this.files && this.files[0]); this.value = ""; });
@@ -3367,7 +4018,7 @@
         document.getElementById("peCancel").addEventListener("click", function(){ resetDraft(); showView("list"); renderList(); });
         document.getElementById("peRemoveMedia").addEventListener("click", peClearMedia);
         document.getElementById("peBtnFilePhoto").addEventListener("click", function(){ document.getElementById("peFilePhoto").click(); });
-        document.getElementById("peBtnCamPhoto").addEventListener("click", function(){ document.getElementById("peFilePhotoCam").click(); });
+        document.getElementById("peBtnCamPhoto").addEventListener("click", function(){ window.openCameraCapture(function(f){ peSetMedia("image", f); }, document.getElementById("peFilePhoto")); });
         document.getElementById("peBtnFileVideo").addEventListener("click", function(){ document.getElementById("peFileVideo").click(); });
         document.getElementById("peBtnCamVideo").addEventListener("click", function(){ document.getElementById("peFileVideoCam").click(); });
         document.getElementById("peFilePhoto").addEventListener("change", function(){ peSetMedia("image", this.files && this.files[0]); this.value = ""; });
@@ -3468,6 +4119,598 @@
         }, 1500);
 
         buildOptions();
+        noteUpdate();
+      })();
+    </script>
+    <script>
+      "use strict";
+      /* ============================================================
+         OCCASION — petites annonces entre particuliers (façon
+         Le Bon Coin), branchées sur le même projet Supabase que
+         l'espace client :
+           - public.store_listings : les annonces (lecture publique,
+             écriture du seul vendeur) ;
+           - public.store_messages : les discussions liées aux
+             annonces (lecture/écriture des seuls participants).
+         Les photos sont réduites dans le navigateur et stockées
+         dans le champ « photos » (jsonb) de l'annonce, comme pour
+         les projets. Les prix sont stockés en centimes
+         (price_cents) et affichés en euros au format français.
+         Aucun paiement ne passe par la boutique pour l'occasion :
+         tout se règle directement entre acheteur et vendeur.
+         ============================================================ */
+      (function(){
+        var space = document.getElementById("occSpace");
+        var note = document.getElementById("occNote");
+        var grid = document.getElementById("occGrid"),
+            emptyBox = document.getElementById("occEmpty"),
+            emptyTitle = document.getElementById("occEmptyTitle"),
+            emptyText = document.getElementById("occEmptyText"),
+            countEl = document.getElementById("occCount"),
+            errBox = document.getElementById("occErr"),
+            searchIn = document.getElementById("occSearch"),
+            detailBox = document.getElementById("occDetail");
+        var form = document.getElementById("occForm"),
+            formErr = document.getElementById("occFormErr"),
+            submitBtn = document.getElementById("occSubmit"),
+            photosBox = document.getElementById("occPhotos");
+        var mineGrid = document.getElementById("occMineGrid"),
+            mineEmpty = document.getElementById("occMineEmpty");
+        var convList = document.getElementById("occConvList"),
+            convsEmpty = document.getElementById("occConvsEmpty");
+        var threadMsgs = document.getElementById("occThreadMsgs"),
+            threadTitle = document.getElementById("occThreadTitle"),
+            threadSub = document.getElementById("occThreadSub"),
+            sendForm = document.getElementById("occSendForm"),
+            sendInput = document.getElementById("occSendInput");
+        var VIEWS = { browse: "occBrowseView", detail: "occDetailView", new: "occNewView", mine: "occMineView", convs: "occConvsView", thread: "occThreadView" };
+        var tabs = Array.prototype.slice.call(space.querySelectorAll("[data-occ-tab]"));
+
+        var listings = [], myListings = [], cur = null, detailFrom = "browse";
+        var thread = null, threadTimer = null, threadFrom = "convs";
+        var draftPhotos = [];
+        var q = "", qRaw = "";
+
+        function S(){ return window.sb || null; }
+        function U(){ return window.authUser || null; }
+        function escA(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+        function fmtC(cents){ return fmt((Number(cents) || 0) / 100); }
+        function fmtD(iso){
+          try { return new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
+          catch (e) { return ""; }
+        }
+        function fmtDT(iso){
+          try {
+            var d = new Date(iso);
+            return d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + " à " +
+                   d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+          } catch (e) { return ""; }
+        }
+        function safePhoto(p){
+          /* Seules les photos réduites dans le navigateur (data URLs
+             image) sont affichées : toute autre valeur stockée dans
+             le champ « photos » est ignorée, jamais interpolée brute. */
+          return (typeof p === "string" && /^data:image\/(jpeg|jpg|png|webp|gif);base64,/.test(p)) ? p : null;
+        }
+        function firstPhoto(l){
+          if (!l || !l.photos || !l.photos.length) return null;
+          for (var i = 0; i < l.photos.length; i++) { var p = safePhoto(l.photos[i]); if (p) return p; }
+          return null;
+        }
+        function sbDown(){
+          errBox.hidden = false;
+          errBox.textContent = "Le service d'annonces est momentanément indisponible. Vérifiez votre connexion internet, puis rouvrez la section Occasion.";
+          countEl.textContent = "";
+          emptyBox.hidden = true;
+        }
+
+        /* ---------- Ouverture / fermeture / vues ---------- */
+        function noteUpdate(){
+          var u = U();
+          note.textContent = u ? ("Connecté : " + u.email)
+                               : "Annonces entre particuliers — connectez-vous pour vendre et discuter";
+        }
+        function refreshAuth(){
+          var u = U();
+          document.getElementById("occNewLogin").hidden = !!u;
+          form.hidden = !u;
+          document.getElementById("occMineLogin").hidden = !!u;
+          document.getElementById("occMineWrap").hidden = !u;
+          document.getElementById("occConvsLogin").hidden = !!u;
+          document.getElementById("occConvsWrap").hidden = !u;
+          noteUpdate();
+        }
+        function stopThreadTimer(){ if (threadTimer) { clearInterval(threadTimer); threadTimer = null; } }
+        function showView(v){
+          for (var k in VIEWS) document.getElementById(VIEWS[k]).hidden = k !== v;
+          var tabFor = v === "detail" ? "browse" : (v === "thread" ? "convs" : v);
+          tabs.forEach(function(t){ t.classList.toggle("on", t.getAttribute("data-occ-tab") === tabFor); });
+          if (v !== "thread") stopThreadTimer();
+          space.querySelector(".ps-body").scrollTop = 0;
+          refreshAuth();
+          if (v === "mine") loadMine();
+          if (v === "convs") loadConvs();
+        }
+        function openSpace(){
+          space.hidden = false;
+          document.body.style.overflow = "hidden";
+          showView("browse");
+          loadListings();
+        }
+        function closeSpace(){
+          stopThreadTimer();
+          space.hidden = true;
+          document.body.style.overflow = "";
+        }
+
+        /* ---------- Grille publique des annonces ---------- */
+        function loadListings(){
+          var s = S();
+          if (!s) { sbDown(); return; }
+          errBox.hidden = true;
+          s.from("store_listings").select("*").eq("status", "en vente")
+            .order("created_at", { ascending: false }).limit(200)
+            .then(function(res){
+              if (res.error) { sbDown(); return; }
+              listings = res.data || [];
+              renderGrid();
+            }, function(){ sbDown(); });
+        }
+        function cardHtml(l){
+          var ph = firstPhoto(l);
+          return '<article class="ps-card occ-card" data-occ-open="' + l.id + '" tabindex="0" role="button" aria-label="Voir l\'annonce : ' + escA(l.title) + '">' +
+            '<div class="occ-ph">' + (ph ? '<img src="' + escA(ph) + '" alt="' + escA(l.title) + '" loading="lazy" />' : '<span class="occ-nophoto">Pas de photo</span>') + "</div>" +
+            '<div class="ps-cbd"><h3>' + escA(l.title) + "</h3>" +
+            '<span class="occ-price">' + fmtC(l.price_cents) + "</span>" +
+            '<div class="occ-meta">' +
+              (l.condition ? '<span class="occ-chip">' + escA(l.condition) + "</span>" : "") +
+              (l.city ? '<span class="occ-chip">' + escA(l.city) + "</span>" : "") +
+            "</div>" +
+            '<p class="ps-date">' + fmtD(l.created_at) + "</p>" +
+            "</div></article>";
+        }
+        function renderGrid(){
+          var list = listings.filter(function(l){
+            if (!q) return true;
+            var hay = ((l.title || "") + " " + (l.description || "") + " " + (l.city || "")).toLowerCase();
+            return hay.indexOf(q) > -1;
+          });
+          countEl.textContent = list.length + " annonce" + (list.length > 1 ? "s" : "") + " d'occasion en ligne" +
+            (q ? " pour « " + qRaw + " »" : "");
+          emptyBox.hidden = list.length > 0;
+          if (!list.length) {
+            if (q) {
+              emptyTitle.textContent = "Aucune annonce ne correspond à votre recherche";
+              emptyText.textContent = "Essayez un autre mot, ou parcourez toutes les annonces en effaçant la recherche.";
+            } else {
+              emptyTitle.textContent = "Aucune annonce pour le moment";
+              emptyText.textContent = "Les annonces d'occasion des membres apparaîtront ici. Soyez le premier à déposer la vôtre avec l'onglet « Déposer une annonce ».";
+            }
+          }
+          grid.innerHTML = list.map(cardHtml).join("");
+          grid.querySelectorAll("[data-occ-open]").forEach(function(card){
+            var open = function(){
+              var id = card.getAttribute("data-occ-open"), l = null;
+              listings.forEach(function(x){ if (x.id === id) l = x; });
+              if (l) openListing(l, "browse");
+            };
+            card.addEventListener("click", open);
+            card.addEventListener("keydown", function(e){
+              if ((e.key === "Enter" || e.key === " ") && e.target === card) { e.preventDefault(); open(); }
+            });
+          });
+        }
+
+        /* ---------- Détail d'une annonce ---------- */
+        function armConfirm(btn, label, fn){
+          if (btn.getAttribute("data-armed")) {
+            btn.removeAttribute("data-armed"); btn.textContent = label; btn.classList.remove("confirm"); fn(); return;
+          }
+          btn.setAttribute("data-armed", "1"); btn.textContent = "Confirmer ?"; btn.classList.add("confirm");
+          setTimeout(function(){
+            if (btn.getAttribute("data-armed")) { btn.removeAttribute("data-armed"); btn.textContent = label; btn.classList.remove("confirm"); }
+          }, 3200);
+        }
+        function openListing(l, from){
+          cur = l;
+          detailFrom = from || "browse";
+          var u = U();
+          var mine = !!(u && u.id === l.seller_id);
+          var photos = ((l.photos && l.photos.length) ? l.photos : []).map(safePhoto).filter(function(p){ return !!p; });
+          var html = "";
+          html += '<div class="occ-gal">' +
+            (photos.length
+              ? '<img class="occ-main" id="occMainImg" src="' + escA(photos[0]) + '" alt="' + escA(l.title) + '" />'
+              : '<div class="occ-nophoto">Pas de photo pour cette annonce</div>') +
+            (photos.length > 1
+              ? '<div class="p-thumbs">' + photos.map(function(p, i){
+                  return '<button type="button" data-occ-thumb="' + i + '" class="' + (i === 0 ? "on" : "") + '" aria-label="Voir la photo ' + (i + 1) + '"><img src="' + escA(p) + '" alt="" loading="lazy" /></button>';
+                }).join("") + "</div>"
+              : "") +
+            "</div>";
+          html += '<h3 class="occ-dtitle">' + escA(l.title) + "</h3>";
+          html += '<p class="occ-dprice">' + fmtC(l.price_cents) + "</p>";
+          html += '<div class="occ-meta">' +
+            (l.condition ? '<span class="occ-chip">État : ' + escA(l.condition) + "</span>" : "") +
+            (l.city ? '<span class="occ-chip">' + escA(l.city) + "</span>" : "") +
+            (l.category ? '<span class="occ-chip">' + escA(l.category) + "</span>" : "") +
+            (l.status !== "en vente" ? '<span class="occ-sold">VENDU</span>' : "") +
+            "</div>";
+          if (l.description) html += '<p class="occ-desc">' + escA(l.description) + "</p>";
+          html += '<p class="ps-hint">Vendeur : ' + (mine ? "vous — c'est votre annonce" : "un membre Clipia-Stick") +
+                  " · Annonce publiée le " + fmtD(l.created_at) + "</p>";
+          html += '<div class="notice">Les achats d\'occasion se règlent directement entre acheteur et vendeur, via la discussion. Clipia-Stick ne prend aucun paiement pour les annonces d\'occasion.</div>';
+          if (mine) {
+            html += '<div class="ps-actions" style="margin-top:16px">' +
+              (l.status === "en vente" ? '<button type="button" class="ps-mini primary" id="occBtnSold">Marquer comme vendu</button>' : "") +
+              '<button type="button" class="ps-mini danger" id="occBtnDel">Retirer l\'annonce</button></div>';
+          } else if (u) {
+            html += '<button type="button" class="btn btn-grad ps-gen" id="occBtnContact" style="margin-top:16px">Contacter le vendeur</button>';
+          } else {
+            html += '<div class="ps-empty" style="margin-top:16px"><p><b>Connectez-vous pour contacter le vendeur</b></p>' +
+              "<p>La discussion entre acheteur et vendeur est réservée aux membres connectés.</p>" +
+              '<button type="button" class="btn btn-grad" data-occ-login>Se connecter / créer un compte</button></div>';
+          }
+          detailBox.innerHTML = html;
+          var mainImg = document.getElementById("occMainImg");
+          detailBox.querySelectorAll("[data-occ-thumb]").forEach(function(b){
+            b.addEventListener("click", function(){
+              var p = photos[Number(b.getAttribute("data-occ-thumb"))];
+              if (p && mainImg) mainImg.src = p;
+              detailBox.querySelectorAll("[data-occ-thumb]").forEach(function(x){ x.classList.toggle("on", x === b); });
+            });
+          });
+          detailBox.querySelectorAll("[data-occ-login]").forEach(function(b){
+            b.addEventListener("click", function(){ document.getElementById("accountBtn").click(); });
+          });
+          var cBtn = document.getElementById("occBtnContact");
+          if (cBtn) cBtn.addEventListener("click", function(){ openThread(cur, cur.seller_id, "detail"); });
+          var sBtn = document.getElementById("occBtnSold");
+          if (sBtn) sBtn.addEventListener("click", function(){ markSold(cur); });
+          var dBtn = document.getElementById("occBtnDel");
+          if (dBtn) dBtn.addEventListener("click", function(){ armConfirm(dBtn, "Retirer l'annonce", function(){ deleteListing(cur); }); });
+          showView("detail");
+        }
+
+        /* ---------- Gestion par le vendeur ---------- */
+        function markSold(l){
+          var s = S(); if (!s || !l) return;
+          s.from("store_listings").update({ status: "vendu", updated_at: new Date().toISOString() }).eq("id", l.id)
+            .then(function(res){
+              if (res.error) { showToast("Action impossible pour le moment. Réessayez dans un instant."); return; }
+              l.status = "vendu";
+              listings = listings.filter(function(x){ return x.id !== l.id; });
+              renderGrid();
+              showToast("Annonce marquée comme vendue : elle ne paraît plus dans la grille publique.");
+              if (document.getElementById(VIEWS.detail).hidden === false && cur && cur.id === l.id) openListing(l, detailFrom);
+              else if (document.getElementById(VIEWS.mine).hidden === false) loadMine();
+            }, function(){ showToast("Action impossible pour le moment. Réessayez dans un instant."); });
+        }
+        function deleteListing(l){
+          var s = S(); if (!s || !l) return;
+          s.from("store_listings").delete().eq("id", l.id)
+            .then(function(res){
+              if (res.error) { showToast("Le retrait a échoué. Réessayez dans un instant."); return; }
+              listings = listings.filter(function(x){ return x.id !== l.id; });
+              myListings = myListings.filter(function(x){ return x.id !== l.id; });
+              renderGrid();
+              showToast("Annonce retirée de la boutique.");
+              if (document.getElementById(VIEWS.detail).hidden === false) showView(detailFrom === "mine" ? "mine" : "browse");
+              else if (document.getElementById(VIEWS.mine).hidden === false) loadMine();
+            }, function(){ showToast("Le retrait a échoué. Réessayez dans un instant."); });
+        }
+        function loadMine(){
+          var s = S(), u = U();
+          if (!s || !u) return;
+          s.from("store_listings").select("*").eq("seller_id", u.id)
+            .order("created_at", { ascending: false })
+            .then(function(res){
+              if (res.error) return;
+              myListings = res.data || [];
+              mineEmpty.hidden = myListings.length > 0;
+              mineGrid.innerHTML = myListings.map(function(l){
+                var ph = firstPhoto(l);
+                return '<article class="ps-card">' +
+                  '<div class="occ-ph" data-occ-openmine="' + l.id + '" style="cursor:pointer">' +
+                    (ph ? '<img src="' + escA(ph) + '" alt="' + escA(l.title) + '" loading="lazy" />' : '<span class="occ-nophoto">Pas de photo</span>') + "</div>" +
+                  '<div class="ps-cbd"><h3 data-occ-openmine="' + l.id + '" style="cursor:pointer">' + escA(l.title) + "</h3>" +
+                  '<span class="occ-price">' + fmtC(l.price_cents) + "</span>" +
+                  '<div class="occ-meta">' +
+                    (l.condition ? '<span class="occ-chip">' + escA(l.condition) + "</span>" : "") +
+                    (l.city ? '<span class="occ-chip">' + escA(l.city) + "</span>" : "") +
+                  "</div>" +
+                  '<p class="ps-date">' + fmtD(l.created_at) + "</p>" +
+                  (l.status !== "en vente" ? '<span class="occ-sold">VENDU</span>' : "") +
+                  '<div class="ps-actions">' +
+                    (l.status === "en vente" ? '<button type="button" class="ps-mini primary" data-occ-sold="' + l.id + '">Marquer vendu</button>' : "") +
+                    '<button type="button" class="ps-mini danger" data-occ-del="' + l.id + '">Retirer l\'annonce</button>' +
+                  "</div></div></article>";
+              }).join("");
+              mineGrid.querySelectorAll("[data-occ-openmine]").forEach(function(el){
+                el.addEventListener("click", function(){
+                  var id = el.getAttribute("data-occ-openmine"), l = null;
+                  myListings.forEach(function(x){ if (x.id === id) l = x; });
+                  if (l) openListing(l, "mine");
+                });
+              });
+              mineGrid.querySelectorAll("[data-occ-sold]").forEach(function(b){
+                b.addEventListener("click", function(){
+                  var id = b.getAttribute("data-occ-sold"), l = null;
+                  myListings.forEach(function(x){ if (x.id === id) l = x; });
+                  if (l) markSold(l);
+                });
+              });
+              mineGrid.querySelectorAll("[data-occ-del]").forEach(function(b){
+                b.addEventListener("click", function(){
+                  var id = b.getAttribute("data-occ-del"), l = null;
+                  myListings.forEach(function(x){ if (x.id === id) l = x; });
+                  if (l) armConfirm(b, "Retirer l'annonce", function(){ deleteListing(l); });
+                });
+              });
+            }, function(){});
+        }
+
+        /* ---------- Discussions ---------- */
+        function openThread(listing, otherId, from){
+          var u = U();
+          if (!u || !listing) return;
+          thread = { listingId: listing.id, otherId: otherId, listing: listing };
+          threadFrom = from || "convs";
+          threadTitle.textContent = listing.title || "Discussion";
+          threadSub.textContent = (listing.price_cents ? fmtC(listing.price_cents) + " · " : "") +
+            (listing.seller_id === u.id
+              ? "Vous êtes le vendeur de cette annonce : vous discutez avec un acheteur intéressé."
+              : "Vous discutez avec le vendeur. L'achat se règle directement entre vous, via cette discussion — aucun paiement ne passe par Clipia-Stick.");
+          showView("thread");
+          loadThreadMsgs();
+          stopThreadTimer();
+          threadTimer = setInterval(loadThreadMsgs, 10000);
+        }
+        function loadThreadMsgs(){
+          if (!thread) return;
+          var s = S(), u = U();
+          if (!s || !u) return;
+          var me = u.id, other = thread.otherId;
+          s.from("store_messages").select("*").eq("listing_id", thread.listingId)
+            .or("and(sender_id.eq." + me + ",recipient_id.eq." + other + "),and(sender_id.eq." + other + ",recipient_id.eq." + me + ")")
+            .order("created_at", { ascending: true }).limit(300)
+            .then(function(res){
+              if (!thread) return;
+              if (res.error) {
+                threadMsgs.innerHTML = '<p class="ps-hint" style="margin:0">La discussion n\'a pas pu être chargée. Réessayez dans un instant.</p>';
+                return;
+              }
+              var rows = res.data || [];
+              threadMsgs.innerHTML = rows.length
+                ? rows.map(function(m){
+                    return '<div class="occ-msg ' + (m.sender_id === me ? "me" : "them") + '">' + escA(m.body) +
+                           "<small>" + fmtDT(m.created_at) + "</small></div>";
+                  }).join("")
+                : '<p class="ps-hint" style="margin:0">Aucun message pour le moment. Écrivez le premier message pour démarrer la discussion.</p>';
+              threadMsgs.scrollTop = threadMsgs.scrollHeight;
+            }, function(){});
+        }
+        sendForm.addEventListener("submit", function(e){
+          e.preventDefault();
+          var s = S(), u = U();
+          if (!s || !u || !thread) return;
+          var body = sendInput.value.trim();
+          if (!body) return;
+          sendInput.value = "";
+          s.from("store_messages").insert({
+            listing_id: thread.listingId, sender_id: u.id, recipient_id: thread.otherId, body: body
+          }).then(function(res){
+            if (res.error) {
+              sendInput.value = body;
+              showToast("Le message n'a pas pu être envoyé. Réessayez dans un instant.");
+              return;
+            }
+            loadThreadMsgs();
+          }, function(){
+            sendInput.value = body;
+            showToast("Le message n'a pas pu être envoyé. Réessayez dans un instant.");
+          });
+        });
+        function loadConvs(){
+          var s = S(), u = U();
+          if (!s || !u) return;
+          s.from("store_messages").select("*")
+            .or("sender_id.eq." + u.id + ",recipient_id.eq." + u.id)
+            .order("created_at", { ascending: false }).limit(300)
+            .then(function(res){
+              if (res.error) { convList.innerHTML = ""; convsEmpty.hidden = false; return; }
+              var groups = {}, order = [], ids = [], seenIds = {};
+              (res.data || []).forEach(function(m){
+                var other = m.sender_id === u.id ? m.recipient_id : m.sender_id;
+                var key = m.listing_id + "|" + other;
+                if (!groups[key]) { groups[key] = { listing_id: m.listing_id, other: other, last: m }; order.push(key); }
+                if (!seenIds[m.listing_id]) { seenIds[m.listing_id] = true; ids.push(m.listing_id); }
+              });
+              if (!order.length) { convList.innerHTML = ""; convsEmpty.hidden = false; return; }
+              s.from("store_listings").select("id,title,price_cents,photos,seller_id,status").in("id", ids)
+                .then(function(r2){
+                  var byIdL = {};
+                  (r2.data || []).forEach(function(l){ byIdL[l.id] = l; });
+                  convsEmpty.hidden = order.length > 0;
+                  convList.innerHTML = order.map(function(key){
+                    var g = groups[key], l = byIdL[g.listing_id];
+                    var title = l ? l.title : "Annonce retirée";
+                    var role = l ? (l.seller_id === u.id ? "Vous êtes le vendeur" : "Vous êtes l'acheteur") : "";
+                    var ph = l ? firstPhoto(l) : null;
+                    return '<button type="button" class="occ-conv" data-occ-conv="' + escA(key) + '">' +
+                      (ph ? '<img src="' + escA(ph) + '" alt="" />' : '<span class="occ-conv-noph"></span>') +
+                      '<span class="pm-in"><b>' + escA(title) + "</b>" +
+                      "<small>" + escA(role) + (role ? " · " : "") + fmtDT(g.last.created_at) + "</small>" +
+                      '<small class="occ-last">' + escA(g.last.body) + "</small></span>" +
+                      (l ? '<span class="pm-price">' + fmtC(l.price_cents) + "</span>" : "") +
+                      "</button>";
+                  }).join("");
+                  convList.querySelectorAll("[data-occ-conv]").forEach(function(b){
+                    b.addEventListener("click", function(){
+                      var g = groups[b.getAttribute("data-occ-conv")];
+                      if (!g) return;
+                      var l = byIdL[g.listing_id] || { id: g.listing_id, title: "Annonce retirée", price_cents: 0, seller_id: null, photos: [] };
+                      openThread(l, g.other, "convs");
+                    });
+                  });
+                }, function(){ convList.innerHTML = ""; convsEmpty.hidden = false; });
+            }, function(){ convList.innerHTML = ""; convsEmpty.hidden = false; });
+        }
+
+        /* ---------- Dépôt d'annonce : photos ---------- */
+        function reducePhoto(file){
+          return new Promise(function(resolve){
+            var url = URL.createObjectURL(file);
+            var img = new Image();
+            img.onload = function(){
+              try {
+                var max = 1024, w = img.naturalWidth, h = img.naturalHeight;
+                var sc = Math.min(1, max / Math.max(w, h));
+                var cv = document.createElement("canvas");
+                cv.width = Math.max(1, Math.round(w * sc));
+                cv.height = Math.max(1, Math.round(h * sc));
+                cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+                URL.revokeObjectURL(url);
+                resolve(cv.toDataURL("image/jpeg", 0.82));
+              } catch (e) { URL.revokeObjectURL(url); resolve(null); }
+            };
+            img.onerror = function(){ URL.revokeObjectURL(url); resolve(null); };
+            img.src = url;
+          });
+        }
+        function renderDraftPhotos(){
+          photosBox.innerHTML = draftPhotos.map(function(p, i){
+            return '<span class="occ-photo"><img src="' + escA(p) + '" alt="Photo ' + (i + 1) + ' de votre annonce" />' +
+                   '<button type="button" data-occ-rm="' + i + '" aria-label="Retirer cette photo">✕</button></span>';
+          }).join("");
+          photosBox.querySelectorAll("[data-occ-rm]").forEach(function(b){
+            b.addEventListener("click", function(){
+              draftPhotos.splice(Number(b.getAttribute("data-occ-rm")), 1);
+              renderDraftPhotos();
+            });
+          });
+        }
+        function addPhotoFile(file){
+          if (!file) return;
+          if (draftPhotos.length >= 6) { showToast("6 photos maximum par annonce."); return; }
+          reducePhoto(file).then(function(durl){
+            if (durl) { draftPhotos.push(durl); renderDraftPhotos(); }
+            else showToast("Cette photo n'a pas pu être lue.");
+          });
+        }
+        var filePhoto = document.getElementById("occFilePhoto");
+        document.getElementById("occBtnFile").addEventListener("click", function(){ filePhoto.click(); });
+        document.getElementById("occBtnCam").addEventListener("click", function(){
+          window.openCameraCapture(function(f){ addPhotoFile(f); }, filePhoto);
+        });
+        filePhoto.addEventListener("change", function(){
+          var files = this.files ? Array.prototype.slice.call(this.files) : [];
+          files.forEach(addPhotoFile);
+          this.value = "";
+        });
+        document.getElementById("occFilePhotoCam").addEventListener("change", function(){
+          addPhotoFile(this.files && this.files[0]);
+          this.value = "";
+        });
+
+        /* ---------- Dépôt d'annonce : publication ---------- */
+        function formError(msg){
+          formErr.hidden = !msg;
+          formErr.textContent = msg || "";
+          if (msg) formErr.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        form.addEventListener("submit", function(e){
+          e.preventDefault();
+          var s = S(), u = U();
+          if (!s) { formError("Le service de comptes est momentanément indisponible. Vérifiez votre connexion, puis réessayez."); return; }
+          if (!u) { refreshAuth(); return; }
+          var title = document.getElementById("occTitle").value.trim();
+          var desc = document.getElementById("occDesc").value.trim();
+          var priceTxt = document.getElementById("occPrice").value.trim().replace(/\s/g, "").replace(",", ".");
+          var price = parseFloat(priceTxt);
+          var cond = document.getElementById("occCond").value;
+          var city = document.getElementById("occCity").value.trim();
+          var cat = document.getElementById("occCat").value.trim();
+          if (title.length < 3) { formError("Donnez un titre à votre annonce (3 caractères minimum)."); return; }
+          if (isNaN(price) || price <= 0) { formError("Indiquez un prix en euros, supérieur à 0 (ex. 25 ou 25,50)."); return; }
+          if (!city) { formError("Indiquez la ville où se trouve l'article."); return; }
+          if (!cat) { formError("Indiquez une catégorie : choisissez-en une de la boutique ou écrivez la vôtre."); return; }
+          formError("");
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Publication…";
+          s.from("store_listings").insert({
+            seller_id: u.id,
+            title: title,
+            description: desc,
+            price_cents: Math.round(price * 100),
+            condition: cond,
+            category: cat,
+            city: city,
+            photos: draftPhotos,
+            status: "en vente"
+          }).then(function(res){
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Publier mon annonce";
+            if (res.error) {
+              formError("La publication a échoué : " + (res.error.message || "erreur inconnue") + ". Vérifiez votre connexion, puis réessayez.");
+              return;
+            }
+            form.reset();
+            draftPhotos = [];
+            renderDraftPhotos();
+            showToast("Votre annonce est en ligne dans la section Occasion !");
+            loadListings();
+            showView("browse");
+          }, function(){
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Publier mon annonce";
+            formError("La publication a échoué. Vérifiez votre connexion, puis réessayez.");
+          });
+        });
+
+        /* ---------- Câblage général ---------- */
+        tabs.forEach(function(t){
+          t.addEventListener("click", function(){ showView(t.getAttribute("data-occ-tab")); });
+        });
+        searchIn.addEventListener("input", function(){
+          qRaw = searchIn.value.trim();
+          q = qRaw.toLowerCase();
+          renderGrid();
+        });
+        document.getElementById("occBackList").addEventListener("click", function(){ showView(detailFrom === "mine" ? "mine" : "browse"); });
+        document.getElementById("occThreadBack").addEventListener("click", function(){
+          if (threadFrom === "detail" && cur) showView("detail");
+          else showView("convs");
+        });
+        space.querySelectorAll("[data-occ-login]").forEach(function(b){
+          b.addEventListener("click", function(){ document.getElementById("accountBtn").click(); });
+        });
+        var catList = document.getElementById("occCatList");
+        if (catList && typeof CATEGORIES !== "undefined") {
+          catList.innerHTML = CATEGORIES.map(function(c){ return '<option value="' + escA(c.nom) + '"></option>'; }).join("");
+        }
+        document.getElementById("occClose").addEventListener("click", closeSpace);
+        document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !space.hidden) closeSpace(); });
+        var navBtn = document.getElementById("navOccasion");
+        if (navBtn) navBtn.addEventListener("click", openSpace);
+        var mnBtn = document.getElementById("mnavOccasion");
+        if (mnBtn) mnBtn.addEventListener("click", function(){ closeMenu(); openSpace(); });
+
+        /* Suit la connexion : à la connexion/déconnexion, les vues
+           réservées aux membres se mettent à jour. */
+        var lastUid = null;
+        setInterval(function(){
+          var u = U(), id = u ? u.id : null;
+          if (id !== lastUid) {
+            lastUid = id;
+            refreshAuth();
+            if (!space.hidden) {
+              if (document.getElementById(VIEWS.mine).hidden === false) loadMine();
+              if (document.getElementById(VIEWS.convs).hidden === false) loadConvs();
+            }
+          }
+        }, 1500);
+
         noteUpdate();
       })();
     </script>
