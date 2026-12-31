@@ -126,6 +126,25 @@
       .hero-feats span{display:inline-flex;gap:7px;align-items:center}
       .hero-feats svg{width:16px;height:16px;color:var(--cyn)}
 
+      /* Produit phare (vedette accueil) */
+      .phare{margin-top:22px}
+      .phare-card{display:grid;grid-template-columns:minmax(0,46%) 1fr;border:1px solid rgba(245,158,11,.5);border-radius:22px;overflow:hidden;background:linear-gradient(120deg,#181029,#0d0a1e)}
+      .phare-media{position:relative;min-height:290px}
+      .phare-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .phare-in{padding:34px 38px;display:flex;flex-direction:column;justify-content:center;gap:13px}
+      .phare-pill{align-self:flex-start;background:linear-gradient(92deg,#b45309,#f59e0b);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.14em;padding:6px 12px;border-radius:99px}
+      .phare-in h2{margin:0;font-size:clamp(1.45rem,3vw,2.1rem);font-weight:900;line-height:1.15}
+      .phare-in p{margin:0;color:#d6d1f0;line-height:1.55;font-size:.98rem;max-width:520px}
+      .phare-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+      .phare-price .prix{font-size:1.9rem;font-weight:900}
+      .phare-price .per{color:var(--mut);font-size:.85rem}
+      .phare-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:2px}
+      @media(max-width:760px){
+        .phare-card{grid-template-columns:1fr}
+        .phare-media{min-height:0;aspect-ratio:4/3}
+        .phare-in{padding:24px 22px}
+      }
+
       /* Bloc téléchargement application (QR code PWA) */
       .app-dl{margin-top:20px;border:1px solid var(--line2);border-radius:20px;padding:26px 30px;
         background:linear-gradient(100deg,rgba(124,58,237,.22) 0%,rgba(79,70,229,.14) 48%,rgba(6,182,212,.16) 100%),var(--panel);
@@ -181,6 +200,7 @@
       .card:hover h3{color:var(--cyn)}
       .badge{position:absolute;top:10px;left:10px;background:var(--grad);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:7px}
       .badge.rose{background:linear-gradient(92deg,#e11d48,#fb7185)}
+      .badge.phare{top:38px;background:linear-gradient(92deg,#b45309,#f59e0b)}
       .fav{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(8,6,18,.55);color:#fff;display:grid;place-items:center}
       .fav svg{width:18px;height:18px}
       .fav.on{color:#fb7185;border-color:#fb7185}
@@ -325,6 +345,7 @@
       .p-detail .p-img img{width:100%;height:100%;object-fit:cover}
       .p-detail .p-in{padding:28px}
       .p-detail .p-cat{color:var(--cyn);font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+      .p-phare{display:inline-block;margin-left:10px;background:linear-gradient(92deg,#b45309,#f59e0b);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:99px;vertical-align:2px;text-transform:uppercase}
       .p-detail h3{margin:8px 0 6px;font-size:1.45rem;line-height:1.2}
       .p-detail .p-spec{color:var(--mut);font-size:.9rem}
       .p-detail .p-desc{color:#ddd8f7;font-size:.94rem;line-height:1.6;margin:14px 0}
@@ -653,6 +674,25 @@
           </div>
         </div>
       </div>
+
+      <!-- Produit phare -->
+      <section class="phare" aria-label="Produit phare">
+        <div class="phare-card">
+          <div class="phare-media">
+            <img src="asset-79.webp" alt="Planches de sol vinyle texture bois posées dans un salon" />
+          </div>
+          <div class="phare-in">
+            <span class="phare-pill">PRODUIT PHARE</span>
+            <h2>Planches de sol vinyle texture bois — lot de 36 pièces (5,02 m²)</h2>
+            <p>La famille de revêtement de sol la plus vendue de la boutique : des planches vinyle à l'aspect bois, en pose adhésive — sans colle ni artisan. On décolle le film au dos, on colle, on lisse : le parquet est posé.</p>
+            <div class="phare-price"><span class="prix">55,37&nbsp;€</span><span class="per">le lot de 36 pièces · 5,02 m² · environ 11,03 €/m²</span></div>
+            <div class="phare-cta">
+              <a class="btn btn-grad" href="https://buy.stripe.com/5kQeVddkBcwH83e89Q4F21a" target="_blank" rel="noopener">Acheter maintenant</a>
+              <button class="btn btn-ghost" type="button" id="phareFiche">Voir la fiche</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- Téléchargez l'application (QR code PWA) -->
       <section class="app-dl" aria-label="Téléchargez l'application">
@@ -1318,11 +1358,11 @@
         { id: "plans",  nom: "Plans de travail et recouvrement de meubles",  img: "asset-05.jpg",  tag: "Films marbre, bois & béton" },
         { id: "outils", nom: "Outils de pose",    img: "asset-06.jpg",    tag: "Raclettes, cutters & kits" },
         { id: "entretien", nom: "Produits d'entretien & nettoyage", img: "asset-83.webp", tag: "Nettoyants & protection des revêtements" },
-        { id: "enduits", nom: "Enduits de décoration", img: "asset-91.webp", tag: "Enduits décoratifs & effets matière" },
-        { id: "reagreage", nom: "Réagréage sol & murs", img: "asset-02.webp", tag: "Préparation des sols et des murs" },
+        { id: "enduits", nom: "Enduits décoratifs", img: "asset-91.webp", tag: "Enduits décoratifs & effets matière" },
+        { id: "reagreage", nom: "Sols résine & réagréage", img: "asset-02.webp", tag: "Préparation des sols et des murs" },
         { id: "indispensables", nom: "Les Indispensables", img: "asset-358.webp", tag: "Joints, rubans & consommables de pose" }
       ];
-      var CATNOM = { sol: "Revêtement de sol", murs: "Murs", plans: "Plans de travail et recouvrement de meubles", outils: "Outils de pose", entretien: "Produits d'entretien & nettoyage", enduits: "Enduits de décoration", reagreage: "Réagréage sol & murs" };
+      var CATNOM = { sol: "Revêtement de sol", murs: "Murs", plans: "Plans de travail et recouvrement de meubles", outils: "Outils de pose", entretien: "Produits d'entretien & nettoyage", enduits: "Enduits décoratifs", reagreage: "Sols résine & réagréage" };
 
       var PRODUCTS = [
         {
@@ -1662,6 +1702,7 @@
         {
           id: "planches-vinyle-bois-36",
           cat: "sol",
+          phare: true,
           nom: "Planches de sol vinyle texture bois — lot de 36 pièces (5,02 m²)",
           spec: "Vinyle auto-adhésif · Texture bois naturel · Planche 91,44 × 15,24 cm · Lot de 36 pièces couvrant 5,02 m² · Salon, chambre, cuisine, couloir",
           prix: 55.37,
@@ -3699,6 +3740,115 @@
             "Polyvalent : voiture, sol, jardin, cour, patio et mur",
             "Prêt à l'emploi avec ses accessoires, sans installation fixe"
           ]
+        },
+        {
+          id: "panneau-mural-pvc-decoratif-55",
+          cat: "murs",
+          nom: "Panneau mural PVC décoratif",
+          spec: "Panneau mural en PVC · Habillage décoratif d'un mur intérieur · Pose directe sur mur propre et sec · Salon, chambre, entrée, bureau",
+          prix: 54.15,
+          ancien: null,
+          unite: "le panneau mural PVC",
+          badge: "Nouveau",
+          img: "asset-445.webp",
+          galerie: [
+            "asset-445.webp",
+            "asset-446.webp",
+            "asset-444.webp"
+          ],
+          video: "asset-447.mp4",
+          stripe: "https://buy.stripe.com/fZu6oHa8p68jerC3TA4F23f",
+          desc: "Un mur transformé sans chantier : ce panneau mural en PVC habille un mur intérieur d'une finition décorative nette, là où une simple peinture ne suffit plus. Il se pose directement sur un mur propre et sec, se découpe facilement pour s'adapter à la pièce et s'entretient d'un simple coup d'éponge. Idéal pour créer un mur d'accent au salon, habiller une entrée, une chambre ou un bureau, sans plâtre, sans poussière et sans artisan.",
+          points: [
+            "Panneau mural en PVC, prêt à poser",
+            "Habillage décoratif d'un mur entier ou d'un mur d'accent",
+            "Pose directe sur mur propre, sec et sain",
+            "Se découpe facilement pour s'adapter à la pièce",
+            "Surface lavable : entretien simple à l'éponge humide",
+            "Salon, chambre, entrée, bureau",
+            "Aucun chantier lourd : pas de plâtre ni de poussière"
+          ]
+        },
+        {
+          id: "panneau-mural-pvc-decoratif-56",
+          cat: "murs",
+          nom: "Panneau mural PVC décoratif",
+          spec: "Panneau mural en PVC · Recouvre et rafraîchit un mur existant · Pose directe sur mur propre et sec · Entrée, cuisine, chambre, salon",
+          prix: 26.05,
+          ancien: null,
+          unite: "le panneau mural PVC",
+          badge: "Nouveau",
+          img: "asset-449.webp",
+          galerie: [
+            "asset-449.webp",
+            "asset-450.webp",
+            "asset-448.webp"
+          ],
+          video: "asset-451.mp4",
+          stripe: "https://buy.stripe.com/3cI3cv6WdbsDcjugGm4F23g",
+          desc: "Le moyen le plus simple de rafraîchir un mur fatigué : ce panneau mural en PVC se pose directement sur le support existant et lui offre une seconde jeunesse, avec une finition décorative propre et régulière. Léger à manipuler, il se découpe sans outillage spécial et se nettoie facilement. Parfait pour recouvrir un mur d'entrée, de cuisine ou de chambre et changer l'ambiance d'une pièce en une journée, sans gros travaux.",
+          points: [
+            "Panneau mural en PVC, prêt à poser",
+            "Recouvre et rafraîchit un mur existant",
+            "Léger et facile à découper aux dimensions voulues",
+            "Pose directe sur mur propre, sec et sain",
+            "Surface lavable, entretien facile au quotidien",
+            "Entrée, cuisine, chambre, salon",
+            "Rénovation rapide, sans plâtre ni chantier"
+          ]
+        },
+        {
+          id: "boite-outils-organisateur",
+          cat: "outils",
+          nom: "Boîte à outils organisateur — compartiments pour outils et accessoires",
+          spec: "Boîte de rangement à compartiments · Pour outils et petits accessoires · Atelier, garage, maison, chantier",
+          prix: 8.46,
+          ancien: null,
+          unite: "la boîte organisateur",
+          badge: "Nouveau",
+          img: "asset-453.webp",
+          galerie: [
+            "asset-453.webp",
+            "asset-454.webp",
+            "asset-452.webp"
+          ],
+          video: "asset-455.mp4",
+          stripe: "https://buy.stripe.com/dRmbJ180hgMX4R2bm24F23i",
+          desc: "Fini les outils qui traînent au fond d'un tiroir : cette boîte organisateur range outils et petits accessoires dans des compartiments séparés, où chaque chose retrouve sa place. Vis, chevilles, embouts et petit outillage restent triés, visibles et prêts à saisir. Elle se transporte facilement de l'atelier au chantier et garde l'établi net entre deux bricolages.",
+          points: [
+            "Compartiments de rangement pour outils et accessoires",
+            "Vis, chevilles et petit outillage triés et visibles",
+            "Se transporte facilement de l'atelier au chantier",
+            "Établi net : chaque outil retrouve sa place",
+            "Pour l'atelier, le garage, la maison et le chantier"
+          ]
+        },
+        {
+          id: "nettoyeur-vapeur-manuel-350ml",
+          cat: "entretien",
+          nom: "Nettoyeur vapeur manuel 350 ml — 10 accessoires",
+          spec: "Nettoyeur vapeur manuel · Réservoir 350 ml · Livré avec 10 accessoires · Cuisine, salle de bain, joints, vitres et tissus",
+          prix: 42.66,
+          ancien: null,
+          unite: "le nettoyeur vapeur avec ses 10 accessoires",
+          badge: "Nouveau",
+          img: "asset-442.webp",
+          galerie: [
+            "asset-442.webp",
+            "asset-443.webp",
+            "asset-441.webp"
+          ],
+          video: "asset-440.mp4",
+          stripe: "https://buy.stripe.com/5kQ8wP3K17cn1EQ2Pw4F23j",
+          desc: "La vapeur fait le travail, sans produits chimiques : ce nettoyeur vapeur manuel décolle la graisse et la saleté incrustée sur les plans de travail, les plaques, les joints de carrelage et les sanitaires. Son réservoir de 350 ml se remplit en quelques secondes, et ses 10 accessoires permettent de passer d'une surface à l'autre : buse précise pour les recoins, brosses pour les joints, raclette pour les vitres. Compact, il se range dans un placard et se dégaine dès qu'une tache résiste.",
+          points: [
+            "Réservoir de 350 ml, remplissage rapide",
+            "Livré avec 10 accessoires pour toutes les surfaces",
+            "Nettoie à la vapeur, sans produits chimiques",
+            "Joints de carrelage, plaques, plans de travail, sanitaires",
+            "Format manuel compact, facile à ranger",
+            "Idéal pour la cuisine et la salle de bain"
+          ]
         }
         /* Pour ajouter un produit, copiez un bloc { id, cat, nom,
            spec, prix, ancien, unite, badge, img, galerie, video, stripe,
@@ -3816,6 +3966,7 @@
           return '<article class="card" data-open="'+p.id+'" tabindex="0" role="button" aria-label="Voir la fiche produit : '+esc(p.nom)+'">' +
             '<div class="ph"><img src="'+imgFor(p, state.cat)+'" alt="'+esc(p.nom)+'" loading="lazy" />' +
               (p.badge ? '<span class="badge'+(p.badgeRose?" rose":"")+'">'+p.badge+'</span>' : '') +
+              (p.phare ? '<span class="badge phare">Produit phare</span>' : '') +
               '<button type="button" class="fav'+(favs[p.id]?" on":"")+'" data-fav="'+p.id+'" aria-label="Ajouter aux favoris">' +
                 '<svg viewBox="0 0 24 24" fill="'+(favs[p.id]?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></button>' +
             '</div>' +
@@ -3877,6 +4028,7 @@
             }).join("")+'</div>' : '') +
           '</div>' +
           '<div class="p-in"><span class="p-cat">'+catsOf(p).map(function(c){ return CATNOM[c]; }).join(" · ")+'</span>' +
+          (p.phare ? '<span class="p-phare">Produit phare</span>' : '') +
           '<h3>'+p.nom+'</h3><p class="p-spec">'+p.spec+'</p>' +
           '<p class="p-desc">'+p.desc+'</p>' +
           '<ul>'+p.points.map(function(x){ return "<li>"+x+"</li>"; }).join("")+'</ul>' +
@@ -4297,6 +4449,8 @@
       /* ---------- Démarrage ---------- */
       buildNav();
       buildCatTiles();
+      var phareBtn = document.getElementById("phareFiche");
+      if (phareBtn) phareBtn.addEventListener("click", function(){ openProduct("planches-vinyle-bois-36"); });
       document.querySelectorAll(".cat-link,.chip").forEach(function(el){
         el.classList.toggle("on", el.getAttribute("data-cat")==="tous");
       });
