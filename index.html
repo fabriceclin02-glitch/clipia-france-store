@@ -676,6 +676,64 @@
         #splash .sp-orbit,#splash .sp-spin,#splash .sp-logo{animation:none}
       }
     </style>
+    <style>
+      /* Installation PWA : bandeau fixe + fenêtre d'invite — règles isolées, préfixées #pwaBar / #pwaPrompt */
+      #pwaBar{
+        position:fixed;left:0;right:0;bottom:0;z-index:65;
+        display:flex;align-items:center;justify-content:center;gap:10px;
+        width:100%;border:none;cursor:pointer;
+        background:var(--grad);color:#fff;
+        font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-size:1.05rem;font-weight:800;letter-spacing:.01em;
+        padding:16px 18px calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+        box-shadow:0 -6px 24px rgba(0,0,0,.45);
+        -webkit-tap-highlight-color:transparent;
+      }
+      #pwaBar[hidden]{display:none!important}
+      #pwaBar svg{width:22px;height:22px;flex:none}
+      @media(min-width:640px){
+        #pwaBar{
+          left:50%;right:auto;transform:translateX(-50%);
+          width:calc(100% - 32px);max-width:460px;
+          bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+          border-radius:999px;padding:15px 22px;
+          box-shadow:0 10px 30px rgba(0,0,0,.5);
+        }
+      }
+      body.pwa-bar-on{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+      @media(min-width:640px){
+        body.pwa-bar-on{padding-bottom:calc(98px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+      }
+      #pwaPrompt{
+        position:fixed;inset:0;z-index:300;
+        display:flex;align-items:center;justify-content:center;
+        padding:20px;background:rgba(3,2,8,.78);
+        font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+      }
+      #pwaPrompt[hidden]{display:none!important}
+      #pwaPrompt .pp-card{
+        width:100%;max-width:380px;text-align:center;
+        background:var(--panel);border:1px solid var(--line2);border-radius:20px;
+        padding:30px 24px 24px;color:var(--txt);
+        box-shadow:0 24px 60px rgba(0,0,0,.55);
+        animation:pp-in .3s ease;
+      }
+      @keyframes pp-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+      @media (prefers-reduced-motion: reduce){ #pwaPrompt .pp-card{animation:none} }
+      #pwaPrompt .pp-logo{width:112px;height:auto;margin:0 auto 14px}
+      #pwaPrompt h2{margin:0 0 10px;font-size:1.45rem;font-weight:900;line-height:1.15}
+      #pwaPrompt p{margin:0 0 22px;color:var(--mut);font-size:.98rem;line-height:1.5}
+      #pwaPrompt .pp-install{
+        display:block;width:100%;border:none;border-radius:12px;cursor:pointer;
+        background:var(--grad);color:#fff;font-family:inherit;
+        font-size:1.08rem;font-weight:800;padding:15px 18px;margin-bottom:10px;
+      }
+      #pwaPrompt .pp-refuse{
+        display:block;width:100%;border-radius:12px;cursor:pointer;
+        background:#17132e;border:1px solid var(--line2);color:var(--txt);font-family:inherit;
+        font-size:1rem;font-weight:600;padding:13px 18px;
+      }
+    </style>
   </head>
   <body>
     <div id="splash" aria-hidden="true">
@@ -760,6 +818,19 @@
         window.setTimeout(hide, 4000);
       })();
     </script>
+    <button id="pwaBar" type="button" hidden aria-label="Installer l'application Clipia-Stick">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      <span>Installer l'application</span>
+    </button>
+    <div id="pwaPrompt" hidden role="dialog" aria-modal="true" aria-labelledby="pwaPromptTitle">
+      <div class="pp-card">
+        <img class="pp-logo" src="asset-01.webp" alt="Clipia-Stick — France Store" />
+        <h2 id="pwaPromptTitle">Installer l'application</h2>
+        <p>Retrouvez la boutique sur votre écran d'accueil, comme une vraie application — gratuite, en moins d'une minute.</p>
+        <button class="pp-install" id="pwaPromptInstall" type="button">Installer</button>
+        <button class="pp-refuse" id="pwaPromptRefuse" type="button">Refuser</button>
+      </div>
+    </div>
     <div class="topbar">
       <div class="wrap">
         <span><b>Livraison offerte dès 59 € d'achat</b></span>
@@ -7517,6 +7588,75 @@
         }, 1500);
 
         noteUpdate();
+      })();
+    </script>
+    <script>
+      /* Installation PWA : bandeau fixe + fenêtre d'invite à l'ouverture.
+         Réutilise tryInstall() / vizIsStandalone() du script principal.
+         Script défensif : en cas d'échec, la boutique reste utilisable. */
+      (function () {
+        "use strict";
+        try {
+          var bar = document.getElementById("pwaBar");
+          var prompt = document.getElementById("pwaPrompt");
+          if (!bar && !prompt) return;
+
+          function isStandalone() {
+            try { if (typeof window.vizIsStandalone === "function") return !!window.vizIsStandalone(); } catch (e) {}
+            try {
+              return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+            } catch (e) { return false; }
+          }
+          function doInstall() {
+            try { if (typeof window.tryInstall === "function") { window.tryInstall(); return; } } catch (e) {}
+            var hb = document.getElementById("installBtn");
+            if (hb) hb.click();
+          }
+          function closePrompt() { if (prompt) prompt.hidden = true; }
+          function hideBar() {
+            if (bar) bar.hidden = true;
+            if (document.body) document.body.classList.remove("pwa-bar-on");
+          }
+
+          if (isStandalone()) { hideBar(); return; }
+
+          if (bar) {
+            bar.hidden = false;
+            if (document.body) document.body.classList.add("pwa-bar-on");
+            bar.addEventListener("click", doInstall);
+          }
+          window.addEventListener("appinstalled", function () { hideBar(); closePrompt(); });
+
+          if (prompt) {
+            var btnInstall = document.getElementById("pwaPromptInstall");
+            var btnRefuse = document.getElementById("pwaPromptRefuse");
+            if (btnInstall) btnInstall.addEventListener("click", function () { closePrompt(); doInstall(); });
+            if (btnRefuse) btnRefuse.addEventListener("click", closePrompt);
+            prompt.addEventListener("click", function (e) { if (e.target === prompt) closePrompt(); });
+
+            var already = false;
+            try { already = !!window.sessionStorage.getItem("clipiaInstallPrompt"); } catch (e) {}
+            if (!already) {
+              var start = Date.now();
+              var timer = window.setInterval(function () {
+                var splash = document.getElementById("splash");
+                if (!splash) {
+                  window.clearInterval(timer);
+                  window.setTimeout(function () {
+                    try {
+                      if (isStandalone()) return;
+                      if (window.sessionStorage.getItem("clipiaInstallPrompt")) return;
+                      window.sessionStorage.setItem("clipiaInstallPrompt", "1");
+                    } catch (e) {}
+                    prompt.hidden = false;
+                  }, 400);
+                } else if (Date.now() - start > 6000) {
+                  window.clearInterval(timer);
+                }
+              }, 150);
+            }
+          }
+        } catch (e) { /* la boutique reste parfaitement utilisable */ }
       })();
     </script>
   </body>
