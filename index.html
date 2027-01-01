@@ -599,8 +599,167 @@
         *{transition:none!important;scroll-behavior:auto!important}
       }
     </style>
+    <style>
+      /* Écran de démarrage (splash) — règles isolées, toutes préfixées #splash */
+      #splash{
+        --sp-r:min(41vmin,220px);
+        position:fixed;inset:0;z-index:9999;overflow:hidden;
+        display:flex;align-items:center;justify-content:center;
+        background:
+          radial-gradient(560px 560px at 18% 12%, rgba(124,58,237,.34), rgba(124,58,237,0) 62%),
+          radial-gradient(520px 520px at 84% 88%, rgba(34,211,238,.22), rgba(34,211,238,0) 62%),
+          radial-gradient(720px 720px at 78% 6%, rgba(79,70,229,.20), rgba(79,70,229,0) 60%),
+          #07060f;
+        font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+        color:#f5f3ff;cursor:pointer;-webkit-tap-highlight-color:transparent;
+        transition:opacity .45s ease;
+        animation:sp-autohide .6s ease 4.5s forwards;
+      }
+      @keyframes sp-autohide{to{opacity:0;visibility:hidden}}
+      #splash.splash-hide{opacity:0;pointer-events:none}
+      #splash .sp-orbit{
+        position:relative;flex:none;
+        width:min(82vmin,440px);height:min(82vmin,440px);
+        animation:sp-spin 20s linear infinite;
+      }
+      @keyframes sp-spin{to{transform:rotate(360deg)}}
+      #splash .sp-ring{
+        position:absolute;inset:0;border-radius:50%;
+        border:1px solid rgba(150,140,255,.14);
+      }
+      #splash .sp-badge{
+        position:absolute;top:50%;left:50%;
+        width:min(92px,24vmin);
+        transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(-1 * var(--sp-r)));
+      }
+      #splash .sp-fix{transform:rotate(calc(-1 * var(--a)))}
+      #splash .sp-spin{
+        display:flex;flex-direction:column;align-items:center;
+        animation:sp-counter 20s linear infinite;
+      }
+      @keyframes sp-counter{to{transform:rotate(-360deg)}}
+      #splash .sp-dot{
+        width:min(15vmin,68px);height:min(15vmin,68px);border-radius:50%;
+        background:#17132e;border:1px solid rgba(150,140,255,.35);
+        box-shadow:0 0 18px rgba(124,58,237,.35), inset 0 0 12px rgba(34,211,238,.08);
+        display:grid;place-items:center;flex:none;
+      }
+      #splash .sp-dot svg{
+        width:46%;height:46%;fill:none;stroke:#fff;stroke-width:1.7;
+        stroke-linecap:round;stroke-linejoin:round;
+      }
+      #splash .sp-lbl{
+        margin-top:5px;font-size:9.5px;line-height:1.3;font-weight:600;
+        color:#cfc9ee;text-align:center;
+      }
+      #splash .sp-center{
+        position:absolute;top:50%;left:50%;z-index:2;
+        transform:translate(-50%,-50%);text-align:center;pointer-events:none;
+      }
+      #splash .sp-logo{
+        width:min(46vmin,230px);height:auto;margin:0 auto;
+        animation:sp-pulse 2.4s ease-in-out infinite;
+      }
+      @keyframes sp-pulse{
+        0%,100%{transform:scale(1);filter:drop-shadow(0 0 14px rgba(124,58,237,.55))}
+        50%{transform:scale(1.03);filter:drop-shadow(0 0 26px rgba(34,211,238,.65))}
+      }
+      #splash .sp-name{
+        margin:16px 0 0;font-weight:900;line-height:1.05;letter-spacing:-.01em;
+        font-size:clamp(26px,6.5vmin,42px);color:#f5f3ff;white-space:nowrap;
+      }
+      #splash .sp-name .sp-grad{
+        background:linear-gradient(92deg,#7c3aed 0%,#4f46e5 48%,#06b6d4 100%);
+        -webkit-background-clip:text;background-clip:text;color:transparent;
+      }
+      @media (prefers-reduced-motion: reduce){
+        #splash .sp-orbit,#splash .sp-spin,#splash .sp-logo{animation:none}
+      }
+    </style>
   </head>
   <body>
+    <div id="splash" aria-hidden="true">
+      <div class="sp-orbit">
+        <div class="sp-ring"></div>
+        <div class="sp-badge" style="--a:0deg">
+          <div class="sp-fix"><div class="sp-spin">
+            <div class="sp-dot"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m4.6 12.4 7.4 4.1 7.4-4.1"/><path d="m4.6 16.4 7.4 4.1 7.4-4.1"/></svg></div>
+            <div class="sp-lbl">Sol</div>
+          </div></div>
+        </div>
+        <div class="sp-badge" style="--a:45deg">
+          <div class="sp-fix"><div class="sp-spin">
+            <div class="sp-dot"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 12h18"/><path d="M8 5v7M16 5v7M12 12v7"/></svg></div>
+            <div class="sp-lbl">Murs</div>
+          </div></div>
+        </div>
+        <div class="sp-badge" style="--a:90deg">
+          <div class="sp-fix"><div class="sp-spin">
+            <div class="sp-dot"><svg viewBox="0 0 24 24"><path d="M3 6.5h18"/><path d="M5 6.5V19M19 6.5V19"/><path d="M5 13h14"/></svg></div>
+            <div class="sp-lbl">Plans de travail</div>
+          </div></div>
+        </div>
+        <div class="sp-badge" style="--a:135deg">
+          <div class="sp-fix"><div class="sp-spin">
+            <div class="sp-dot"><svg viewBox="0 0 24 24"><path d="M14.9 5.1a4.6 4.6 0 0 0-6 6.1L4 16.1V20h3.9l4.9-4.9a4.6 4.6 0 0 0 6.1-6l-2.8 2.8-2.3-.7-.7-2.3 2.8-2.8a4.6 4.6 0 0 0-1-1Z"/></svg></div>
+            <div class="sp-lbl">Outils</div>
+          </div></div>
+        </div>
+        <div class="sp-badge" style="--a:180deg">
+          <div class="sp-fix"><div class="sp-spin">
+            <div class="sp-dot"><svg viewBox="0 0 24 24"><path d="M9.5 8h5v12A1.5 1.5 0 0 1 13 21.5h-2A1.5 1.5 0 0 1 9.5 20V8Z"/><path d="M9.5 8 11 4h6l2 2.5h-5"/><path d="M20 4l1.6-1.6M20.4 8H22"/></svg></div>
+            <div class="sp-lbl">Entretien</div>
+          </div></div>
+        </div>
+        <div class="sp-badge" style="--a:225deg">
+          <div class="sp-fix"><div class="sp-spin">
+            <div class="sp-dot"><svg viewBox="0 0 24 24"><path d="M12 20.5 4.5 10.5h15L12 20.5Z"/><path d="M12 10.5V7"/><rect x="9" y="3.5" width="6" height="3" rx="1"/></svg></div>
+            <div class="sp-lbl">Enduits décoratifs</div>
+          </div></div>
+        </div>
+        <div class="sp-badge" style="--a:270deg">
+          <div class="sp-fix"><div class="sp-spin">
+            <div class="sp-dot"><svg viewBox="0 0 24 24"><path d="M12 3.2s6.3 6.9 6.3 11a6.3 6.3 0 1 1-12.6 0c0-4.1 6.3-11 6.3-11Z"/><path d="M9.3 14.6a3 3 0 0 0 1.9 3.3"/></svg></div>
+            <div class="sp-lbl">Sols résine &amp; réagréage</div>
+          </div></div>
+        </div>
+        <div class="sp-badge" style="--a:315deg">
+          <div class="sp-fix"><div class="sp-spin">
+            <div class="sp-dot"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z"/></svg></div>
+            <div class="sp-lbl">Indispensables</div>
+          </div></div>
+        </div>
+      </div>
+      <div class="sp-center">
+        <img class="sp-logo" src="asset-01.webp" alt="Clipia-Stick — France Store" />
+        <p class="sp-name">Clipia <span class="sp-grad">Stick</span></p>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var el = document.getElementById("splash");
+        if (!el) return;
+        var done = false;
+        function hide() {
+          if (done) return;
+          done = true;
+          el.classList.add("splash-hide");
+          window.setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 520);
+        }
+        var t0 = Date.now();
+        function whenLoaded() {
+          var wait = 2200 - (Date.now() - t0);
+          window.setTimeout(hide, wait > 0 ? wait : 0);
+        }
+        if (document.readyState === "complete") whenLoaded();
+        else window.addEventListener("load", whenLoaded);
+        el.addEventListener("click", hide);
+        el.addEventListener("touchstart", hide, { passive: true });
+        window.setTimeout(hide, 4000);
+      })();
+    </script>
     <div class="topbar">
       <div class="wrap">
         <span><b>Livraison offerte dès 59 € d'achat</b></span>
